@@ -4,8 +4,9 @@ Read `README.md` first: it explains how the site is built and where each kind of
 
 Rules for this repository:
 
+- Before any work, start with `git pull` (from the repository root). Several people change this site: working on an old copy leads to conflicts or to overwriting someone else's change. If `git pull` fails or the working tree has uncommitted changes you did not make, stop and ask before going further.
 - Never edit generated files in `docs/` by hand (page `index.html` files, `eai-*.js`, `docs/i18n/`). Change the sources in `.claude/skills/sync-site/` (`page-patches.json`, `extra-pages/`, `banners.json`, `descriptions.json`, `site-config.json`, `i18n/<lang>.json`) or `docs/assets/`, then run `bash .claude/skills/sync-site/deploy.sh --preview`.
-- A change is done only when `verify.py` (the last step of `deploy.sh`) ends with `0 BAD` and the page has been checked in a browser. Read every `WARN`.
+- Before every commit that will be pushed, run the full check from the repository root: `bash check.sh`. It rebuilds the site, runs the verify gates (SEO head, sitemap, links, images, forms, translations) and the browser audit of every page on desktop (1280 px) and phones (390 and 360 px). Never push if it fails. Read every `WARN` and report them. A change is done only when `check.sh` passes and the changed page has been looked at on desktop and mobile.
 - When English text changes, run `extract-i18n.py` after the build, add the translations for fr, es, de, nl, it, pt in `i18n/<lang>.json` (same number of `\n` as the English key), then build again.
 - Keep the brand names as they are: everyone.AI, AïA, AïA Safety Builder, CALIBER, SRL4Children, iRAISE.
 - Do not submit the site's forms or subscribe addresses to MailerLite while testing: they write to the team's real Sheet and list.

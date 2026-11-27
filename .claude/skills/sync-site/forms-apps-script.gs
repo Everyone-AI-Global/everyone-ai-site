@@ -2,7 +2,7 @@
  * everyone.AI website forms -> Google Sheet (one tab per form).
  *
  * This file is the source of the Apps Script bound to the "Website" Google Sheet (shared by
- * Celine; script project "everyone.AI website forms", deployed as greg@everyone.ai). It is
+ * Celine; script project "everyone.AI website forms", deployed from a team account). It is
  * kept in the repo so the deployed code can be read and redeployed; editing it here changes
  * nothing until it is pasted there and redeployed.
  *

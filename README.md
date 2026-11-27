@@ -4,17 +4,18 @@ The new everyone.AI website: a static site built from Claude Design pages, publi
 
 - Repository: https://github.com/Everyone-AI-Global/everyone-ai-site
 - Preview: https://everyone-ai-global.github.io/everyone-ai-site/ (marked `noindex`, so Google ignores it)
-- Launch plan and owners: Priya's "Website launch plan: move to everyone.ai and DNS switch" Google Sheet
+- Launch plan and owners: Priya's "Website launch plan: move to everyone.ai and DNS switch" Google Sheet, https://docs.google.com/spreadsheets/d/1Szdpxj1AnWOmRJvowADpMgclZe_4dcqeM8W-Rfu59zk/edit (tabs Plan, People, FR Review; each owner fills the Target date and Status of their rows)
+- Form submissions: the "Website" Google Sheet, https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit (owned by Céline; one tab per form plus a Summary tab; do not rename the tabs, the site writes to them by name)
 
-This README is written for a person or for Claude Code working on the site. If you use Claude Code, open it in this folder and ask for changes in plain words ("change Julien's title on the About page", "add a news item to the Newsroom"); this file and `CLAUDE.md` tell it how the repository works.
+This README is written for a person or for Claude Code working on the site. If you use Claude Code, open it in this folder and ask for changes in plain words ("change Julien's title on the About page", "add a news item to the Newsroom"); this file and `CLAUDE.md` tell it how the repository works. Two Claude Code skills ship with the repository and load automatically: `sync-site` (how to make a change, rebuild, translate, validate and publish) and `site-release-check` (the full release checklist: verify gates, browser audit on desktop and phones, performance, Google Ad Grants requirements, forms, donations). They are the same procedures Greg used to build and check the site.
 
 ## 1. The short version
 
-1. Never edit `docs/` by hand. It is generated, and the next build overwrites it.
+1. `git pull`, then never edit `docs/` by hand: it is generated, and the next build overwrites it.
 2. Make a change in one of the source files listed in section 4.
-3. Rebuild: `bash .claude/skills/sync-site/deploy.sh --preview`.
-4. Check that the build ends with `0 BAD` and look at the page in a browser.
-5. Commit with a clear message and push to `main`. GitHub Pages publishes within a minute or two.
+3. Run the full check: `bash check.sh`. It rebuilds the site and validates it before anything is published: SEO, links, images, forms, translations, and every page on desktop and on two phone sizes. It must end with "all checks passed".
+4. Look at the changed page in a browser, on desktop and in the phone view.
+5. Commit with a clear message and push to `main`. GitHub Pages publishes within a minute or two. Never push without step 3.
 
 ## 2. How it works
 
@@ -39,7 +40,7 @@ GitHub Pages serves the `docs/` folder of the `main` branch as is. There is no C
 
 ## 3. Setup (once)
 
-- macOS (the build uses the macOS `sed`), Python 3 with Pillow (`pip3 install Pillow`), Google Chrome in `/Applications` (or set `CHROME=/path/to/chrome`).
+- macOS (the build uses the macOS `sed`), Python 3 with Pillow (`pip3 install Pillow`), Node 22 or later (for the browser audit), Google Chrome in `/Applications` (or set `CHROME=/path/to/chrome`).
 - Write access to this repository (ask an admin of Everyone-AI-Global: Laurent, Marc or Greg).
 - `git clone https://github.com/Everyone-AI-Global/everyone-ai-site.git`, then run every command from the repository root.
 
@@ -72,9 +73,10 @@ After changing English text: run the build, then `python3 .claude/skills/sync-si
 ```bash
 git pull                                               # start from the latest version
 # ... edit the source files (section 4) ...
-bash .claude/skills/sync-site/deploy.sh --preview      # build + checks, about 2 minutes
-python3 .claude/skills/sync-site/extract-i18n.py       # only if English text changed
+bash .claude/skills/sync-site/deploy.sh --preview      # quick build while you work, about 2 minutes
+python3 .claude/skills/sync-site/extract-i18n.py       # only if English text changed (then add translations, rebuild)
 python3 -m http.server -d docs 8000                    # optional: look at http://localhost:8000
+bash check.sh                                          # MANDATORY before every push: full check, 10-15 minutes
 git status                                             # see what changed
 git add -A && git commit                               # explain what and why in the message
 git push
@@ -82,13 +84,21 @@ git push
 
 Then open the preview and check the page (empty the cache with Cmd+Shift+R).
 
+### The full check (`check.sh`), before every publication
+
+`bash check.sh` runs, in order:
+
+1. **Build and gates** (`deploy.sh --preview`, ending with `verify.py`): every page has one title, a 150–155 character description, a canonical address, language alternates (hreflang), sharing tags (og/twitter) and structured data (JSON-LD); the sitemap and `llms.txt` list every page; no broken internal link or image; images under 150 KB; forms and translations wired. Any `BAD` stops the check.
+2. **Browser audit** (`audit.mjs`, headless Chrome): every page at 1280 px (desktop, English), 390 px (phone, French) and 360 px (small phone, German). It fails on content wider than the screen, a page without exactly one H1, broken images or images without a description, text smaller than 12 px, console errors, failed requests, dead links or anchors, and layout shift (CLS) over 0.1. It warns on slow main content (LCP over 2.5 s) and vague button labels.
+
+Options: `--pages about,index` limits the browser audit to some pages (fine for a small change, but run the full check before a release); `--skip-build` audits the current `docs/` without rebuilding. Read every `WARN` line before pushing. Before a release, the DNS switch or a Google Ad Grants request, also go through the manual parts of `.claude/skills/site-release-check/SKILL.md` (PageSpeed, donation widget, Ad Grants policy).
+
 Good to know:
 
 - If `prerender.py` reports a page it could not render, run `python3 .claude/skills/sync-site/prerender.py` again; Chrome sometimes misses one page on a cold start.
 - The build may change unrelated files in `docs/` (dates in the sitemap, pre-rendered HTML). That is normal.
 - Write commit messages in English, with a sentence on what was wrong and why it was changed this way.
 - Videos are never committed: link to YouTube.
-- Before a release, the DNS switch or a Google Ad Grants request, run the full checklist in `.claude/skills/site-release-check/SKILL.md`.
 
 ## 6. Repository map
 
@@ -98,6 +108,7 @@ Good to know:
 | `src/` | Snapshot of the Claude Design pages (read-only input of the build) |
 | `.claude/skills/sync-site/` | The build: scripts, configuration files, translations, pages we own |
 | `.claude/skills/site-release-check/` | Release checklist and browser audit (`audit.mjs`) |
+| `check.sh` | The full check to run before every push |
 | `CLAUDE.md` | Instructions for Claude Code |
 
 Main scripts in `.claude/skills/sync-site/`: `deploy.sh` (runs everything), `build.py`, `prerender.py`, `verify.py`, `extract-i18n.py`, `optimize-images.py`, `make-redirects.py`. One-off scripts used for the first import from WordPress and Claude Design: `extract-pulled.py`, `port-live-content.py`, `port-live-pages.py`, `fetch-*.py`.
@@ -110,15 +121,54 @@ Each step needs the team's go; the order is in Priya's launch plan.
 2. Confirm the targets marked `pending` in `redirects.json`, then `python3 .claude/skills/sync-site/make-redirects.py --apply` writes a small redirect page for each old WordPress address that no longer exists. Without `--apply` it only prints the plan.
 3. Move the launch video (`AI-Action-Summit-International-Coalition-Launch-Video.mp4`, still on WordPress) to YouTube: it stops working when WordPress goes away.
 4. Build without `--preview` (removes `noindex`), add `docs/CNAME` containing `everyone.ai`, push.
-5. Point the everyone.ai DNS to GitHub Pages, then turn on "Enforce HTTPS" in the repository's Pages settings.
+5. Switch the DNS (next section), then turn on "Enforce HTTPS" in the repository's Pages settings.
 6. Submit `https://everyone.ai/sitemap.xml` in Google Search Console, check the forms, the newsletter and the donation widget, then send the new Google Ad Grants request.
+
+### DNS transfer
+
+The domain stays where it is: only the records that say where the website lives change. Nothing is transferred to another registrar.
+
+**Current records** (read on 27 Nov 2026 from `ns1.bluehost.com`; check again before the switch with `dig everyone.ai A` and `dig www.everyone.ai`):
+
+| Name | Type | Value | Role |
+|---|---|---|---|
+| `everyone.ai` | NS | `ns1.bluehost.com`, `ns2.bluehost.com` | The DNS is managed at Bluehost (also the WordPress host) |
+| `everyone.ai` | A | `162.241.30.119` (TTL 14400 s = 4 h) | WordPress server at Bluehost: **this is what changes** |
+| `www.everyone.ai` | CNAME | `everyone.ai` (TTL 4 h) | **Changes too** |
+| `everyone.ai` | MX | `aspmx.l.google.com` and the four `alt*.aspmx.l.google.com` | Google Workspace email: **do not touch** |
+| `everyone.ai` | TXT | SPF (HubSpot), `mailerlite-domain-verification=…`, `anthropic-domain-verification-…` | Email sending and service verifications: **do not touch** |
+
+**Steps**, by whoever has the Bluehost account (Laurent in the launch plan), with Greg on the GitHub side:
+
+1. **Two days before (optional but recommended):** in GitHub, Everyone-AI-Global → Settings → Pages → "Add a domain", verify `everyone.ai` (GitHub gives a TXT record to add at Bluehost). This stops anyone else from claiming the domain on GitHub Pages.
+2. **The day before:** lower the TTL of the `everyone.ai` A record and the `www` CNAME from 14400 to 300 seconds, so the switch, or a rollback, takes effect in minutes instead of hours.
+3. **Back up WordPress** (launch plan row 14) and keep the Bluehost hosting running: it is the rollback.
+4. **On the day, GitHub side:** build without `--preview`, add `docs/CNAME` containing `everyone.ai`, run `bash check.sh`, push. In the repository, Settings → Pages → Custom domain shows `everyone.ai`.
+5. **On the day, Bluehost side:** replace the `everyone.ai` A record with the four GitHub Pages addresses, add the four AAAA (IPv6) records, and point `www` to the organization's GitHub Pages host:
+
+   | Name | Type | Value |
+   |---|---|---|
+   | `everyone.ai` (`@`) | A | `185.199.108.153` |
+   | `everyone.ai` (`@`) | A | `185.199.109.153` |
+   | `everyone.ai` (`@`) | A | `185.199.110.153` |
+   | `everyone.ai` (`@`) | A | `185.199.111.153` |
+   | `everyone.ai` (`@`) | AAAA | `2606:50c0:8000::153` |
+   | `everyone.ai` (`@`) | AAAA | `2606:50c0:8001::153` |
+   | `everyone.ai` (`@`) | AAAA | `2606:50c0:8002::153` |
+   | `everyone.ai` (`@`) | AAAA | `2606:50c0:8003::153` |
+   | `www` | CNAME | `everyone-ai-global.github.io` |
+
+   Leave the MX and TXT records exactly as they are. Check these addresses against GitHub's documentation ("Managing a custom domain for your GitHub Pages site") on the day.
+6. **Check:** `dig everyone.ai A` returns the four `185.199.x.153` addresses; https://everyone.ai opens the new site; https://www.everyone.ai redirects to it. Once GitHub shows the certificate as issued (from a few minutes to an hour), tick "Enforce HTTPS". Send a test email to an @everyone.ai address to confirm mail still works.
+7. **Rollback**, if something is wrong: put back the A record `162.241.30.119` and the `www` CNAME `everyone.ai`. With the TTL at 300 s, WordPress is back within minutes.
+8. **A week later:** raise the TTL back to 14400 s. Decide when to close the WordPress hosting (launch plan row 20), but not before the old PDFs and videos still linked from `everyone.ai/wp-content/…` are all in the repository or on YouTube.
 
 ## 8. Accounts the site depends on
 
 | Service | Used for | Account |
 |---|---|---|
 | GitHub (Everyone-AI-Global) | Code and hosting | Admins: Laurent, Marc, Greg |
-| Google Apps Script + Google Sheet "Website" | Form submissions | Script deployed by greg@everyone.ai; Sheet owned by Céline |
+| Google Apps Script + Google Sheet "Website" ([link](https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit)) | Form submissions | Script bound to the Sheet (Extensions → Apps Script); ask Greg or Céline for access |
 | MailerLite (account 1141313) | Newsletter signup | Same account as the WordPress site |
 | Givebutter | Donations | Same account as the WordPress site |
 | YouTube | Embedded videos | Videos are embedded from YouTube, never stored in the repository |
