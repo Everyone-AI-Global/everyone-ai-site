@@ -40,7 +40,7 @@ mkdir -p /tmp/eai-srv && ln -sfn "$PWD/docs" /tmp/eai-srv/everyone-ai-site
 node .claude/skills/site-release-check/audit.mjs http://127.0.0.1:8791/everyone-ai-site/
 ```
 
-After publishing, run it again on `https://gregrenard.github.io/everyone-ai-site/`. All pages at 1280, 390 and 360 px, in English, French and German. A run takes about 10 minutes for 25 pages, so start it in the background. `--pages slug,slug` checks a subset after a small change.
+After publishing, run it again on `https://everyone-ai-global.github.io/everyone-ai-site/`. All pages at 1280, 390 and 360 px, in English, French and German. A run takes about 10 minutes for 25 pages, so start it in the background. `--pages slug,slug` checks a subset after a small change.
 
 It fails on: horizontal overflow, H1 count other than one, menu not sticky, pre-render mirror still present, wrong `<html lang>`, empty image slots, text under 12 px, broken images, missing alt text, unresolved `{{ }}`, any console error or failed request, links without a name, dead anchors, dead internal links, CLS over 0.1.
 
