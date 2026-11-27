@@ -9,6 +9,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -37,6 +38,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -211,6 +213,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -239,6 +242,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -267,6 +271,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -295,6 +300,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -323,6 +329,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -351,6 +358,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -379,6 +387,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -407,6 +416,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -435,6 +445,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -463,6 +474,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -491,6 +503,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -519,6 +532,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -550,6 +564,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -627,6 +642,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -655,6 +671,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -683,6 +700,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -711,6 +729,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -782,6 +801,7 @@
    "aia-safety-builder/service",
    "formation",
    "international-coalition",
+   "youth-voices",
    "open-letter",
    "newsroom",
    "about",
@@ -944,7 +964,8 @@
   ],
   "Questions? Reach out at\npartners@everyone.ai": [
    "aia-safety-builder",
-   "aia-safety-builder/service"
+   "aia-safety-builder/service",
+   "youth-voices"
   ],
   "AïA Safety Builder is a product of everyone.AI ⎮ Presented at VivaTech 2026, Paris": [
    "aia-safety-builder",
@@ -3307,7 +3328,8 @@
    "newsroom"
   ],
   "iRAISE, International Research-driven Alliance for AI Serving Every child, an initiative by the Paris Peace Forum and everyone.AI": [
-   "international-coalition"
+   "international-coalition",
+   "youth-voices"
   ],
   "Google": [
    "international-coalition"
@@ -3512,6 +3534,306 @@
   ],
   "iRAISE, the coalition led by everyone.AI and the Paris Peace Forum, brings together researchers, industry and governments for AI that supports children.": [
    "international-coalition"
+  ],
+  "Youth Voices": [
+   "youth-voices"
+  ],
+  "Shaping the Future of AI, Together.": [
+   "youth-voices"
+  ],
+  "Young people should have a voice in shaping the technologies that influence their lives.": [
+   "youth-voices"
+  ],
+  "Since February 2025, everyone.AI has worked directly with young people to co-create educational resources, bring their perspectives into conversations with researchers, technology companies and policymakers, and advocate for their meaningful participation in AI design and governance.": [
+   "youth-voices"
+  ],
+  "Young people are stakeholders, not mere users.": [
+   "youth-voices"
+  ],
+  "How we work with youth": [
+   "youth-voices"
+  ],
+  "Watch the Youth Manifesto": [
+   "youth-voices"
+  ],
+  "Building AI’s future with young people": [
+   "youth-voices"
+  ],
+  "Nothing About Young People Without Young People": [
+   "youth-voices"
+  ],
+  "AI is already shaping how young people learn, create, communicate and build relationships. Yet their perspectives are too often missing from the conversations and decisions that will define their future.": [
+   "youth-voices"
+  ],
+  "At everyone.AI, we believe young people should be active contributors, not simply an audience or the subject of research.": [
+   "youth-voices"
+  ],
+  "Since February 2025, we have been creating opportunities for youth to share their experiences, contribute to our educational initiatives and engage directly with those developing and governing AI.": [
+   "youth-voices"
+  ],
+  "How We Work With Young People": [
+   "youth-voices"
+  ],
+  "Co-design": [
+   "youth-voices"
+  ],
+  "Through workshops and discussions, young people share how AI influences their daily lives, learning, relationships and aspirations, bringing perspectives that adults and researchers may overlook.": [
+   "youth-voices"
+  ],
+  "Dialogue": [
+   "youth-voices"
+  ],
+  "We create opportunities for young people to engage with researchers, technology companies and policymakers, bringing their experiences and priorities into discussions about AI’s future.": [
+   "youth-voices"
+  ],
+  "Shaping the conversation": [
+   "youth-voices"
+  ],
+  "Our educational initiatives are developed with input from young people themselves. Their feedback helps us make our workshops and resources more relevant, engaging and responsive to the questions their generation is asking about AI.": [
+   "youth-voices"
+  ],
+  "Youth voices on the global stage": [
+   "youth-voices"
+  ],
+  "Bringing Youth Perspectives Where Decisions Are Made": [
+   "youth-voices"
+  ],
+  "Young people deserve more than a symbolic seat at the table. They deserve opportunities to speak, be heard and contribute to the discussions shaping the technologies they use every day.": [
+   "youth-voices"
+  ],
+  "Through everyone.AI and the iRAISE international coalition, we help bring youth perspectives into conversations with scientists, technology leaders, international organizations and government representatives.": [
+   "youth-voices"
+  ],
+  "From Local Engagement to International Dialogue": [
+   "youth-voices"
+  ],
+  "February 2025 — AI Action Summit, Paris": [
+   "youth-voices"
+  ],
+  "The launch of the iRAISE coalition, co-led by everyone.AI and the Paris Peace Forum, marked the beginning of an international collaboration in which youth participation would become a central priority.": [
+   "youth-voices"
+  ],
+  "October 2025 — Paris Peace Forum": [
+   "youth-voices"
+  ],
+  "Youth perspectives continue to be represented in international conversations on AI, children and young people.": [
+   "youth-voices"
+  ],
+  "October 2025 — iRAISE Lab, San Francisco": [
+   "youth-voices"
+  ],
+  "Young people participated in the coalition’s work alongside international experts and partners, contributing their perspectives to discussions on AI and childhood.": [
+   "youth-voices"
+  ],
+  "January 2026 — iRAISE Diplomatic Roundtable, San Francisco": [
+   "youth-voices"
+  ],
+  "Hosted by the French and Indian Consulates.": [
+   "youth-voices"
+  ],
+  "February 2026 — IASEAI, Paris": [
+   "youth-voices"
+  ],
+  "April 2026 — Night of Ideas, San Francisco": [
+   "youth-voices"
+  ],
+  "May and September 2026 — Youth Voices at the iRAISE Webinar and Quarterly Meeting": [
+   "youth-voices"
+  ],
+  "June 15, 2026 — Youth Manifesto Launch, Paris": [
+   "youth-voices"
+  ],
+  "Young contributors brought their collective message to an international audience during an iRAISE event held under the French G7 Presidency, calling for youth participation in AI governance and design.": [
+   "youth-voices"
+  ],
+  "September 2026 — Magnifica Humanitas and AI Summit, Vatican": [
+   "youth-voices"
+  ],
+  "Generation Remix presented the iRAISE Youth Manifesto, extending its message to a new international audience.": [
+   "youth-voices"
+  ],
+  "November 2026 — Paris Peace Forum": [
+   "youth-voices"
+  ],
+  "Youth perspectives will continue to be represented in international conversations on AI, children and young people.": [
+   "youth-voices"
+  ],
+  "The iRAISE Youth Manifesto": [
+   "youth-voices"
+  ],
+  "Listen to Us. Include Us. Build with Us.": [
+   "youth-voices"
+  ],
+  "What kind of AI future do young people want?": [
+   "youth-voices"
+  ],
+  "In 2026, young people from around the world came together through the iRAISE coalition to share their hopes, concerns and expectations for generative AI.": [
+   "youth-voices"
+  ],
+  "Their collective work became\nThe Future We Want — Youth Perspectives on Generative AI\n, a manifesto written with and by young people, calling on world leaders and AI developers to include youth in decisions shaping their future.": [
+   "youth-voices"
+  ],
+  "Launched in Paris on June 15, 2026, during an event held under the French G7 Presidency, the Manifesto brings together voices across countries, cultures and experiences.": [
+   "youth-voices"
+  ],
+  "Young contributors": [
+   "youth-voices"
+  ],
+  "Countries": [
+   "youth-voices"
+  ],
+  "One": [
+   "youth-voices"
+  ],
+  "Shared message": [
+   "youth-voices"
+  ],
+  "More Than a Voice on Stage": [
+   "youth-voices"
+  ],
+  "“Dear World Leaders and AI Builders, the youth of the world have a message for you.”": [
+   "youth-voices"
+  ],
+  "Young people from across the world joined their voices in a collective video calling for AI that supports their learning, development, well-being and future opportunities.": [
+   "youth-voices"
+  ],
+  "Created With Young People, for Their Future": [
+   "youth-voices"
+  ],
+  "The Manifesto grew out of a global youth consultation involving questionnaires, discussions and contributions from young people across different countries.": [
+   "youth-voices"
+  ],
+  "A youth-led drafting process brought these perspectives together into a shared message, which was then reviewed, recorded and presented internationally.": [
+   "youth-voices"
+  ],
+  "The Youth of the World Call For:": [
+   "youth-voices"
+  ],
+  "Meaningful participation": [
+   "youth-voices"
+  ],
+  "Youth participation in AI regulatory bodies and policy discussions.": [
+   "youth-voices"
+  ],
+  "Developmentally appropriate AI": [
+   "youth-voices"
+  ],
+  "Standards that ensure AI products are safe for each stage of childhood development.": [
+   "youth-voices"
+  ],
+  "Transparency": [
+   "youth-voices"
+  ],
+  "Transparency from companies on the development of their products.": [
+   "youth-voices"
+  ],
+  "Education for the AI era": [
+   "youth-voices"
+  ],
+  "Universal educational design that includes AI literacy while preserving the ways young people learn best.": [
+   "youth-voices"
+  ],
+  "Read the Full Manifesto (PDF)": [
+   "youth-voices"
+  ],
+  "Meet Some of Our Youth Changemakers": [
+   "youth-voices"
+  ],
+  "Bella (Yerim) Kim": [
+   "youth-voices"
+  ],
+  "Youth Ambassador & Manifesto Co-Lead": [
+   "youth-voices"
+  ],
+  "Arthur Renard": [
+   "youth-voices",
+   "about"
+  ],
+  "Youth Ambassador & Co-Lead of the Manifesto": [
+   "youth-voices"
+  ],
+  "Victor Delvat": [
+   "youth-voices",
+   "about"
+  ],
+  "Youth Ambassador & Video Lead": [
+   "youth-voices"
+  ],
+  "Nikhil Gujral": [
+   "youth-voices",
+   "about"
+  ],
+  "Youth Speaker & Advocate": [
+   "youth-voices"
+  ],
+  "In their own words": [
+   "youth-voices"
+  ],
+  "The Future We Want, in Our Own Words.": [
+   "youth-voices"
+  ],
+  "Young people are not simply asking to be protected from the risks of AI. They are asking to participate in shaping its possibilities.": [
+   "youth-voices"
+  ],
+  "Their words reflect a shared ambition: AI should help young people learn, think critically, create, connect and thrive.": [
+   "youth-voices"
+  ],
+  "“The more we let AI think for us, the harder it is to think for ourselves.”": [
+   "youth-voices"
+  ],
+  "“These problems are solvable — but not without us.”": [
+   "youth-voices"
+  ],
+  "“Childhood is too important to treat as a live experiment.”": [
+   "youth-voices"
+  ],
+  "Young people and researchers around a table during an everyone.AI workshop": [
+   "youth-voices"
+  ],
+  "Youth contributors and the everyone.AI team at an iRAISE event": [
+   "youth-voices"
+  ],
+  "A young contributor speaking at the iRAISE Lab in San Francisco": [
+   "youth-voices"
+  ],
+  "Panel at the AI Action Summit in Paris, February 2025": [
+   "youth-voices"
+  ],
+  "Youth delegates at the Paris Peace Forum, with the Eiffel Tower behind them": [
+   "youth-voices"
+  ],
+  "A young participant at the iRAISE Diplomatic Roundtable in San Francisco": [
+   "youth-voices"
+  ],
+  "A young speaker at the IASEAI conference in Paris": [
+   "youth-voices"
+  ],
+  "Young speakers presenting at the Night of Ideas in San Francisco": [
+   "youth-voices"
+  ],
+  "Bella Kim, Arthur Renard and Victor Delvat, youth speakers at the iRAISE webinar and quarterly meeting": [
+   "youth-voices"
+  ],
+  "Youth contributors and partners at the launch of the iRAISE Youth Manifesto in Paris": [
+   "youth-voices"
+  ],
+  "The 2026 Summit on Magnifica Humanitas and AI": [
+   "youth-voices"
+  ],
+  "Paris Peace Forum, 10–11 November 2026": [
+   "youth-voices"
+  ],
+  "iRAISE Youth Manifesto": [
+   "youth-voices"
+  ],
+  "The iRAISE Youth Manifesto video": [
+   "youth-voices"
+  ],
+  "Youth Voices | everyone.AI": [
+   "youth-voices"
+  ],
+  "How everyone.AI works with young people to shape AI: co-design workshops, international youth dialogue and the iRAISE Youth Manifesto, The Future We Want.": [
+   "youth-voices"
   ],
   "Open Letter": [
    "open-letter"
@@ -4299,16 +4621,7 @@
   "Youth Contributors and Advocates": [
    "about"
   ],
-  "Arthur Renard": [
-   "about"
-  ],
-  "Nikhil Gujral": [
-   "about"
-  ],
   "Yerim Bella Kim": [
-   "about"
-  ],
-  "Victor Delvat": [
    "about"
   ],
   "Alex King": [
@@ -4522,6 +4835,9 @@
    "about"
   ],
   "Email Julien Etienne": [
+   "about"
+  ],
+  "Maï Nguyen on LinkedIn": [
    "about"
   ],
   "Jean-Pierre Levieux on LinkedIn": [
