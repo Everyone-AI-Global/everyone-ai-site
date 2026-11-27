@@ -1139,8 +1139,20 @@
           // (the pick path's credit/credit-href setAttributes) need this
           // flag, not complete, to know a load is in flight.
           this._loadPending = true;
-          this._img.src = url;
-          this._ghost.src = url;
+          /* eai: load offscreen slots near the viewport */
+          const eaiGo = () => { this._img.src = url; this._ghost.src = url; };
+          if (!prev && !this._eaiSeen && 'IntersectionObserver' in window) {
+            if (this._eaiWant !== url) {
+              this._eaiWant = url;
+              if (this._eaiIo) this._eaiIo.disconnect();
+              this._eaiIo = new IntersectionObserver((es) => {
+                if (!es.some((e) => e.isIntersecting)) return;
+                this._eaiIo.disconnect(); this._eaiSeen = true;
+                if (this._eaiWant === url) eaiGo();
+              }, { rootMargin: '600px' });
+              this._eaiIo.observe(this);
+            }
+          } else eaiGo();
         } else {
           // Same-src re-render — release if settled, so an ingest-set
           // spinner can't stick after a byte-identical re-upload (same

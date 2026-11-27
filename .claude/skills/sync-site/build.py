@@ -721,6 +721,48 @@ def patch_image_slot():
         f.write(js)
 
 
+SLOT_LAZY_MARK = "/* eai: load offscreen slots near the viewport */"
+
+
+def patch_image_slot_lazy():
+    """Load image-slot pictures only when they come near the viewport (launch plan row 1, 27 Nov).
+
+    The Newsroom has 57 slots (about 2 MB of 1200-1600 px thumbnails shown at 328 px). image-slot.js
+    set every src on first render, so on a phone all of them competed with the banner and the
+    measured LCP was about 4 s (target 2.5 s). loading="lazy" cannot be used: the <img> stays
+    display:none until its load event, and Chrome never loads a hidden lazy image. Instead the first
+    src assignment waits for an IntersectionObserver on the slot (600 px margin); a slot already
+    filled, or a browser without IntersectionObserver, loads at once as before.
+    """
+    path = os.path.join(OUT, "image-slot.js")
+    if not os.path.exists(path):
+        return
+    js = open(path, encoding="utf-8").read()
+    if SLOT_LAZY_MARK in js:
+        return
+    a = "          this._img.src = url;\n          this._ghost.src = url;\n"
+    if js.count(a) != 1:
+        print("image-slot lazy patch inert: image-slot.js changed")
+        return
+    b = ("          " + SLOT_LAZY_MARK + "\n"
+         "          const eaiGo = () => { this._img.src = url; this._ghost.src = url; };\n"
+         "          if (!prev && !this._eaiSeen && 'IntersectionObserver' in window) {\n"
+         "            if (this._eaiWant !== url) {\n"
+         "              this._eaiWant = url;\n"
+         "              if (this._eaiIo) this._eaiIo.disconnect();\n"
+         "              this._eaiIo = new IntersectionObserver((es) => {\n"
+         "                if (!es.some((e) => e.isIntersecting)) return;\n"
+         "                this._eaiIo.disconnect(); this._eaiSeen = true;\n"
+         "                if (this._eaiWant === url) eaiGo();\n"
+         "              }, { rootMargin: '600px' });\n"
+         "              this._eaiIo.observe(this);\n"
+         "            }\n"
+         "          } else eaiGo();\n")
+    js = js.replace(a, b, 1)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(js)
+
+
 def main():
     for entry in os.listdir(OUT):
         full = os.path.join(OUT, entry)
@@ -734,6 +776,7 @@ def main():
         os.remove(os.path.join(OUT, "index.html"))
 
     patch_image_slot()
+    patch_image_slot_lazy()
     for page in PAGES:
         d = build_page(page)
         print("page      %s" % os.path.relpath(d, REPO))
