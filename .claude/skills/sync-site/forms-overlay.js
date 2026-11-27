@@ -33,6 +33,40 @@
     pt: 'A sua aplicação de e-mail abriu com a mensagem. Clique em Enviar para concluir.',
     zh: '您的邮件应用已打开并填好了内容，请在其中点击发送。'
   };
+  var THANKS = {
+    en: 'Thank you! Your message has been sent.',
+    fr: 'Merci ! Votre message a bien été envoyé.',
+    es: '¡Gracias! Su mensaje ha sido enviado.',
+    de: 'Vielen Dank! Ihre Nachricht wurde gesendet.',
+    nl: 'Dank u! Uw bericht is verzonden.',
+    it: 'Grazie! Il suo messaggio è stato inviato.',
+    pt: 'Obrigado! A sua mensagem foi enviada.',
+    zh: '谢谢！您的信息已发送。'
+  };
+  function note(f, text) {
+    var n = f.querySelector('[data-eai-form-note]');
+    if (!n) {
+      n = document.createElement('p');
+      n.setAttribute('data-eai-form-note', '');
+      n.setAttribute('role', 'status');
+      n.style.cssText = "margin:16px 0 0;font:600 15px/1.5 'Open Sans',sans-serif;color:#2f855a";
+      f.appendChild(n);
+    }
+    n.textContent = text;
+  }
+  // A page with its own submit handler resets the form and shows its own thanks. A form with
+  // no handler (Contact) would otherwise give no feedback: if the visitor's text is still in
+  // the fields shortly after the post, reset the form and show the thanks here.
+  function thankIfUnhandled(f) {
+    var typed = Array.prototype.filter.call(f.elements, function (el) {
+      return el.value && (el.tagName === 'TEXTAREA' || /^(text|email|url|tel)$/.test(el.type));
+    }).map(function (el) { return [el, el.value]; });
+    setTimeout(function () {
+      if (!f.isConnected || !typed.some(function (p) { return p[0].value === p[1]; })) return;
+      f.reset();
+      note(f, THANKS[document.documentElement.lang] || THANKS.en);
+    }, 400);
+  }
   function isNewsletter(f) {
     return f.querySelector('input[type=email]') && !f.querySelector('textarea') &&
       f.querySelectorAll('input:not([type=hidden]),select').length === 1;
@@ -53,6 +87,9 @@
   }
   document.addEventListener('submit', function (e) {
     var f = e.target;
+    // Never let the browser submit natively: these forms have no action, so a native submit
+    // reloads the page with every field in the address bar (name, email, message).
+    if (C.formEndpoint || isNewsletter(f)) e.preventDefault();
     if (isNewsletter(f)) {
       if (C.newsletter) subscribe(f.querySelector('input[type=email]').value);
       return;
@@ -68,6 +105,7 @@
       fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
       var opt = f.querySelector('input[name=newsletter]');
       if (opt && opt.checked && C.newsletter && body.get('email')) subscribe(body.get('email'));
+      thankIfUnhandled(f);
       return;
     }
     e.preventDefault();
@@ -75,13 +113,6 @@
     var page = document.title.split('|')[0].trim();
     location.href = 'mailto:' + C.contactEmail + '?subject=' + encodeURIComponent('Website message: ' + page) +
       '&body=' + encodeURIComponent(lines(f));
-    var note = f.querySelector('[data-eai-form-note]');
-    if (!note) {
-      note = document.createElement('p');
-      note.setAttribute('data-eai-form-note', '');
-      note.style.cssText = "margin:16px 0 0;font:600 15px/1.5 'Open Sans',sans-serif;color:#2f855a";
-      f.appendChild(note);
-    }
-    note.textContent = NOTE[document.documentElement.lang] || NOTE.en;
+    note(f, NOTE[document.documentElement.lang] || NOTE.en);
   }, true);
 })();
