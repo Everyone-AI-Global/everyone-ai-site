@@ -60,6 +60,11 @@
       "role": "content"
     },
     {
+      "design": "Youth Voices.dc.html",
+      "slug": "youth-voices",
+      "role": "content"
+    },
+    {
       "design": "Open Letter.dc.html",
       "slug": "open-letter",
       "role": "content"

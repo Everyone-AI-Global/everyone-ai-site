@@ -3,18 +3,53 @@
     "Old WordPress addresses that do not exist on the new site, found by diffing https://everyone.ai/sitemap.xml (and its post, page, project, category and project_category sitemaps) against docs/sitemap.xml on 2026-11-27.",
     "make-redirects.py turns each entry into docs/<old>/index.html: a meta refresh plus a canonical link to the new page, which search engines treat as a permanent redirect. GitHub Pages has no server-side redirects.",
     "NOT ACTIVE: deploy.sh does not run make-redirects.py. Run it with --apply only at the DNS switch, once Gregory gives the go and the targets marked 'pending' are confirmed.",
-    "status: 'ready' = target is obvious; 'pending' = target is a guess awaiting Laurent's answer (mail of 27 Nov); 'port' = the old page has content that must be brought over instead of redirected."
+    "status: 'ready' = target is obvious; 'pending' = target is a guess awaiting Laurent's answer (mail of 27 Nov); 'port' = the old page has content that must be brought over instead of redirected (Youth Voices was ported on 27 Nov and is no longer listed)."
   ],
   "redirects": {
-    "accesibility-statement": {"to": "accessibility-statement/", "status": "ready", "why": "Old misspelled slug of the same page."},
-    "project/international-coalition": {"to": "workshop-dec10th/", "status": "ready", "why": "Same event: the 10 Dec 2024 International Coalition kickoff workshop."},
-    "category/in-the-news": {"to": "newsroom/", "status": "ready", "why": "WordPress category archive; press items live in the Newsroom."},
-    "category/uncategorized": {"to": "newsroom/", "status": "ready", "why": "WordPress category archive."},
-    "project_category/next-events": {"to": "newsroom/", "status": "ready", "why": "Events are listed in the Newsroom."},
-    "project_category/past-events": {"to": "newsroom/", "status": "ready", "why": "Events are listed in the Newsroom."},
-    "pledge": {"to": "open-letter/", "status": "pending", "why": "Responsible AI for Children Pledge (2024). Closest page is the Open Letter; Laurent to confirm or ask for the page to be ported."},
-    "project/conference-ai-cafe": {"to": "newsroom/", "status": "pending", "why": "AI Café conference, San Francisco, 22 Nov 2024 (French content). Laurent to confirm a redirect is enough."},
-    "project/conference12fevrier": {"to": "newsroom/", "status": "pending", "why": "Beneficial AI for Children conference, Issy-les-Moulineaux, 12 Feb 2025 (French content). Laurent to confirm a redirect is enough."},
-    "youth-voices": {"to": null, "status": "port", "why": "Gaelle's Youth Voices page (WordPress, last modified 10 Nov 2026). Must be ported as a real page before the switch, not redirected."}
+    "accesibility-statement": {
+      "to": "accessibility-statement/",
+      "status": "ready",
+      "why": "Old misspelled slug of the same page."
+    },
+    "project/international-coalition": {
+      "to": "workshop-dec10th/",
+      "status": "ready",
+      "why": "Same event: the 10 Dec 2024 International Coalition kickoff workshop."
+    },
+    "category/in-the-news": {
+      "to": "newsroom/",
+      "status": "ready",
+      "why": "WordPress category archive; press items live in the Newsroom."
+    },
+    "category/uncategorized": {
+      "to": "newsroom/",
+      "status": "ready",
+      "why": "WordPress category archive."
+    },
+    "project_category/next-events": {
+      "to": "newsroom/",
+      "status": "ready",
+      "why": "Events are listed in the Newsroom."
+    },
+    "project_category/past-events": {
+      "to": "newsroom/",
+      "status": "ready",
+      "why": "Events are listed in the Newsroom."
+    },
+    "pledge": {
+      "to": "open-letter/",
+      "status": "pending",
+      "why": "Responsible AI for Children Pledge (2024). Closest page is the Open Letter; Laurent to confirm or ask for the page to be ported."
+    },
+    "project/conference-ai-cafe": {
+      "to": "newsroom/",
+      "status": "pending",
+      "why": "AI Café conference, San Francisco, 22 Nov 2024 (French content). Laurent to confirm a redirect is enough."
+    },
+    "project/conference12fevrier": {
+      "to": "newsroom/",
+      "status": "pending",
+      "why": "Beneficial AI for Children conference, Issy-les-Moulineaux, 12 Feb 2025 (French content). Laurent to confirm a redirect is enough."
+    }
   }
 }

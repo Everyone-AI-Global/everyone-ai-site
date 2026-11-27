@@ -56,3 +56,4 @@ Social hashtag: #BeneficialAIforChildren
 - [Please watch the Webinar](https://everyone.ai/thank-you-access-webinar/): Webinar: The Future of Child Development in the AI Era.
 - [Events](https://everyone.ai/events/): Past and upcoming events of everyone.AI.
 - [Blog](https://everyone.ai/blog/): News and updates from everyone.AI.
+- [Youth Voices](https://everyone.ai/youth-voices/): How everyone.AI works with young people to shape AI: co-design workshops, international youth dialogue and the iRAISE Youth Manifesto, The Future We Want.

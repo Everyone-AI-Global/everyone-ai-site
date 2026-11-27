@@ -558,7 +558,8 @@ def unify_header(html):
     """
     if "aiaOpen" in html:
         return html
-    home = open(os.path.join(SRC, "Home.dc.html"), encoding="utf-8").read()
+    # Patched, so menu entries added through page-patches.json (Youth Voices) reach every page.
+    home = apply_patches(open(os.path.join(SRC, "Home.dc.html"), encoding="utf-8").read(), "Home.dc.html")
     m = re.search(r'<sc-if value="\{\{ initOpen \}\}".*?</sc-if>(?=\n</div>\n<a href="Newsroom\.dc\.html")', home, re.S)
     if not m or "aiaOpen" not in m.group(0):
         raise SystemExit("unify_header: Initiatives dropdown not found in Home.dc.html")

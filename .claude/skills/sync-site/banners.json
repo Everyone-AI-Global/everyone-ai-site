@@ -38,5 +38,9 @@
   "About.dc.html": {
     "img": "assets/banners/about.webp",
     "caps": true
+  },
+  "Youth Voices.dc.html": {
+    "img": "assets/banners/youth-voices.webp",
+    "full": true
   }
 }
