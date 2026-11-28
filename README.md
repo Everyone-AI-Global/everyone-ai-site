@@ -117,12 +117,11 @@ Main scripts in `.claude/skills/sync-site/`: `deploy.sh` (runs everything), `bui
 
 Each step needs the team's go; the order is in Priya's launch plan.
 
-1. Port the Youth Voices page from WordPress (`/youth-voices`).
-2. Confirm the targets marked `pending` in `redirects.json`, then `python3 .claude/skills/sync-site/make-redirects.py --apply` writes a small redirect page for each old WordPress address that no longer exists. Without `--apply` it only prints the plan.
-3. Move the launch video (`AI-Action-Summit-International-Coalition-Launch-Video.mp4`, still on WordPress) to YouTube: it stops working when WordPress goes away.
-4. Build without `--preview` (removes `noindex`), add `docs/CNAME` containing `everyone.ai`, push.
-5. Switch the DNS (next section), then turn on "Enforce HTTPS" in the repository's Pages settings.
-6. Submit `https://everyone.ai/sitemap.xml` in Google Search Console, check the forms, the newsletter and the donation widget, then send the new Google Ad Grants request.
+1. Confirm the targets marked `pending` in `redirects.json`, then `python3 .claude/skills/sync-site/make-redirects.py --apply` writes a small redirect page for each old WordPress address that no longer exists. Without `--apply` it only prints the plan.
+2. Move the launch video (`AI-Action-Summit-International-Coalition-Launch-Video.mp4`, still on WordPress) to YouTube: it stops working when WordPress goes away.
+3. Build without `--preview` (removes `noindex`), add `docs/CNAME` containing `everyone.ai`, push.
+4. Switch the DNS (next section), then turn on "Enforce HTTPS" in the repository's Pages settings.
+5. Submit `https://everyone.ai/sitemap.xml` in Google Search Console, check the forms, the newsletter and the donation widget, then send the new Google Ad Grants request.
 
 ### DNS transfer
 
