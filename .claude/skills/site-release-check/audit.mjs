@@ -8,12 +8,19 @@ import { spawn } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
 const base = argv[0].replace(/\/?$/, '/');
 const opt = n => { const i = argv.indexOf(n); return i > 0 ? argv[i + 1] : null; };
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// CHROME overrides; otherwise the first Chrome found on macOS, Windows or Linux.
+const CHROME = process.env.CHROME || [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ...['PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'].filter(v => process.env[v])
+    .map(v => path.join(process.env[v], 'Google', 'Chrome', 'Application', 'chrome.exe')),
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+].find(p => fs.existsSync(p)) || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const VIEWPORTS = [[1280, 844, 'en'], [390, 844, 'fr'], [360, 640, 'de']];
 const GENERIC = /^(learn more|read more|click here|more|here)$/i;
 const CLS_MAX = 0.1, LCP_MAX = 2500;

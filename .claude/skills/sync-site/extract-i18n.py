@@ -26,7 +26,10 @@ import threading
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.getcwd(), "docs")
 DATA = json.load(open(os.path.join(HERE, "pages.json"), encoding="utf-8"))
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+sys.path.insert(0, HERE)
+from prerender import find_chrome  # noqa: E402  (same Chrome lookup, honours $CHROME)
+
+CHROME = find_chrome()
 WIDTHS = (1400, 420)
 
 

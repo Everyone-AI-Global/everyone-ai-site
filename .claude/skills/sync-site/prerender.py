@@ -39,7 +39,22 @@ OUT = os.path.join(REPO, "docs")
 DATA = json.load(open(os.path.join(HERE, "pages.json"), encoding="utf-8"))
 SLUGS = [p["slug"] for p in DATA["pages"] if not p.get("_comment")]
 
-CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+
+def find_chrome():
+    """CHROME overrides; otherwise the first Chrome found on macOS, Windows or Linux."""
+    if os.environ.get("CHROME"):
+        return os.environ["CHROME"]
+    candidates = [MAC_CHROME]
+    for var in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if os.environ.get(var):
+            candidates.append(os.path.join(os.environ[var], "Google", "Chrome", "Application", "chrome.exe"))
+    candidates += ["/usr/bin/google-chrome", "/usr/bin/chromium"]
+    return next((p for p in candidates if os.path.exists(p)), MAC_CHROME)
+
+
+CHROME = find_chrome()
 SWAP_CSS = "x-dc{display:none}#dc-prerender{position:absolute;top:0;left:0;width:100%}#dc-root:not(:empty)~#dc-prerender{display:none}"
 STYLE = '<style id="dc-prerender-css">' + SWAP_CSS + "</style>"
 # The runtime fills #dc-root above the mirror and lays out before the mirror goes away, so

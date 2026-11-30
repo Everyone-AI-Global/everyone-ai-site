@@ -40,7 +40,8 @@ GitHub Pages serves the `docs/` folder of the `main` branch as is. There is no C
 
 ## 3. Setup (once)
 
-- macOS (the build uses the macOS `sed`), Python 3 with Pillow (`pip3 install Pillow`), Node 22 or later (for the browser audit), Google Chrome in `/Applications` (or set `CHROME=/path/to/chrome`).
+- macOS or Windows, Python 3 with Pillow (`pip3 install Pillow`), Node 22 or later (for the browser audit), Google Chrome. The scripts find Chrome in its usual place on macOS, Windows and Linux; set `CHROME=/path/to/chrome` if it is elsewhere.
+- On Windows, also install Git for Windows, which brings Git Bash: `winget install Git.Git` and `winget install OpenJS.NodeJS.LTS`, then `python -m pip install --user Pillow`. Run the `bash ...` commands from Git Bash, or from PowerShell as `& "C:\Program Files\Git\bin\bash.exe" check.sh`. Plain `bash` in PowerShell is usually the WSL launcher, which does not work for this build. Set `PYTHONUTF8=1` when you run a Python script directly, such as `extract-i18n.py`; `deploy.sh` and `check.sh` set it themselves.
 - Write access to this repository (ask an admin of Everyone-AI-Global: Laurent, Marc or Greg).
 - `git clone https://github.com/Everyone-AI-Global/everyone-ai-site.git`, then run every command from the repository root.
 

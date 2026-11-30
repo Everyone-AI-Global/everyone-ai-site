@@ -19,6 +19,8 @@
 #   --media    also download hotlinked videos (large; default: leave external + WARN)
 #   --preview  mark every page noindex (use while served from a github.io project path)
 set -euo pipefail
+# Read and write files as UTF-8 everywhere (Windows Python otherwise defaults to cp1252).
+export PYTHONUTF8=1
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
@@ -48,7 +50,8 @@ python3 "$SKILL_DIR/build.py" $PREVIEW_FLAG
 
 echo "==> 3/5  bump sitemap <lastmod> to today"
 TODAY="$(date +%F)"
-sed -i '' "s|<lastmod>[^<]*</lastmod>|<lastmod>$TODAY</lastmod>|g" docs/sitemap.xml
+# Python, not `sed -i`: BSD (macOS) and GNU (Linux, Git Bash on Windows) sed disagree on -i.
+python3 -c 'import re,sys; p="docs/sitemap.xml"; s=open(p,encoding="utf-8").read(); open(p,"w",encoding="utf-8",newline="").write(re.sub(r"<lastmod>[^<]*</lastmod>","<lastmod>"+sys.argv[1]+"</lastmod>",s))' "$TODAY"
 
 echo "==> 4/5  static pre-render (headless): real content for no-JS / non-JS crawlers"
 python3 "$SKILL_DIR/prerender.py"

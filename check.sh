@@ -12,8 +12,10 @@
 #    phones (390 px French, 360 px German) and fails on horizontal overflow, H1 count, broken
 #    or unlabeled images, text under 12 px, console errors, failed requests, dead links and
 #    anchors, layout shift (CLS) over 0.1. Warns on LCP over 2.5 s and generic button labels.
-# Needs macOS, Python 3 + Pillow, Google Chrome, Node 22+. Takes about 10-15 minutes.
+# Needs macOS (or Windows with Git Bash), Python 3 + Pillow, Google Chrome, Node 22+.
+# Takes about 10-15 minutes.
 set -euo pipefail
+export PYTHONUTF8=1
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 BUILD=1; AUDIT_ARGS=()
