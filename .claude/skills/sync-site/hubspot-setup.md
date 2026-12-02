@@ -17,7 +17,7 @@ Check: Settings > Tracking & Analytics > Tracking code. The script URL there mus
 
 ## 2. Stop HubSpot collecting the forms a second time
 
-With the tracking code on the page, HubSpot can also "collect" any HTML form it sees. The site already sends every submission itself, so a second copy would be a duplicate. Marketing > Forms > Non-HubSpot forms (or Settings > Marketing > Forms): turn off **Collect data from website forms**. The site also marks each form `data-hs-do-not-collect="true"`.
+With the tracking code on the page, HubSpot can also "collect" any HTML form it sees. The site already sends every submission itself, so a second copy would be a duplicate. Marketing > Forms > Non-HubSpot forms (or Settings > Marketing > Forms): turn off **Collect data from website forms**. The site also marks each form `data-hs-do-not-collect="true"`. Done on 2026-12-02.
 
 ## 3. Data privacy and the Newsletter subscription type
 
@@ -61,7 +61,7 @@ Account spam settings (Settings > Marketing > Forms, or the Spam section): turn 
 
 Each form's ID (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`, in the form's address or its embed code) goes in `hubspot.forms` under the name in the first column without "Website - ". The verify step fails on a malformed ID and warns while one is missing.
 
-Also create **Website - Test** with all the fields above (created 2026-12-02: ID `2556a464-4e45-4d06-a1f7-567c22af8c7a`). To test, point the site's forms at it in a local build that is never pushed, then delete the test contacts. Never test on the real forms.
+Also create **Website - Test** with all the fields above (created 2026-12-02: ID `2556a464-4e45-4d06-a1f7-567c22af8c7a`). To test, point the site's forms at it in a local build that is never pushed, then delete the test contacts. Never test on the real forms. Tested on 2026-12-02 from the Contact page: the submission, every property (profile_type, message, hs_language), the marketing contact status and the Newsletter subscription with the visitor's text all arrived.
 
 ## 6. Move the newsletter list from MailerLite
 
