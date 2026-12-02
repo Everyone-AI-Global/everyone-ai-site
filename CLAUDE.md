@@ -9,7 +9,7 @@ Rules for this repository:
 - Before every commit that will be pushed, run the full check from the repository root: `bash check.sh`. It rebuilds the site, runs the verify gates (SEO head, sitemap, links, images, forms, translations) and the browser audit of every page on desktop (1280 px) and phones (390 and 360 px). Never push if it fails. Read every `WARN` and report them. A change is done only when `check.sh` passes and the changed page has been looked at on desktop and mobile.
 - When English text changes, run `extract-i18n.py` after the build, add the translations for fr, es, de, nl, it, pt in `i18n/<lang>.json` (same number of `\n` as the English key), then build again.
 - Keep the brand names as they are: everyone.AI, AïA, AïA Safety Builder, CALIBER, SRL4Children, iRAISE.
-- Do not submit the site's forms or subscribe addresses to MailerLite while testing: they write to the team's real Sheet and list.
+- Do not submit the site's forms or subscribe addresses to MailerLite or HubSpot while testing: they write to the team's real Sheet, list and CRM. Test HubSpot only against the "Website - Test" form (see `hubspot-setup.md`) in a build that is never pushed.
 - Never commit videos. Keep images in WebP under 150 KB.
 - Do not add `docs/CNAME`, remove `--preview`, or run `make-redirects.py --apply` without an explicit go: those steps switch the live everyone.ai site.
 - Commit messages in English, with a body that says what was wrong, why it was fixed this way, and what was checked. Ask before pushing unless the person you work with has said otherwise.

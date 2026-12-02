@@ -22,7 +22,7 @@ The full explanation is in `README.md` at the repository root; read it once. Thi
 | Banner image or title | `banners.json` (images in `docs/assets/banners/`, 1455 × 190). |
 | Google description of a page | `descriptions.json` (150–155 characters), plus its translations. |
 | Image | `docs/assets/` (WebP, ≤ 1600 px, < 150 KB; team portraits 600 × 600 greyscale). |
-| Forms, newsletter, donation, address | `site-config.json` (forms → Apps Script `forms-apps-script.gs` → Google Sheet "Website"; newsletter → MailerLite). |
+| Forms, newsletter, donation, address | `site-config.json` (forms → HubSpot, one form per site form, `hubspot-setup.md`; in parallel → Apps Script `forms-apps-script.gs` → Google Sheet "Website"; newsletter → HubSpot once its form ID is set, MailerLite until then). |
 | Translation | `i18n/<lang>.json` for fr, es, de, nl, it, pt. |
 | Old WordPress address | `redirects.json` — inactive until the DNS switch, never `make-redirects.py --apply` without an explicit go. |
 
@@ -55,6 +55,6 @@ Commit in English with a body that says what was wrong, why it was fixed this wa
 
 ## Never
 
-- Submit the site's forms or subscribe a real address to MailerLite while testing (they write to the team's real Sheet and list). To probe MailerLite, post an invalid email.
+- Submit the site's forms or subscribe a real address to MailerLite or HubSpot while testing (they write to the team's real Sheet, list and CRM). To probe MailerLite, post an invalid email. Test HubSpot only against the "Website - Test" form, in a build that is never pushed.
 - Commit videos (link to YouTube instead).
 - Add `docs/CNAME`, drop `--preview`, or apply the redirects without an explicit go: those switch the live everyone.ai.

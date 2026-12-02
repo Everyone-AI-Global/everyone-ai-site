@@ -5,7 +5,7 @@ The new everyone.AI website: a static site built from Claude Design pages, publi
 - Repository: https://github.com/Everyone-AI-Global/everyone-ai-site
 - Preview: https://everyone-ai-global.github.io/everyone-ai-site/ (marked `noindex`, so Google ignores it)
 - Launch plan and owners: Priya's "Website launch plan: move to everyone.ai and DNS switch" Google Sheet, https://docs.google.com/spreadsheets/d/1Szdpxj1AnWOmRJvowADpMgclZe_4dcqeM8W-Rfu59zk/edit (tabs Plan, People, FR Review; each owner fills the Target date and Status of their rows)
-- Form submissions: the "Website" Google Sheet, https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit (owned by Céline; one tab per form plus a Summary tab; do not rename the tabs, the site writes to them by name)
+- Form submissions: HubSpot (account 245570410, one form per site form, setup in `.claude/skills/sync-site/hubspot-setup.md`), and in parallel until HubSpot is proven the "Website" Google Sheet, https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit (owned by Céline; one tab per form plus a Summary tab; do not rename the tabs, the site writes to them by name)
 
 This README is written for a person or for Claude Code working on the site. If you use Claude Code, open it in this folder and ask for changes in plain words ("change Julien's title on the About page", "add a news item to the Newsroom"); this file and `CLAUDE.md` tell it how the repository works. Two Claude Code skills ship with the repository and load automatically: `sync-site` (how to make a change, rebuild, translate, validate and publish) and `site-release-check` (the full release checklist: verify gates, browser audit on desktop and phones, performance, Google Ad Grants requirements, forms, donations). They are the same procedures Greg used to build and check the site.
 
@@ -57,7 +57,7 @@ All build files live in `.claude/skills/sync-site/`.
 | Change a page banner or its title | `banners.json` | Banner images are in `docs/assets/banners/` (1455 × 190). |
 | Change a page's Google description | `descriptions.json` | 150–155 characters. Add the translations too (see translations). |
 | Add or replace an image | `docs/assets/` | WebP, under 150 KB. Team portraits: `docs/assets/team-<name>.webp`, 600 × 600, greyscale. |
-| Change the forms, the newsletter, the donation widget, the postal address | `site-config.json` | Forms post to a Google Apps Script (source: `forms-apps-script.gs`) that writes to Céline's "Website" Google Sheet, one tab per form. The newsletter posts to MailerLite. Do not rename the Sheet tabs. |
+| Change the forms, the newsletter, the donation widget, the postal address | `site-config.json` | Forms post from the visitor's browser to HubSpot, one HubSpot form per site form (`hubspot` block; setup and IDs: `hubspot-setup.md`). They also post to a Google Apps Script (source: `forms-apps-script.gs`) that writes to Céline's "Website" Google Sheet, one tab per form, while `formEndpoint` is set. The newsletter posts to HubSpot once its form ID is set, to MailerLite until then. The same file loads the HubSpot tracking code and its cookie banner. Do not rename the Sheet tabs. |
 | Fix or add a translation | `i18n/<lang>.json` | See below. |
 | Old WordPress addresses | `redirects.json` | Not active yet: see section 7. |
 
@@ -169,6 +169,7 @@ The domain stays where it is: only the records that say where the website lives 
 |---|---|---|
 | GitHub (Everyone-AI-Global) | Code and hosting | Admins: Laurent, Marc, Greg |
 | Google Apps Script + Google Sheet "Website" ([link](https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit)) | Form submissions | Script bound to the Sheet (Extensions → Apps Script); ask Greg or Céline for access |
-| MailerLite (account 1141313) | Newsletter signup | Same account as the WordPress site |
+| HubSpot (account 245570410, "everyone.AI") | Form submissions, newsletter, tracking code and cookie banner | Setup: `.claude/skills/sync-site/hubspot-setup.md`; needs a HubSpot super admin |
+| MailerLite (account 1141313) | Newsletter signup until the HubSpot Newsletter form is live | Same account as the WordPress site; export the list into HubSpot on the switch day |
 | Givebutter | Donations | Same account as the WordPress site |
 | YouTube | Embedded videos | Videos are embedded from YouTube, never stored in the repository |

@@ -11,7 +11,7 @@ Report each section as PASS, FAIL or NOT CHECKED, with the measured number. Neve
 
 ## Rules for running it
 
-- Do not submit a form from a browser on the user's machine without saying so. Forms now write real rows to the team's Google Sheet; delete any test row afterwards. `audit.mjs` never submits.
+- Do not submit a form from a browser on the user's machine without saying so. Forms now write real contacts to HubSpot and real rows to the team's Google Sheet; delete any test contact and row afterwards. `audit.mjs` never submits.
 - Do not subscribe a real address to the MailerLite list. To check that the endpoint is alive, post an invalid email: it answers `"The email field must be a valid email address."`.
 - Measure with an empty cache. A reused Chrome profile hid a CLS of 1.02 and reported 0.
 - A test that does not use the visitor's conditions proves little. Layout shift must be measured on a throttled mobile with the cache disabled.
@@ -80,7 +80,8 @@ Team rule of 2026-10-29: at most 1600 px on the long side, WebP, under 200 KiB, 
 - USD: `<givebutter-widget>` renders on `/donate/`.
 - Donate: the widget reserves its height (`min-height`), otherwise it adds about 0.12 of layout shift.
 - EUR: the link lands on the campaign page of Globale Philanthropie and not on a 404.
-- Newsletter: the request goes to MailerLite with `fields[email]`.
+- Newsletter: the request goes to the HubSpot Newsletter form when `hubspot.forms.Newsletter` is set, otherwise to MailerLite with `fields[email]`.
+- HubSpot: every form with an ID in `hubspot.forms` posts to `api.hsforms.com/submissions/v3/integration/submit/<portalId>/<formId>` (see `sync-site/hubspot-setup.md`). The tracking code loads on the `trackingHosts` only and its cookie banner must appear on a first visit from the EU (check in a private window). The headless audit never loads it.
 - Forms: `formEndpoint` in `site-config.json` is the Apps Script web app (source `sync-site/forms-apps-script.gs`) that writes each form to its tab of the "Website" Google Sheet, chosen by `formTabs`; the Summary tab counts rows. A real submission writes a real row and the team sees it in Summary: test against a local server, then delete the rows. If `formEndpoint` is ever emptied, the forms fall back to the visitor's email app, which is not good enough for a Google submission.
 - Every page exists in the 8 languages. `extract-i18n.py --missing <lang>` lists what is left. Expected English for now: the AïA method document (about 500 strings), the privacy policy and the terms, until a scientific or legal owner validates a translation. Anything else left in English is a defect.
 - After changing English text, check the translations too. Renaming a key keeps the translation, including a wording that the change was meant to remove ("Our Esteemed Signatories", "Head of ML").

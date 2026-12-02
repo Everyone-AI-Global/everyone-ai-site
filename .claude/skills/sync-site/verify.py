@@ -268,6 +268,23 @@ if '"Contact.dc.html"' in read(os.path.join(OUT, "SiteHeader.dc.html")) or "cont
     bad("Contact missing from the main menu")
 if not _cfg["formEndpoint"]:
     warning("forms open the visitor's email app: set formEndpoint in site-config.json")
+_hub = _cfg.get("hubspot") or {}
+_uuid = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+_missing = [n for n, v in (_hub.get("forms") or {}).items() if not v]
+if _missing:
+    warning("not sent to HubSpot yet (no form ID in site-config.json hubspot.forms): " + ", ".join(_missing))
+for _n, _v in (_hub.get("forms") or {}).items():
+    if _v and not _uuid.match(_v):
+        bad("hubspot.forms[%r] is not a HubSpot form ID (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx): %r" % (_n, _v))
+for _t in set((_cfg.get("formTabs") or {}).values()) - {"Home contact"}:
+    if _hub.get("forms") is not None and _t not in _hub["forms"]:
+        bad("formTabs sends %r, which has no entry in hubspot.forms" % _t)
+if any((_hub.get("forms") or {}).values()) and not str(_hub.get("subscriptionTypeId", "")).isdigit():
+    warning("hubspot.subscriptionTypeId is empty: ticked newsletter and consent boxes do not subscribe anyone in HubSpot")
+if _hub.get("trackingScript") and not re.match(r"^https://js(-[a-z0-9]+)?\.hs-scripts\.com/%s\.js$" % re.escape(str(_hub.get("portalId"))), _hub["trackingScript"]):
+    bad("hubspot.trackingScript is not the tracking code of account %s" % _hub.get("portalId"))
+if 'data-hs-do-not-collect' not in read(os.path.join(OUT, "eai-forms.js")):
+    bad("eai-forms.js does not stop HubSpot from collecting the site's forms a second time")
 _donate = read(page_file("donate"))
 if "givebutter-widget" not in _donate or "faire-un-don" not in _donate:
     bad("donate page lost a donation route")

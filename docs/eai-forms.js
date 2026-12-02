@@ -1,14 +1,38 @@
 // Deploy-time overlay, published as docs/eai-forms.js by build.py (config: site-config.json).
 // Design ships forms with an empty endpoint: they showed "Thank you" and dropped the message.
-//  - newsletter forms post to MailerLite, the list the live site already uses; the page's
-//    own handler then shows its thank-you line.
-//  - other forms post to formEndpoint when one is set (a Google Apps Script web app, source in
-//    forms-apps-script.gs), with _form naming the sheet tab, chosen from the first segment of
-//    the page's canonical path through formTabs. Until it is set they open the visitor's email
-//    app with the message filled in, and no false success is shown.
-//  - a checked "newsletter" box (Home contact form) also subscribes the email to MailerLite.
+//  - every form posts to HubSpot when site-config.json "hubspot.forms" has an ID for it (see
+//    hubspot-setup.md): straight from the visitor's browser, so HubSpot's spam filters see the
+//    real visitor. The form is chosen from the first segment of the page's canonical path
+//    through formTabs; one-field email forms are the newsletter ("Newsletter").
+//  - newsletter forms post to MailerLite until the HubSpot Newsletter form has an ID.
+//  - other forms also post to formEndpoint when one is set (a Google Apps Script web app,
+//    source in forms-apps-script.gs, writing to the "Website" Google Sheet), with _form naming
+//    the sheet tab. With neither HubSpot nor formEndpoint they open the visitor's email app
+//    with the message filled in, and no false success is shown.
+//  - a checked "newsletter" or "consent" box subscribes the email to the newsletter.
+//  - bot check before any post: a hidden field people never see (bots fill it), and a form
+//    sent less than 3 seconds after the page opened. A caught bot gets the normal thank-you
+//    and nothing is sent.
+//  - loads the HubSpot tracking code (it brings HubSpot's cookie banner) on the hosts in
+//    hubspot.trackingHosts, never in the headless Chrome of the build and the audit.
 (function () {
   var C = window.EAI_FORMS || {};
+  var H = C.hubspot || {};
+  var HP = 'eai_hp_field';
+  var MIN_MS = 3000;
+  var opened = Date.now();
+  // Site field name -> HubSpot contact property. Fields not listed (consent, newsletter...)
+  // are not sent to HubSpot.
+  var PROPS = {
+    firstName: 'firstname', lastName: 'lastname', email: 'email', linkedin: 'hs_linkedin_url',
+    profile: 'profile_type', message: 'message', website: 'website', company: 'company',
+    title: 'jobtitle', city: 'city', state: 'state', country: 'country'
+  };
+  // Page languages HubSpot's "Preferred language" (hs_language) accepts as they are.
+  var LANGS = ['en', 'fr', 'es', 'de', 'nl', 'it', 'pt', 'zh'];
+  var headless = navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent);
+
+  function lang() { return (document.documentElement.lang || 'en').toLowerCase().split('-')[0]; }
   function tabFor() {
     var c = document.querySelector('link[rel=canonical]');
     var path = c ? new URL(c.href).pathname : location.pathname;
@@ -16,13 +40,116 @@
     var tabs = C.formTabs || {};
     return Object.prototype.hasOwnProperty.call(tabs, seg) ? tabs[seg] : 'Other';
   }
-  function subscribe(email) {
+  function hubForm(name) { return (H.forms || {})[name] || ''; }
+
+  // ---- HubSpot tracking code
+  function loadTracking() {
+    if (!H.trackingScript || headless || document.getElementById('hs-script-loader')) return;
+    if ((H.trackingHosts || []).indexOf(location.hostname) < 0) return;
+    var s = document.createElement('script');
+    s.id = 'hs-script-loader';
+    s.async = true;
+    s.defer = true;
+    s.src = H.trackingScript;
+    document.head.appendChild(s);
+  }
+
+  // ---- bot trap: a text field off screen, out of the tab order and hidden from screen readers
+  function prep(f) {
+    if (f.querySelector('[data-eai-hp]')) return;
+    // The tracking code would otherwise also "collect" these forms: one submission, two records.
+    f.setAttribute('data-hs-do-not-collect', 'true');
+    var w = document.createElement('div');
+    w.setAttribute('data-eai-hp', '');
+    w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden';
+    var i = document.createElement('input');
+    i.type = 'text';
+    i.name = HP;
+    i.tabIndex = -1;
+    i.autocomplete = 'off';
+    i.setAttribute('data-eai-hp', '');
+    w.appendChild(i);
+    f.appendChild(w);
+  }
+  function prepAll() { Array.prototype.forEach.call(document.forms, prep); }
+  function isBot(f) {
+    var hp = f.querySelector('input[name=' + HP + ']');
+    return (hp && hp.value) || Date.now() - opened < MIN_MS;
+  }
+
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function text(el) { return (el && el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function boxText(box) {
+    var l = box.closest('label');
+    return text(l) || box.name;
+  }
+  // What the visitor saw next to a newsletter form (the heading and line beside it, not the
+  // form's own button), as the consent text.
+  function newsletterText(f) {
+    var parts = [];
+    Array.prototype.forEach.call(f.parentElement ? f.parentElement.children : [], function (el) {
+      if (el === f || el.contains(f)) return;
+      var t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t) parts.push(t);
+    });
+    var t = parts.join(' ').slice(0, 400);
+    return t || 'Newsletter signup on ' + location.href;
+  }
+
+  function postHubSpot(formId, fields, consentText) {
+    var data = {
+      submittedAt: Date.now(),
+      fields: fields,
+      context: { pageUri: location.href, pageName: document.title }
+    };
+    var hutk = cookie('hubspotutk');
+    if (hutk) data.context.hutk = hutk;
+    if (consentText && H.subscriptionTypeId) {
+      data.legalConsentOptions = { consent: {
+        consentToProcess: true,
+        text: consentText,
+        communications: [{ value: true, subscriptionTypeId: Number(H.subscriptionTypeId), text: consentText }]
+      } };
+    }
+    var url = 'https://api.hsforms.com/submissions/v3/integration/submit/' + H.portalId + '/' + formId;
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { console.warn('HubSpot form', r.status, t); });
+      })
+      .catch(function () {});
+  }
+  function field(name, value) { return { objectTypeId: '0-1', name: name, value: String(value).slice(0, 5000) }; }
+  function langField() { return LANGS.indexOf(lang()) >= 0 ? [field('hs_language', lang())] : []; }
+
+  function subscribe(f, email, consentText) {
+    var id = hubForm('Newsletter');
+    if (id && H.portalId) {
+      postHubSpot(id, [field('email', email)].concat(langField()), consentText || newsletterText(f));
+      return;
+    }
+    if (!C.newsletter) return;
     var b = new URLSearchParams();
     b.append('fields[email]', email);
     b.append('ml-submit', '1');
     b.append('anticsrf', 'true');
     fetch(C.newsletter, { method: 'POST', mode: 'no-cors', body: b }).catch(function () {});
   }
+  function sendHubSpot(f, formId) {
+    var fields = [];
+    Array.prototype.forEach.call(f.elements, function (el) {
+      var prop = PROPS[el.name];
+      if (!prop || !el.value || el.type === 'submit') return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      fields.push(field(prop, el.value.trim()));
+    });
+    var box = f.querySelector('input[name=consent]:checked, input[name=newsletter]:checked');
+    postHubSpot(formId, fields.concat(langField()), box ? boxText(box) : '');
+  }
+
   var NOTE = {
     en: 'Your email app has opened with your message. Please press Send there to finish.',
     fr: 'Votre messagerie s’est ouverte avec votre message. Cliquez sur Envoyer pour terminer.',
@@ -43,7 +170,7 @@
     pt: 'Obrigado! A sua mensagem foi enviada.',
     zh: '谢谢！您的信息已发送。'
   };
-  function note(f, text) {
+  function note(f, msg) {
     var n = f.querySelector('[data-eai-form-note]');
     if (!n) {
       n = document.createElement('p');
@@ -52,24 +179,24 @@
       n.style.cssText = "margin:16px 0 0;font:600 15px/1.5 'Open Sans',sans-serif;color:#2f855a";
       f.appendChild(n);
     }
-    n.textContent = text;
+    n.textContent = msg;
   }
   // A page with its own submit handler resets the form and shows its own thanks. A form with
   // no handler (Contact) would otherwise give no feedback: if the visitor's text is still in
   // the fields shortly after the post, reset the form and show the thanks here.
   function thankIfUnhandled(f) {
     var typed = Array.prototype.filter.call(f.elements, function (el) {
-      return el.value && (el.tagName === 'TEXTAREA' || /^(text|email|url|tel)$/.test(el.type));
+      return el.value && el.name !== HP && (el.tagName === 'TEXTAREA' || /^(text|email|url|tel)$/.test(el.type));
     }).map(function (el) { return [el, el.value]; });
     setTimeout(function () {
       if (!f.isConnected || !typed.some(function (p) { return p[0].value === p[1]; })) return;
       f.reset();
-      note(f, THANKS[document.documentElement.lang] || THANKS.en);
+      note(f, THANKS[lang()] || THANKS.en);
     }, 400);
   }
   function isNewsletter(f) {
     return f.querySelector('input[type=email]') && !f.querySelector('textarea') &&
-      f.querySelectorAll('input:not([type=hidden]),select').length === 1;
+      f.querySelectorAll('input:not([type=hidden]):not([data-eai-hp]),select').length === 1;
   }
   function label(el) {
     var l = el.closest('label');
@@ -79,32 +206,46 @@
   function lines(f) {
     var out = [];
     Array.prototype.forEach.call(f.elements, function (el) {
-      if (!el.name || !el.value || el.type === 'submit') return;
+      if (!el.name || !el.value || el.type === 'submit' || el.name === HP) return;
       if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
       out.push(label(el) + ': ' + el.value);
     });
     return out.join('\n');
   }
+  function postSheet(f) {
+    var body = new URLSearchParams(new FormData(f));
+    body.delete(HP);
+    body.append('_form', tabFor());
+    body.append('_page', location.href);
+    body.append('_lang', document.documentElement.lang || '');
+    // Apps Script does not keep the order of posted fields: send it, so sheet columns follow the form.
+    body.append('_fields', Array.prototype.map.call(f.elements, function (el) { return el.name; })
+      .filter(function (n, i, a) { return n && n !== HP && a.indexOf(n) === i; }).join(','));
+    fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+  }
+
   document.addEventListener('submit', function (e) {
     var f = e.target;
+    var news = isNewsletter(f);
+    var hub = H.portalId ? hubForm(news ? 'Newsletter' : tabFor()) : '';
     // Never let the browser submit natively: these forms have no action, so a native submit
     // reloads the page with every field in the address bar (name, email, message).
-    if (C.formEndpoint || isNewsletter(f)) e.preventDefault();
-    if (isNewsletter(f)) {
-      if (C.newsletter) subscribe(f.querySelector('input[type=email]').value);
+    if (hub || C.formEndpoint || news) e.preventDefault();
+    if ((hub || C.formEndpoint || news) && isBot(f)) {
+      if (!news) thankIfUnhandled(f);
       return;
     }
-    if (C.formEndpoint) {
-      var body = new URLSearchParams(new FormData(f));
-      body.append('_form', tabFor());
-      body.append('_page', location.href);
-      body.append('_lang', document.documentElement.lang || '');
-      // Apps Script does not keep the order of posted fields: send it, so sheet columns follow the form.
-      body.append('_fields', Array.prototype.map.call(f.elements, function (el) { return el.name; })
-        .filter(function (n, i, a) { return n && a.indexOf(n) === i; }).join(','));
-      fetch(C.formEndpoint, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
-      var opt = f.querySelector('input[name=newsletter]');
-      if (opt && opt.checked && C.newsletter && body.get('email')) subscribe(body.get('email'));
+    if (news) {
+      subscribe(f, f.querySelector('input[type=email]').value.trim());
+      return;
+    }
+    if (hub || C.formEndpoint) {
+      if (hub) sendHubSpot(f, hub);
+      if (C.formEndpoint) postSheet(f);
+      var email = f.querySelector('input[name=email]');
+      var box = f.querySelector('input[name=newsletter]:checked, input[name=consent]:checked');
+      // HubSpot's form submission already carries the subscription (sendHubSpot).
+      if (box && email && email.value && !hub) subscribe(f, email.value.trim(), boxText(box));
       thankIfUnhandled(f);
       return;
     }
@@ -113,6 +254,18 @@
     var page = document.title.split('|')[0].trim();
     location.href = 'mailto:' + C.contactEmail + '?subject=' + encodeURIComponent('Website message: ' + page) +
       '&body=' + encodeURIComponent(lines(f));
-    note(f, NOTE[document.documentElement.lang] || NOTE.en);
+    note(f, NOTE[lang()] || NOTE.en);
   }, true);
+
+  function start() {
+    // The build saves what headless Chrome renders as each page's static copy: keep the trap
+    // field and the HubSpot marker out of it.
+    if (headless) return;
+    loadTracking();
+    prepAll();
+    // Pages render their forms after load: add the trap to forms as they appear.
+    new MutationObserver(prepAll).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

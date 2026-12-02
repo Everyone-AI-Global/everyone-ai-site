@@ -863,23 +863,28 @@
   ],
   "First Name *": [
    "research/mapping-of-genai-impacts",
+   "international-coalition",
    "open-letter",
+   "newsroom",
    "research/human-centredailiteracy",
    "research/adolescents-and-anthropomorphic-ai",
    "research/the-future-of-child-development-in-the-ai-era",
-   "research/relational-positioning-dependency-exclusivity-policy-rpd"
+   "research/relational-positioning-dependency-exclusivity-policy-rpd",
+   "contact"
   ],
   "Last Name *": [
    "research/mapping-of-genai-impacts",
+   "international-coalition",
    "open-letter",
+   "newsroom",
    "research/human-centredailiteracy",
    "research/adolescents-and-anthropomorphic-ai",
    "research/the-future-of-child-development-in-the-ai-era",
-   "research/relational-positioning-dependency-exclusivity-policy-rpd"
+   "research/relational-positioning-dependency-exclusivity-policy-rpd",
+   "contact"
   ],
   "Email Address *": [
    "research/mapping-of-genai-impacts",
-   "international-coalition",
    "open-letter",
    "newsroom",
    "research/human-centredailiteracy",
@@ -3312,11 +3317,6 @@
   "Is your Government, Company, or NGO interested in making an impact? Join the Coalition and collaborate with like-minded partners to drive meaningful change. For more information, contact Anne-Sophie at\nannesophie@everyone.ai\n.": [
    "international-coalition"
   ],
-  "Name *": [
-   "international-coalition",
-   "newsroom",
-   "contact"
-  ],
   "Message": [
    "international-coalition"
   ],
@@ -5261,9 +5261,8 @@
    "privacy-policy",
    "terms-and-conditions"
   ],
-  "Last Updated:\n11/18/2024": [
-   "privacy-policy",
-   "terms-and-conditions"
+  "Last Updated:\n12/2/2026": [
+   "privacy-policy"
   ],
   "This Privacy Policy (“Policy”) applies to\nhttps://everyone.ai/\nand Everyone AI (“Company”). It governs the collection, use, and disclosure of your personal information. For the purposes of this Privacy Policy, unless otherwise noted, all references to the Company include\nhttps://everyone.ai/\n. The Company’s website is a news and information site. By using our website, you agree to the data practices described in this Policy.": [
    "privacy-policy"
@@ -5334,6 +5333,12 @@
   "We do not sell, rent, or lease your personal information. We may share your data with trusted service providers for operational purposes (e.g., hosting, analytics, payment processing). All service providers are bound by confidentiality and data protection agreements.": [
    "privacy-policy"
   ],
+  "The information you send through the forms on this website (contact, press, coalition, open letter, report downloads and newsletter sign-up) is stored and processed by HubSpot, Inc., our customer relationship management provider, on our behalf and under a data processing agreement. HubSpot also sends our newsletter. HubSpot is based in the United States; its own privacy policy is at legal.hubspot.com/privacy-policy.": [
+   "privacy-policy"
+  ],
+  "If you subscribe to our newsletter or tick a box to receive our news, we use your email address to send it to you. Every newsletter has an unsubscribe link, and you can withdraw your consent at any time.": [
+   "privacy-policy"
+  ],
   "Your Rights": [
    "privacy-policy"
   ],
@@ -5398,6 +5403,9 @@
    "privacy-policy"
   ],
   "You can control cookie settings in your browser. Declining cookies may impact site functionality.": [
+   "privacy-policy"
+  ],
+  "This website uses HubSpot cookies to measure visits and to connect the pages you view with the forms you send us. Where the law requires your consent, these cookies are set only after you accept them in the cookie banner, and you can change your choice at any time from the banner.": [
    "privacy-policy"
   ],
   "Data Retention": [
@@ -5467,6 +5475,9 @@
    "accessibility-statement"
   ],
   "Terms and Conditions": [
+   "terms-and-conditions"
+  ],
+  "Last Updated:\n11/18/2024": [
    "terms-and-conditions"
   ],
   "By accessing or using our website, you agree to these Terms and Conditions (“Terms”). If you do not agree, please do not use our website.": [

@@ -440,6 +440,30 @@
       "why": "Youth Voices in the Home mobile menu, before Education.",
       "find": "(<a href=\"Education\\.dc\\.html\" style=\"padding:11px 0;)",
       "replace": "<a href=\"Youth Voices.dc.html\" style=\"padding:11px 0;font:400 15px/1.3 'Open Sans',sans-serif;color:#333;text-decoration:none\">Youth Voices</a>\n\\1"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "HubSpot (2 Dec): the form asks for First Name and Last Name, like the other forms, so HubSpot gets them in its own first and last name properties. Email moves to a full-width row.",
+      "find": "<label\\ style=\"display:flex;flex\\-direction:column;gap:6px;font:600\\ 14px/1\\.4\\ 'Open\\ Sans',sans\\-serif\"><span>Name \\*</span><input name=\\\"name\\\"\\ required=\"required\"\\ style=\"padding:12px\\ 14px;border:1px\\ solid\\ \\#cdd5e7;border\\-radius:4px;font:400\\ 15px/1\\.4\\ 'Open\\ Sans',sans\\-serif\"\\ style\\-focus=\"border\\-color:\\#829bcb;outline:none\"></label>\\n<label style=\\\"(display:flex;flex-direction:column;gap:6px;font:600 14px/1\\.4 'Open Sans',sans-serif\\\"><span>Email Address \\*</span>)",
+      "replace": "<label style=\"display:flex;flex-direction:column;gap:6px;font:600 14px/1.4 'Open Sans',sans-serif\"><span>First Name *</span><input name=\"firstName\" autoComplete=\"given-name\" required=\"required\" style=\"padding:12px 14px;border:1px solid #cdd5e7;border-radius:4px;font:400 15px/1.4 'Open Sans',sans-serif\" style-focus=\"border-color:#829bcb;outline:none\"></label>\n<label style=\"display:flex;flex-direction:column;gap:6px;font:600 14px/1.4 'Open Sans',sans-serif\"><span>Last Name *</span><input name=\"lastName\" autoComplete=\"family-name\" required=\"required\" style=\"padding:12px 14px;border:1px solid #cdd5e7;border-radius:4px;font:400 15px/1.4 'Open Sans',sans-serif\" style-focus=\"border-color:#829bcb;outline:none\"></label>\n<label style=\"grid-column:1/-1;\\1"
+    },
+    {
+      "file": "Newsroom.dc.html",
+      "why": "HubSpot (2 Dec): the media form asks for First Name and Last Name, like the other forms, so HubSpot gets them in its own first and last name properties.",
+      "find": "\\{ label: 'Name \\*', name: 'name', type: 'text', req: true \\},",
+      "replace": "{ label: 'First Name *', name: 'firstName', type: 'text', req: true },\n        { label: 'Last Name *', name: 'lastName', type: 'text', req: true },"
+    },
+    {
+      "file": "Newsroom.dc.html",
+      "why": "The media form kept two columns on phones (cramped fields, the button text wrapped on three lines). Same one-column rule as the Coalition form below 860 px.",
+      "find": "<form onSubmit=\"\\{\\{ submit \\}\\}\" style=\"display:grid",
+      "replace": "<form onSubmit=\"{{ submit }}\" data-g2=\"\" style=\"display:grid"
+    },
+    {
+      "file": "Newsroom.dc.html",
+      "why": "The CSS rule for the data-g2 attribute above (Coalition has it, Newsroom did not).",
+      "find": "(@media \\(max-width:640px\\)\\{\\[data-g3\\]\\{grid-template-columns:1fr!important\\}\\})</style>",
+      "replace": "\\1@media (max-width:860px){[data-g2]{grid-template-columns:1fr!important}}</style>"
     }
   ]
 }

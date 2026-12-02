@@ -1,6 +1,9 @@
 /**
  * everyone.AI website forms -> Google Sheet (one tab per form).
  *
+ * Since December 2026 the forms go to HubSpot (hubspot-setup.md). This Sheet keeps a parallel
+ * copy while "formEndpoint" is set in site-config.json; empty it to stop the copy.
+ *
  * This file is the source of the Apps Script bound to the "Website" Google Sheet (shared by
  * Celine; script project "everyone.AI website forms", deployed from a team account). It is
  * kept in the repo so the deployed code can be read and redeployed; editing it here changes

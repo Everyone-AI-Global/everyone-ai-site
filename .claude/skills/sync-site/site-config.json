@@ -3,7 +3,9 @@
     "Deploy-time settings that Claude Design does not hold. Read by build.py, forms-overlay.js (through build.py) and verify.py.",
     "address: the postal address required by the Google Ad Grants policy. Shown on /contact/ and in the footer of every page. Empty = verify gate (m) fails on purpose.",
     "formEndpoint: the /exec URL of the Google Apps Script web app (source: forms-apps-script.gs) that writes every non-newsletter form to the website forms Google Sheet. Empty = those forms open the visitor's email app, addressed to contactEmail.",
-    "formTabs: first segment of a page's canonical path -> sheet tab its form is written to (\"\" is the Home page). Any other page goes to the tab Other.",
+    "formTabs: first segment of a page's canonical path -> sheet tab its form is written to (\"\" is the Home page). Any other page goes to the tab Other. The same name picks the page's HubSpot form in hubspot.forms.",
+    "newsletter: the MailerLite form the one-field email forms post to, until hubspot.forms.Newsletter has an ID.",
+    "hubspot: see hubspot-setup.md. portalId is the HubSpot account ID (public: it is in every tracking snippet). trackingScript is the tracking code URL from HubSpot (Settings > Tracking code); it loads on trackingHosts only, and brings HubSpot's cookie banner. subscriptionTypeId is the Newsletter subscription type that a ticked consent or newsletter box signs the visitor up to. forms maps a form name (a formTabs value, or Newsletter) to its HubSpot form ID; an empty ID keeps that form off HubSpot.",
     "ogImage: the social sharing image (og:image, twitter:image) of every page, made by make-og-cover.py. It replaces assets/og-cover.png, which Design references but DesignSync cannot export.",
     "disabledLanguages: languages hidden from the selector, hreflang and og:locale. Their translations stay published, so removing a code turns it back on."
   ],
@@ -19,6 +21,24 @@
     "research": "Reports"
   },
   "newsletter": "https://assets.mailerlite.com/jsonp/1141313/forms/135300210238686864/subscribe",
+  "hubspot": {
+    "portalId": "245570410",
+    "trackingScript": "https://js-na2.hs-scripts.com/245570410.js",
+    "trackingHosts": [
+      "everyone.ai",
+      "www.everyone.ai",
+      "everyone-ai-global.github.io"
+    ],
+    "subscriptionTypeId": "4340230601",
+    "forms": {
+      "Contact": "2de53af5-e954-486b-b174-e8c289072dae",
+      "Press": "6d86f976-3602-4bbf-8339-9b1a699fe27b",
+      "Open Letter": "2a9757b1-5783-4572-a923-bfbf8e0ca4d4",
+      "Coalition": "de0652db-1402-413d-9f4f-196d015697cf",
+      "Reports": "164c888a-fb37-4afb-933e-c12eccd7f2c9",
+      "Newsletter": "4d8e8f70-cb37-459c-9775-fe3027066619"
+    }
+  },
   "givebutterAccount": "FfBCCgbG6HBI09p3",
   "givebutterWidget": "LPqXkg",
   "ogImage": "assets/og-cover.jpg",
