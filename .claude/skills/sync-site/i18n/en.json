@@ -793,6 +793,34 @@
   "Learn more about this policy": [
    "research"
   ],
+  "Cookie Settings": [
+   "research",
+   "research/mapping-of-genai-impacts",
+   "aia-safety-builder",
+   "aia-safety-builder/method",
+   "aia-safety-builder/service",
+   "formation",
+   "international-coalition",
+   "youth-voices",
+   "open-letter",
+   "newsroom",
+   "about",
+   "donate",
+   "research/human-centredailiteracy",
+   "research/adolescents-and-anthropomorphic-ai",
+   "research/the-future-of-child-development-in-the-ai-era",
+   "research/relational-positioning-dependency-exclusivity-policy-rpd",
+   "contact",
+   "privacy-policy",
+   "accessibility-statement",
+   "terms-and-conditions",
+   "aia-safety-builder/info",
+   "workshop-dec10th",
+   "thank-you-open-letter-le-monde",
+   "thank-you-access-webinar",
+   "events",
+   "blog"
+  ],
   "everyone.AI\nis a 501(c)(3) nonprofit organization recognized as a public charity under the Internal Revenue Code. Contributions to everyone.AI are tax-deductible to the extent permitted by law. Please consult your tax advisor regarding the deductibility of your donation. Our EIN is 99-2317785.": [
    "research",
    "research/mapping-of-genai-impacts",
@@ -885,6 +913,7 @@
   ],
   "Email Address *": [
    "research/mapping-of-genai-impacts",
+   "international-coalition",
    "open-letter",
    "newsroom",
    "research/human-centredailiteracy",

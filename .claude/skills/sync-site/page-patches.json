@@ -464,6 +464,12 @@
       "why": "The CSS rule for the data-g2 attribute above (Coalition has it, Newsroom did not).",
       "find": "(@media \\(max-width:640px\\)\\{\\[data-g3\\]\\{grid-template-columns:1fr!important\\}\\})</style>",
       "replace": "\\1@media (max-width:860px){[data-g2]{grid-template-columns:1fr!important}}</style>"
+    },
+    {
+      "file": "SiteFooter.dc.html",
+      "why": "HubSpot cookie banner (2 Dec): the Privacy Policy says visitors can change their cookie choice, so every page offers a way to reopen the banner. forms-overlay.js opens it on click (HubSpot's showBanner).",
+      "find": "(<a href=\"[^\"]*accessibility-statement/\"[^>]*>Accessibility Statement</a>)",
+      "replace": "\\1\n<button type=\"button\" data-eai-cookie-settings=\"\" style=\"align-self:flex-start;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:300 15px/1.4 'Open Sans',sans-serif;color:#fff\" style-hover=\"color:#f8903e\">Cookie Settings</button>"
     }
   ]
 }

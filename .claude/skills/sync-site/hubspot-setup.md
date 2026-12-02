@@ -13,6 +13,20 @@ The site loads the HubSpot tracking code (`hubspot.trackingScript`) on `everyone
 3. Turn on the cookie settings button, so visitors can change their choice (the Privacy Policy says they can).
 4. Add the banner text in French, Spanish, German, Dutch, Italian and Portuguese.
 
+Done on 2026-12-02, as **default consent banners** (Settings > Privacy & Consent > Cookies > View default consent banners): they apply to every site that runs the tracking code, so one setup covers everyone.ai and the preview. All are opt-in with consent by category and respond to Global Privacy Control, with HubSpot's default text in each language and the privacy policy linked to `https://everyone.ai/privacy-policy/`. The site keeps one address per page whatever the language, so HubSpot can only choose the banner language by the visitor's country:
+
+| Banner | Countries |
+|---|---|
+| everyone.AI websites - opt-in (English) | all others |
+| ... - French | France, Belgium, Luxembourg, Monaco |
+| ... - German | Germany, Austria, Switzerland, Liechtenstein |
+| ... - Spanish | Spain, Mexico, Argentina, Colombia, Chile, Peru |
+| ... - Dutch | Netherlands |
+| ... - Italian | Italy, San Marino |
+| ... - Portuguese | Portugal, Brazil (HubSpot only offers Brazilian Portuguese) |
+
+Opt-in everywhere was chosen over notify-only outside Europe: simpler, and the same protection for every visitor, at the cost of fewer tracked visits. The banner text has not had a legal review. The cookie settings button is the "Cookie Settings" link in the footer of every page (`page-patches.json`, opened by `forms-overlay.js`).
+
 Check: Settings > Tracking & Analytics > Tracking code. The script URL there must be `https://js-na2.hs-scripts.com/245570410.js`, the value of `hubspot.trackingScript`. If it differs, use HubSpot's value.
 
 ## 2. Stop HubSpot collecting the forms a second time
@@ -24,6 +38,8 @@ With the tracking code on the page, HubSpot can also "collect" any HTML form it 
 1. Settings > Privacy & Consent > Data privacy: turn on the data privacy (GDPR) settings, so the consent the site sends is stored on the contact.
 2. Settings > Marketing > Email > Subscriptions: create a subscription type **Newsletter** (or reuse an existing one).
 3. Its ID (a number) goes in `hubspot.subscriptionTypeId`.
+
+Done on 2026-12-02: data privacy settings on (their optional follow-ups, such as limiting emails to subscribed contacts, left unchanged), Newsletter created with ID 4340230601.
 
 A ticked box (Coalition and Press consent, "receive our news" on Contact) and every newsletter signup send that subscription with the exact text the visitor saw, in their language.
 
@@ -57,7 +73,7 @@ On each form:
 - Notifications: send each submission to the person who answers it (for example website@everyone.ai for Contact, press contact for Press).
 - Do not block free email providers: many visitors use Gmail or Outlook addresses.
 
-Account spam settings (Settings > Marketing > Forms, or the Spam section): turn on **gibberish detection** and keep bot filtering on. Spam goes to the form's spam list without creating a contact.
+Account spam settings (Settings > Marketing > Forms, or the Spam section): turn on **gibberish detection** and keep bot filtering on. Spam goes to the form's spam list without creating a contact. Done on 2026-12-02: gibberish detection turned on; bot filtering (and SMS bot filtering) were already on. The account-wide reCAPTCHA stays off, since HubSpot refuses API submissions to forms with CAPTCHA.
 
 Each form's ID (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`, in the form's address or its embed code) goes in `hubspot.forms` under the name in the first column without "Website - ". The verify step fails on a malformed ID and warns while one is missing.
 

@@ -257,6 +257,15 @@
     note(f, NOTE[lang()] || NOTE.en);
   }, true);
 
+  // "Cookie Settings" in the footer: reopen HubSpot's cookie banner so visitors can change
+  // their choice (the Privacy Policy promises it). HubSpot reads the _hsp queue once loaded.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-eai-cookie-settings]');
+    if (!b) return;
+    e.preventDefault();
+    (window._hsp = window._hsp || []).push(['showBanner']);
+  });
+
   function start() {
     // The build saves what headless Chrome renders as each page's static copy: keep the trap
     // field and the HubSpot marker out of it.
