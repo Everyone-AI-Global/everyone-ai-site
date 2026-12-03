@@ -18,14 +18,18 @@ Done on 2026-12-02, as **default consent banners** (Settings > Privacy & Consent
 | Banner | Countries |
 |---|---|
 | everyone.AI websites - opt-in (English) | all others |
-| ... - French | France, Belgium, Luxembourg, Monaco |
+| ... - French | France, Belgium, Luxembourg, Monaco; the French overseas territories (French Guiana, Guadeloupe, Martinique, Réunion, Mayotte, New Caledonia, French Polynesia, Saint Pierre and Miquelon, Saint Barthélemy, Saint Martin, Wallis and Futuna); Haiti; Senegal, Cote d'Ivoire, Cameroon, Democratic Republic of the Congo, Congo, Mali, Burkina Faso, Niger, Benin, Togo, Guinea, Gabon, Madagascar, Chad, Central African Republic, Burundi, Djibouti, Comoros; Morocco, Algeria, Tunisia |
 | ... - German | Germany, Austria, Switzerland, Liechtenstein |
-| ... - Spanish | Spain, Mexico, Argentina, Colombia, Chile, Peru |
-| ... - Dutch | Netherlands |
-| ... - Italian | Italy, San Marino |
-| ... - Portuguese | Portugal, Brazil (HubSpot only offers Brazilian Portuguese) |
+| ... - Spanish | Spain, Mexico, Argentina, Colombia, Chile, Peru, Venezuela, Ecuador, Bolivia, Paraguay, Uruguay, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Cuba, Dominican Republic, Puerto Rico, Equatorial Guinea |
+| ... - Dutch | Netherlands, Suriname, Aruba, Curaçao, Sint Maarten, Caribbean Netherlands |
+| ... - Italian | Italy, San Marino, Vatican City |
+| ... - Portuguese | Portugal, Brazil, Angola, Mozambique, Cape Verde, Guinea-Bissau, Sao Tome and Principe, East Timor (HubSpot only offers Brazilian Portuguese) |
+
+The countries were widened on 2026-12-02 to every country where one of the site's languages is the main language. Where a country has several, the banner follows the choice made then: Belgium French, Switzerland German, Luxembourg French, Canada English (a banner can only target countries, not the visitor's browser language). The United States keeps English.
 
 Opt-in everywhere was chosen over notify-only outside Europe: simpler, and the same protection for every visitor, at the cost of fewer tracked visits. The banner text has not had a legal review. The cookie settings button is the "Cookie Settings" link in the footer of every page (`page-patches.json`, opened by `forms-overlay.js`).
+
+Google Tag Manager (`googleTagManager` in `site-config.json`, container GTM-5Z2692C9, the same as on the WordPress site) waits on this banner: `forms-overlay.js` loads it only once the visitor accepts analytics cookies, through HubSpot's `addPrivacyConsentListener`, and pushes the choice to `dataLayer` as the event `eai_consent` (with `analytics`, `advertisement`, `functionality`). A tag added in Tag Manager later can use that event as its trigger. On 2026-12-02 the container held no tags.
 
 Check: Settings > Tracking & Analytics > Tracking code. The script URL there must be `https://js-na2.hs-scripts.com/245570410.js`, the value of `hubspot.trackingScript`. If it differs, use HubSpot's value.
 

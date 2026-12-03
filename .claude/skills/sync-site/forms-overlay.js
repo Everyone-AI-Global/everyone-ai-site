@@ -15,6 +15,8 @@
 //    and nothing is sent.
 //  - loads the HubSpot tracking code (it brings HubSpot's cookie banner) on the hosts in
 //    hubspot.trackingHosts, never in the headless Chrome of the build and the audit.
+//  - loads Google Tag Manager (googleTagManager) on the same hosts, only once the visitor
+//    accepts analytics cookies in that banner (now or later through "Cookie Settings").
 (function () {
   var C = window.EAI_FORMS || {};
   var H = C.hubspot || {};
@@ -52,6 +54,33 @@
     s.defer = true;
     s.src = H.trackingScript;
     document.head.appendChild(s);
+    loadTagManagerOnConsent();
+  }
+
+  // ---- Google Tag Manager, after cookie consent only. HubSpot calls the listener with the
+  // visitor's current choice once its banner script is ready, and again when it changes.
+  // Every choice is also pushed to the dataLayer as "eai_consent", so tags in Tag Manager can
+  // be limited to visitors who accepted their category (advertisement, functionality).
+  var gtmLoaded = false;
+  function loadTagManager() {
+    if (gtmLoaded || !/^GTM-[A-Z0-9]+$/.test(C.googleTagManager || '')) return;
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + C.googleTagManager;
+    document.head.appendChild(s);
+  }
+  function loadTagManagerOnConsent() {
+    if (!C.googleTagManager) return;
+    (window._hsp = window._hsp || []).push(['addPrivacyConsentListener', function (consent) {
+      var cat = (consent && consent.categories) || {};
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'eai_consent', analytics: !!cat.analytics,
+        advertisement: !!cat.advertisement, functionality: !!cat.functionality });
+      if (cat.analytics || (consent && consent.allowed && !consent.categories)) loadTagManager();
+    }]);
   }
 
   // ---- bot trap: a text field off screen, out of the tab order and hidden from screen readers

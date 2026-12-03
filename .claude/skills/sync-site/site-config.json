@@ -6,6 +6,7 @@
     "formTabs: first segment of a page's canonical path -> sheet tab its form is written to (\"\" is the Home page). Any other page goes to the tab Other. The same name picks the page's HubSpot form in hubspot.forms.",
     "newsletter: the MailerLite form the one-field email forms post to, until hubspot.forms.Newsletter has an ID.",
     "hubspot: see hubspot-setup.md. portalId is the HubSpot account ID (public: it is in every tracking snippet). trackingScript is the tracking code URL from HubSpot (Settings > Tracking code); it loads on trackingHosts only, and brings HubSpot's cookie banner. subscriptionTypeId is the Newsletter subscription type that a ticked consent or newsletter box signs the visitor up to. forms maps a form name (a formTabs value, or Newsletter) to its HubSpot form ID; an empty ID keeps that form off HubSpot.",
+    "googleTagManager: the Google Tag Manager container (the same one as on the WordPress site), loaded by forms-overlay.js on hubspot.trackingHosts only, and only once the visitor accepts analytics cookies in the HubSpot banner. Empty = no Tag Manager. A tag added in Tag Manager that sets cookies or sends data to a new company must be added to the Privacy Policy.",
     "ogImage: the social sharing image (og:image, twitter:image) of every page, made by make-og-cover.py. It replaces assets/og-cover.png, which Design references but DesignSync cannot export.",
     "disabledLanguages: languages hidden from the selector, hreflang and og:locale. Their translations stay published, so removing a code turns it back on."
   ],
@@ -39,6 +40,7 @@
       "Newsletter": "4d8e8f70-cb37-459c-9775-fe3027066619"
     }
   },
+  "googleTagManager": "GTM-5Z2692C9",
   "givebutterAccount": "FfBCCgbG6HBI09p3",
   "givebutterWidget": "LPqXkg",
   "ogImage": "assets/og-cover.jpg",

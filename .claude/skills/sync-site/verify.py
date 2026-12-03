@@ -283,6 +283,10 @@ if any((_hub.get("forms") or {}).values()) and not str(_hub.get("subscriptionTyp
     warning("hubspot.subscriptionTypeId is empty: ticked newsletter and consent boxes do not subscribe anyone in HubSpot")
 if _hub.get("trackingScript") and not re.match(r"^https://js(-[a-z0-9]+)?\.hs-scripts\.com/%s\.js$" % re.escape(str(_hub.get("portalId"))), _hub["trackingScript"]):
     bad("hubspot.trackingScript is not the tracking code of account %s" % _hub.get("portalId"))
+if _cfg.get("googleTagManager") and not re.match(r"^GTM-[A-Z0-9]+$", _cfg["googleTagManager"]):
+    bad("googleTagManager is not a Tag Manager container ID (GTM-XXXXXXX): %r" % _cfg["googleTagManager"])
+if _cfg.get("googleTagManager") and "addPrivacyConsentListener" not in read(os.path.join(OUT, "eai-forms.js")):
+    bad("eai-forms.js loads Google Tag Manager without waiting for cookie consent")
 if 'data-hs-do-not-collect' not in read(os.path.join(OUT, "eai-forms.js")):
     bad("eai-forms.js does not stop HubSpot from collecting the site's forms a second time")
 _donate = read(page_file("donate"))
