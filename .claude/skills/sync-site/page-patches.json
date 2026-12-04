@@ -476,6 +476,36 @@
       "why": "The launch video was served from everyone.ai/wp-content/ and would break at the DNS switch; it is now on YouTube (iRAISE Coalition channel), embedded like the other site videos.",
       "find": "<video src=\"https://everyone\\.ai/wp-content/uploads/2025/03/AI-Action-Summit-International-Coalition-Launch-Video\\.mp4\"[^>]*></video>",
       "replace": "<div style=\"aspect-ratio:16/9;background:#0f1522;border-radius:8px;overflow:hidden\"><iframe src=\"https://www.youtube-nocookie.com/embed/2tfmBCOL68Q\" title=\"AI Action Summit International Coalition launch video\" allow=\"encrypted-media; picture-in-picture\" allowFullScreen=\"allowFullScreen\" loading=\"lazy\" style=\"width:100%;height:100%;border:0\"></iframe></div>"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): the banner text stays on two lines, broken at the comma. Each line no longer wraps from 768 px up, and its size follows the width so the longest translation (French) still fits; below 768 px two lines would need text under 12 px, so phones keep the wrapping. Also centres the one-line Education pillar title on the two-line height of the other two (desktop, where the pillars sit side by side).",
+      "find": "(<div id=\"eai-hero-text\")",
+      "replace": "<style>@media (min-width:768px){#eai-hero-text h1{white-space:nowrap;font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 22.5))!important}html[lang=fr] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 30.9))!important}html[lang=es] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 26.9))!important}html[lang=de] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 22.0))!important}html[lang=nl] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 25.0))!important}html[lang=it] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 23.2))!important}html[lang=pt] #eai-hero-text h1{font-size:min(clamp(15px,2.06vw,40px),calc((61.9vw - 24px) / 25.9))!important}}@media (min-width:981px){#eai-pillars h3{min-height:2.8em;display:flex;flex-direction:column;align-items:center;justify-content:center}#eai-pillars h3 br{display:none}}</style>\n\\1"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): Our Mission's 501(c)(3) label in bold and vertically centred between the title rule and the line under it.",
+      "find": "<p style=\"margin:8px 0 0;font:600 14px/1.4 'Open Sans',sans-serif;color:#829bcb;text-transform:uppercase;letter-spacing:\\.06em\">\\{\\{ t\\.mission\\.status \\}\\}</p>\\s*<div style=\"height:1px;background:#cdd5e7;margin:22px 0 40px\"></div>",
+      "replace": "<p style=\"margin:18px 0 0;font:700 14px/1.4 'Open Sans',sans-serif;color:#829bcb;text-transform:uppercase;letter-spacing:.06em\">{{ t.mission.status }}</p>\n<div style=\"height:1px;background:#cdd5e7;margin:18px 0 40px\"></div>"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): Our Actions showed two lines under its title (the section-title rule and Design's own line); only the rule is kept.",
+      "find": "(\\{\\{ t\\.actions\\.title \\}\\}</h2>)\\s*<div style=\"height:1px;background:#cdd5e7;margin:22px 0 48px\"></div>\\s*<div style=\"text-align:center\">",
+      "replace": "\\1\n<div style=\"text-align:center;margin-top:48px\">"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): Our latest publications title aligned left, like the other section titles.",
+      "find": "<h2 data-h2=\"\" style=\"margin:0;(font:600 36px/1\\.2 'Open Sans',sans-serif;color:#000\">\\{\\{ t\\.pub\\.title \\}\\})",
+      "replace": "<h2 data-h2=\"\" style=\"margin:0;text-align:left;\\1"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): Our Founding Team title aligned left, like the other section titles.",
+      "find": "<h2 data-h2=\"\" style=\"margin:0;(font:600 36px/1\\.2 'Open Sans',sans-serif;color:#000\">\\{\\{ t\\.team\\.title \\}\\})",
+      "replace": "<h2 data-h2=\"\" style=\"margin:0;text-align:left;\\1"
     }
   ]
 }
