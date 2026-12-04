@@ -506,6 +506,18 @@
       "why": "Gaëlle (4 Dec): Our Founding Team title aligned left, like the other section titles.",
       "find": "<h2 data-h2=\"\" style=\"margin:0;(font:600 36px/1\\.2 'Open Sans',sans-serif;color:#000\">\\{\\{ t\\.team\\.title \\}\\})",
       "replace": "<h2 data-h2=\"\" style=\"margin:0;text-align:left;\\1"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): the Applied Science connector's outer ticks sat at the content edges, not above the iRAISE and AïA logos. They now stand at the centre of the first and last pillar columns (grid gap 40 px), and the horizontal line stops at them.",
+      "find": "<div id=\"eai-connector\" style=\"position:relative;height:28px;margin-top:8px;border-bottom:1px solid #829bcb\">(<div style=\"position:absolute;left:50%;top:0;width:1px;height:100%;background:#829bcb\"></div>)</div>\\s*<div id=\"eai-ticks\" style=\"position:relative;height:22px\"><div style=\"position:absolute;left:0;(top:0;width:1px;height:100%;background:#829bcb)\"></div>(<div style=\"position:absolute;left:50%;top:0;width:1px;height:100%;background:#829bcb\"></div>)<div style=\"position:absolute;right:0;(top:0;width:1px;height:100%;background:#829bcb)\"></div></div>",
+      "replace": "<div id=\"eai-connector\" style=\"position:relative;height:29px;margin-top:8px\">\\1<div style=\"position:absolute;left:calc((100% - 80px) / 6);right:calc((100% - 80px) / 6);bottom:0;height:1px;background:#829bcb\"></div></div>\n<div id=\"eai-ticks\" style=\"position:relative;height:22px\"><div style=\"position:absolute;left:calc((100% - 80px) / 6);\\2\"></div>\\3<div style=\"position:absolute;right:calc((100% - 80px) / 6);\\4\"></div></div>"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): the Our Founding Team subtitle aligned left, under its left-aligned title.",
+      "find": "<p style=\\\"margin:12px 0 0;(font:300 17px/1\\.6 'Open Sans',sans-serif;color:#333\\\">\\{\\{ t\\.team\\.subtitle \\}\\})",
+      "replace": "<p style=\"margin:12px 0 0;text-align:left;\\1"
     }
   ]
 }
