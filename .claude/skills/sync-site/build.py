@@ -379,6 +379,23 @@ def band_sections(html):
     return html[:m.end()] + _rule_titles("".join(out)) + html[end:]
 
 
+TITLE_COLOUR = "#152A52"   # Gaëlle, 4 Dec: every black title becomes the site's dark blue
+
+
+def colour_titles(html):
+    """Black titles take TITLE_COLOUR: h1-h6 styled #000, the document pages' h2 rule, and titles
+    in <main> with no colour of their own (they inherited the body's #222).
+
+    White titles on coloured boxes and the light-blue accent subtitles keep their colour, and so
+    do the document pages' h3-h5, which their own stylesheet colours."""
+    html = re.sub(r"<h[1-6]\b[^>]*>", lambda m: re.sub(r"color:\s*#000(?:000)?\b", "color:" + TITLE_COLOUR,
+                                                         m.group(0)), html)
+    html = re.sub(r"(\[data-eai-doc\] h2\{[^}]*color:)#000(?:000)?\b", r"\g<1>" + TITLE_COLOUR, html)
+    rule = ('<style>main :is(h1,h2,h3,h4,h5,h6):not([style*="color"]):not([data-eai-doc] *)'
+            '{color:%s}</style>' % TITLE_COLOUR)
+    return re.sub(r"(<main\b[^>]*>)", lambda m: m.group(1) + rule, html, count=1)
+
+
 _RATIO = {}
 
 
@@ -763,8 +780,8 @@ def rewrite_links(html, slug):
 
 def build_page(page):
     slug = page["slug"]
-    src = band_sections(apply_banner(apply_patches(open(source_path(page["design"]), encoding="utf-8").read(),
-                                                   page["design"]), page["design"]))
+    src = colour_titles(band_sections(apply_banner(apply_patches(
+        open(source_path(page["design"]), encoding="utf-8").read(), page["design"]), page["design"])))
     depth = 0 if slug == "index" else slug.count("/") + 1
     html = fix_text(rewrite_links(src, slug))
 
