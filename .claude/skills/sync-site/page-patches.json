@@ -518,6 +518,12 @@
       "why": "Gaëlle (4 Dec): the Our Founding Team subtitle aligned left, under its left-aligned title.",
       "find": "<p style=\\\"margin:12px 0 0;(font:300 17px/1\\.6 'Open Sans',sans-serif;color:#333\\\">\\{\\{ t\\.team\\.subtitle \\}\\})",
       "replace": "<p style=\"margin:12px 0 0;text-align:left;\\1"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "Gaëlle (4 Dec): the founders' LinkedIn and email icons sat at different heights because the roles run one to three lines. The cards of a row share a height (grid stretch), so the icon row is pushed to the bottom of each card (margin-top:auto) and lines up across the row.",
+      "find": "(\\{\\{ m\\.role \\}\\}</p>\\s*<div style=\\\"display:flex;gap:14px;)margin-top:12px\\\">",
+      "replace": "\\1margin-top:auto;padding-top:12px\">"
     }
   ]
 }
