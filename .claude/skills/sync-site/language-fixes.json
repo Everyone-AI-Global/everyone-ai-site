@@ -14,19 +14,23 @@
     "éclairée par les preuves": "éclairée par les données scientifiques",
     "éclairé par les preuves": "éclairé par les données scientifiques",
     "nous passons des preuves à l'action": "nous passons des connaissances à l'action",
-    "davantage de preuves": "davantage de données"
+    "davantage de preuves": "davantage de données",
+    "Notre dernière publication :": "Nos dernières publications :",
+    "Rencontrer le reste de l'équipe": "Faites connaissance avec le reste de l'équipe"
   },
   "es": {
     "βeta": "beta",
     "Hazte donante": "Hacer una donación",
-    "Conoce al resto del equipo": "Conocer al resto del equipo",
+    "Conoce al resto del equipo": "Conozca al resto del equipo",
     "Únete a la conversación": "Unirse a la conversación",
     "¡Únete al movimiento!": "Unirse al movimiento",
     "a navegar las oportunidades": "a comprender las oportunidades",
     "responsables de decisiones": "responsables de la toma de decisiones",
     "Contáctenos": "Contactar con nosotros",
     "Contacte con everyone.AI": "Contacta con everyone.AI",
-    "envíenos un mensaje o escríbanos": "envíanos un mensaje o escríbenos"
+    "envíenos un mensaje o escríbanos": "envíanos un mensaje o escríbenos",
+    "Nuestra última publicación:": "Nuestras últimas publicaciones:",
+    "Conocer al resto del equipo": "Conozca al resto del equipo"
   },
   "de": {
     "βeta": "Beta",
@@ -41,7 +45,9 @@
     "nutzbringende KI-Produkte": "KI-Produkte zum Wohl von Kindern",
     "Industrieführer": "führende Unternehmen",
     "Monat pro Platz": "Monat pro Nutzerlizenz",
-    "Auf begutachteter (peer-reviewter) Wissenschaft": "Auf begutachteter Forschung"
+    "Auf begutachteter (peer-reviewter) Wissenschaft": "Auf begutachteter Forschung",
+    "Unsere neueste Veröffentlichung:": "Unsere neuesten Veröffentlichungen:",
+    "Das restliche Team kennenlernen": "Lernen Sie das restliche Team kennen"
   },
   "nl": {
     "βeta-toegang": "bèta-toegang",
@@ -58,7 +64,8 @@
     "adoptie van heilzame AI voor kinderen": "adoptie van AI die kinderen ten goede komt",
     "Naar heilzame AI voor kinderen": "Naar AI die kinderen ten goede komt",
     "heilzame toepassingen": "nuttige toepassingen",
-    "Een door neurowetenschap geleide technologie": "Een technologie gebaseerd op neurowetenschap"
+    "Een door neurowetenschap geleide technologie": "Een technologie gebaseerd op neurowetenschap",
+    "Onze nieuwste publicatie:": "Onze nieuwste publicaties:"
   },
   "it": {
     "βeta": "beta",
@@ -71,13 +78,17 @@
     "un’IA benefica nello sviluppo dell’infanzia": "un’IA al servizio dello sviluppo dell’infanzia",
     "in cui un’IA benefica sostenga": "in cui l’IA sostenga",
     "in cui un’IA benefica sostiene": "in cui l’IA sostiene",
-    "una scienza sottoposta a revisione paritaria": "una ricerca sottoposta a revisione tra pari"
+    "una scienza sottoposta a revisione paritaria": "una ricerca sottoposta a revisione tra pari",
+    "La nostra ultima pubblicazione:": "Le nostre ultime pubblicazioni:",
+    "Scopri il resto del team": "Conosca il resto del team"
   },
   "pt": {
     "βeta": "beta",
     "A AïA Safety Builder amplia o seu alcance através do Open Source": "O AïA Safety Builder amplia o seu alcance através de código aberto",
     "Torne-se doador": "Fazer um donativo",
-    "ciência revista por pares": "ciência sujeita a revisão por pares"
+    "ciência revista por pares": "ciência sujeita a revisão por pares",
+    "A nossa publicação mais recente:": "As nossas publicações mais recentes:",
+    "Conhecer o resto da equipa": "Conheça o resto da equipa"
   },
   "zh": {
     "申请 βeta 版使用资格": "申请测试版使用资格",
