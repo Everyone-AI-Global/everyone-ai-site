@@ -252,6 +252,133 @@ def apply_patches(html, design):
     return re.sub(r'\bsrc="(\{\{[^"]*\}\})"', r'data-eai-src="\1"', html)
 
 
+# Section bands (Gaëlle, 4 Dec): every section of a page, delimited by its <h2> title, runs on a
+# full-width background alternating white and the page grey, and every section title has a
+# #CDD5E7 rule under it. Done here, not in page-patches.json, so it reaches every page at once.
+BAND_BG = ("#fff", "#f0f2f6")
+BAND_RULE = "padding-bottom:16px;border-bottom:1px solid #CDD5E7;"
+# Full-width background on a centred section: a box-shadow as wide as the screen, clipped to the
+# section's height so it neither overflows sideways nor bleeds into its neighbours.
+LOOP_CSS = ("[data-band-loop]{margin:0!important;padding:64px 0;clip-path:inset(0 -100vmax)}"
+            "[data-band-loop]:nth-of-type(odd){background:%s;box-shadow:0 0 0 100vmax %s}"
+            "[data-band-loop]:nth-of-type(even){background:%s;box-shadow:0 0 0 100vmax %s}")
+_TAG_RE = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][\w:-]*)((?:\s+[^\s=>/]+(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+))?)*)\s*(/?)>", re.S)
+_VOID_TAGS = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+
+def _top_level(html):
+    """(start, end, tag, attrs) of each element directly inside the fragment `html`."""
+    depth, open_at = 0, None
+    for m in _TAG_RE.finditer(html):
+        if m.group(0).startswith("<!--"):
+            continue
+        close, tag, attrs, self_close = m.groups()
+        tag = tag.lower()
+        if close:
+            depth -= 1
+            if depth == 0 and open_at:
+                yield open_at[0], m.end(), open_at[1], open_at[2]
+        elif self_close or tag in _VOID_TAGS:
+            if depth == 0:
+                yield m.start(), m.end(), tag, attrs
+        else:
+            if depth == 0:
+                open_at = (m.start(), tag, attrs)
+            depth += 1
+
+
+def _first_child_tag(element):
+    inner = element[element.index(">") + 1:]
+    m = next((m for m in _TAG_RE.finditer(inner) if not m.group(0).startswith("<!--")), None)
+    return m.group(2).lower() if m and not m.group(1) else None
+
+
+def _rule_titles(html):
+    """Rule under every <h2>, except titles already ruled and white titles on a coloured box."""
+    def add(m):
+        tag = m.group(0)
+        style = re.search(r'style="([^"]*)"', tag)
+        if style and ("border-bottom" in style.group(1) or re.search(r"color:\s*#fff\b", style.group(1))):
+            return tag
+        if style:
+            return tag.replace('style="', 'style="' + BAND_RULE, 1)
+        return tag[:-1] + ' style="%s">' % BAND_RULE
+    return re.sub(r"<h2\b[^>]*>", add, html)
+
+
+def band_sections(html):
+    m = re.search(r"<main\b([^>]*)>", html)
+    style = re.search(r'\sstyle="([^"]*)"', m.group(1)) if m else None
+    if not style:
+        return html
+    end = html.find("</main>", m.end())   # one <main> per page, never nested
+    inner, style = html[m.end():end], style.group(1)
+    kids = list(_top_level(inner))
+    width = re.search(r"max-width:([^;]+)", style)
+    if width:
+        # One centred column: cut it before each top-level title (an <h2>, or an uncoloured
+        # <section> that opens with one) and give every piece its own full-width band.
+        def opens_section(s, e, tag, attrs):
+            return tag == "h2" or (tag == "section" and "background" not in attrs
+                                   and _first_child_tag(inner[s:e]) == "h2")
+
+        def repeats_sections(s, e, tag, attrs):
+            # A loop of titled sections (Newsroom categories): how many is only known in the
+            # browser, so CSS alternates them (LOOP_CSS) instead of a colour fixed here.
+            if tag != "sc-for" or _first_child_tag(inner[s:e]) != "section":
+                return False
+            first = inner[s:e][inner[s:e].index(">") + 1:].lstrip()
+            return "background" not in first.split(">", 1)[0] and _first_child_tag(first) == "h2"
+        cuts = []
+        for kid in kids:
+            if opens_section(*kid):
+                cuts.append((kid[0], "band"))
+            elif repeats_sections(*kid):
+                cuts += [(kid[0], "loop"), (kid[1], "band")]
+        if not cuts:
+            return html[:m.end()] + _rule_titles(inner) + html[end:]
+        if inner[:cuts[0][0]].strip():
+            cuts.insert(0, (0, "band"))
+        else:
+            cuts[0] = (0, cuts[0][1])
+        keep = "".join(";" + p.strip() for p in style.split(";") if p.strip() and not re.match(
+            r"\s*(flex|max-width|width|margin|padding|box-sizing)\s*:", p))
+        bands, n = [], 0
+        for (a, kind), (b, _) in zip(cuts, cuts[1:] + [(len(inner), None)]):
+            piece = inner[a:b].strip("\n")
+            if not piece.strip():
+                continue
+            if kind == "loop":
+                piece = re.sub(r"<section\b", '<section data-band-loop=""', piece, count=1)
+                bands.append('<style>%s</style><div style="max-width:%s;margin:0 auto;padding:0 20px%s">\n%s\n</div>'
+                             % (LOOP_CSS % (BAND_BG[n % 2], BAND_BG[n % 2], BAND_BG[(n + 1) % 2],
+                                            BAND_BG[(n + 1) % 2]), width.group(1), keep, piece))
+            else:
+                # The band's padding replaces the title's own top margin.
+                piece = re.sub(r'^(\s*<(?:h2|section)\b[^>]*?style=")margin:\d+px 0 0;?', r"\1margin:0;", piece)
+                piece = re.sub(r'^(\s*<section\b[^>]*?style=")margin-top:\d+px;?', r"\1", piece)
+                piece = re.sub(r"^(\s*)<h2(?![^>]*\sstyle=)", r'\1<h2 style="margin:0"', piece)
+                bands.append('<section data-band="" style="background:%s;padding:64px 20px">'
+                             '<div style="max-width:%s;margin:0 auto%s">\n%s\n</div></section>'
+                             % (BAND_BG[n % 2], width.group(1), keep, piece))
+            n += 1
+        main_attrs = re.sub(r'\sstyle="[^"]*"', "", m.group(1))
+        return html[:m.start()] + '<main%s style="flex:1;width:100%%">\n' % main_attrs + _rule_titles(
+            "\n".join(bands)) + "\n" + html[end:]
+    # Full-width page already split into sections (Home): colour the uncoloured titled ones.
+    out, last, n = [], 0, 0
+    for s, e, tag, attrs in kids:
+        if tag != "section" or "background" in attrs or "<h2" not in inner[s:e]:
+            continue
+        open_end = inner.index(">", s) + 1
+        tag_html = re.sub(r"padding:(\d+px) 0 0", r"padding:\1 0", inner[s:open_end])
+        tag_html = tag_html.replace('style="', 'style="background:%s;' % BAND_BG[n % 2], 1)
+        out += [inner[last:s], tag_html]
+        last, n = open_end, n + 1
+    out.append(inner[last:])
+    return html[:m.end()] + _rule_titles("".join(out)) + html[end:]
+
+
 _RATIO = {}
 
 
@@ -636,8 +763,8 @@ def rewrite_links(html, slug):
 
 def build_page(page):
     slug = page["slug"]
-    src = apply_banner(apply_patches(open(source_path(page["design"]), encoding="utf-8").read(), page["design"]),
-                       page["design"])
+    src = band_sections(apply_banner(apply_patches(open(source_path(page["design"]), encoding="utf-8").read(),
+                                                   page["design"]), page["design"]))
     depth = 0 if slug == "index" else slug.count("/") + 1
     html = fix_text(rewrite_links(src, slug))
 
