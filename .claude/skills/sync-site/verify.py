@@ -290,8 +290,11 @@ if _cfg.get("googleTagManager") and "addPrivacyConsentListener" not in read(os.p
 if 'data-hs-do-not-collect' not in read(os.path.join(OUT, "eai-forms.js")):
     bad("eai-forms.js does not stop HubSpot from collecting the site's forms a second time")
 _donate = read(page_file("donate"))
-if "givebutter-widget" not in _donate or "faire-un-don" not in _donate:
-    bad("donate page lost a donation route")
+if "givebutter-widget" not in _donate:
+    bad("donate page lost its donation route (Givebutter widget)")
+# Euro donations were withdrawn on 2026-12-11: the euro card must not come back from Design.
+if "globale-philanthropie" in _donate or "Donate in Euros" in _donate:
+    bad("donate page shows the euro donation route again, which is no longer offered")
 
 print("--- (k) translations")
 cat_file = os.path.join(HERE, "i18n", "en.json")

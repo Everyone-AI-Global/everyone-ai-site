@@ -5,19 +5,7 @@
       "file": "Donate.dc.html",
       "why": "The USD button linked to the page itself; the live site uses this Givebutter widget.",
       "find": "<a href=\"https://everyone\\.ai/donate/\"[^>]*>Donate in USD</a>",
-      "replace": "<givebutter-widget id=\"LPqXkg\" style=\"display:block;min-height:640px\"></givebutter-widget>"
-    },
-    {
-      "file": "Donate.dc.html",
-      "why": "The euro link returned a 404; this page carries the 'Devenez acteur de l'IA responsable' campaign.",
-      "find": "https://globale-philanthropie\\.org/2024/06/18/ensemble-pour-une-ia-plus-sure-responsable-pour-tous/",
-      "replace": "https://globale-philanthropie.org/faire-un-don/"
-    },
-    {
-      "file": "Donate.dc.html",
-      "why": "Generic button label.",
-      "find": ">Learn More</a>",
-      "replace": ">Donate in Euros</a>"
+      "replace": "<givebutter-widget id=\"LPqXkg\" style=\"display:block;max-width:440px;margin:0 auto;min-height:640px\"></givebutter-widget>"
     },
     {
       "file": "AIA.dc.html",
@@ -219,6 +207,18 @@
       "find": "<div data-g2=\"\" style=\"display:grid;grid-template-columns:repeat\\(2",
       "ported": true,
       "replace": "<div id=\"donate\" data-g2=\"\" style=\"display:grid;grid-template-columns:repeat(2"
+    },
+    {
+      "file": "Donate.dc.html",
+      "why": "Donations in euros are no longer offered (2026-12-11): the euro card (title, text and 'Donate in Euros' button) is removed. Kept after the ported patches above so a re-run of port-live-content.py does not bring it back.",
+      "find": "<div [^\\n]*Make a donation in Euros[^\\n]*\\n",
+      "replace": ""
+    },
+    {
+      "file": "Donate.dc.html",
+      "why": "With the euro card gone, the dollar card is the only one: one centred column instead of two.",
+      "find": "(<div id=\"donate\" data-g2=\"\" style=\")display:grid;grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)",
+      "replace": "\\1max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)"
     },
     {
       "file": "Donate.dc.html",
