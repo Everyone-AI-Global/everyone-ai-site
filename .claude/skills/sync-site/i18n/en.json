@@ -85,8 +85,12 @@
   "The Scientific Foundation of our Three Pillars": [
    "index"
   ],
-  "iRAISE\nInternational Coalition": [
+  "iRAISE": [
    "index"
+  ],
+  "International Coalition": [
+   "index",
+   "international-coalition"
   ],
   "Bringing together researchers, industry leaders, governments, international organizations, and civil society to advance Beneficial AI for Children. Through scientific collaboration, policy dialogue, and youth participation, iRAISE translates research into actionable recommendations, standards, and best practices.": [
    "index"
@@ -98,7 +102,10 @@
   "Translating neuroscience and AI research into practical knowledge through interactive workshops, training sessions, conferences, and educational resources. Our programs help educators, families, companies, and young people understand AI's opportunities and challenges, with a focus on learning, critical thinking, and well-being.": [
    "index"
   ],
-  "AïA\nEvaluation Framework": [
+  "AïA": [
+   "index"
+  ],
+  "Evaluation Framework": [
    "index"
   ],
   "Advancing independent, science-based evaluation of how AI systems interact with children and young people. Through AïA Safety Builder, we assess developmental risk signals and provide measurable indicators to help AI developers and decision-makers improve AI safety and accountability.": [
@@ -602,9 +609,6 @@
   "The everyone.AI team at an international event": [
    "index"
   ],
-  "iRAISE": [
-   "index"
-  ],
   "AïA Safety Builder": [
    "index",
    "aia-safety-builder",
@@ -753,6 +757,21 @@
    "index"
   ],
   "everyone.AI anticipates, educates on and evaluates the opportunities and risks of AI for children. Through research, collaboration, and advocacy.": [
+   "index"
+  ],
+  "Shaping Beneficial AI": [
+   "index"
+  ],
+  "for children today,": [
+   "index"
+  ],
+  "for everyone tomorrow.": [
+   "index"
+  ],
+  "iRAISE\nInternational Coalition": [
+   "index"
+  ],
+  "AïA\nEvaluation Framework": [
    "index"
   ],
   "Research": [
@@ -923,6 +942,7 @@
   ],
   "Submit": [
    "research/mapping-of-genai-impacts",
+   "donate",
    "research/human-centredailiteracy",
    "research/adolescents-and-anthropomorphic-ai",
    "research/the-future-of-child-development-in-the-ai-era",
@@ -2957,9 +2977,6 @@
   "Conferences, interactive talks, keynotes and workshops by everyone.AI for schools, educators, parents, students, companies and product developers.": [
    "formation"
   ],
-  "International Coalition": [
-   "international-coalition"
-  ],
   "i-raise.org": [
    "international-coalition"
   ],
@@ -3556,6 +3573,9 @@
    "international-coalition"
   ],
   "UNICRI Centre for AI and Robotics": [
+   "international-coalition"
+  ],
+  "AI Action Summit International Coalition launch video": [
    "international-coalition"
   ],
   "International Coalition | everyone.AI": [
@@ -5064,16 +5084,28 @@
   "By clicking on one of those buttons, it will share our Call to action to your audience": [
    "donate"
   ],
-  "Share Via Email": [
-   "donate"
-  ],
   "Connect with us": [
    "donate"
   ],
   "By being signed up to our Newsletter, this is the best way to stay in touch with the mission that matters to you. Make sure you’ll accept our confirmation email so we won’t be blocked in your Spam.": [
    "donate"
   ],
-  "If you want to start a separate conversation, please\ncontact us\nand we will get back to you shortly.": [
+  "If you want to start a separate conversation, please fill out the form here and we will get back to you shortly.": [
+   "donate"
+  ],
+  "Share Via Email": [
+   "donate"
+  ],
+  "Let's Keep Friendship Real in the Age of AI": [
+   "donate"
+  ],
+  "First Name": [
+   "donate"
+  ],
+  "Last Name": [
+   "donate"
+  ],
+  "Email Address": [
    "donate"
   ],
   "Donate | everyone.AI": [

@@ -222,6 +222,12 @@
     },
     {
       "file": "Donate.dc.html",
+      "why": "Layout of 'Connect with us' as on the WordPress page (2026-12-15): the form on the left, the title and text on the right; stacked on phones with the title first. The h2 stays the section's first child so build.py gives the section its own band.",
+      "find": "@media \\(max-width:760px\\)\\{\\[data-g2\\]\\{grid-template-columns:1fr!important\\}\\}</style>",
+      "replace": "[data-eai-connect]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:\"form title\" \"form text\";grid-template-rows:auto 1fr;column-gap:32px;align-items:start}[data-eai-connect]>h2{grid-area:title}@media (max-width:760px){[data-g2]{grid-template-columns:1fr!important}[data-eai-connect]{grid-template-columns:minmax(0,1fr);grid-template-areas:\"title\" \"text\" \"form\";row-gap:24px}}</style>"
+    },
+    {
+      "file": "Donate.dc.html",
       "why": "Sections of the live Donate page missing from Design. The 501(c)(3) paragraph is already in the footer.",
       "find": "<p [^\\n]*<strong [^>]*>everyone\\.AI</strong> is a 501[^\\n]*\\n",
       "ported": true,

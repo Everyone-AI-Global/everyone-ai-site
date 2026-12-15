@@ -85,7 +85,9 @@
     var els = root.querySelectorAll("[" + ATTRS.join("],[") + "]");
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (skipped(el, root)) continue;
+      // A textarea's text is the visitor's own and stays untouched, but its placeholder and
+      // aria-label are the site's: check only its ancestors for a skip.
+      if (skipped(el.nodeName === "TEXTAREA" ? el.parentNode : el, root)) continue;
       var recs = attrs.get(el) || {};
       attrs.set(el, recs);
       ATTRS.forEach(function (a) {
