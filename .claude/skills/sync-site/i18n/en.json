@@ -3364,7 +3364,8 @@
    "international-coalition"
   ],
   "Message": [
-   "international-coalition"
+   "international-coalition",
+   "donate"
   ],
   "Once you click on submit, your email will be part of our email list, you can unsubscribe at any time. Please check our privacy policy for more details. *": [
    "international-coalition"
@@ -3376,6 +3377,9 @@
   "iRAISE, International Research-driven Alliance for AI Serving Every child, an initiative by the Paris Peace Forum and everyone.AI": [
    "international-coalition",
    "youth-voices"
+  ],
+  "The four groups of the coalition: Governments & Institutions, Companies & Investors, Researchers & Experts, Civil Society & NGOs": [
+   "international-coalition"
   ],
   "Google": [
    "international-coalition"
