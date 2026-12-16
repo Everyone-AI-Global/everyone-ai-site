@@ -536,6 +536,66 @@
       "why": "Gaëlle (16 Dec): show the four groups of the coalition (the puzzle image of the original everyone.ai page) right below the mission paragraph. Centred, at most 760 px wide and shrinking with the screen; width and height attributes reserve its space so the page does not shift while it loads.",
       "find": "(children, not at their expense\\.</p>\\s*</div>)",
       "replace": "\\1\n<img src=\"assets/coalition-stakeholders.webp\" alt=\"The four groups of the coalition: Governments &amp; Institutions, Companies &amp; Investors, Researchers &amp; Experts, Civil Society &amp; NGOs\" width=\"1000\" height=\"442\" decoding=\"async\" style=\"display:block;width:100%;max-width:760px;height:auto;margin:40px auto 0\">"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): the participant headings are bars filled with the colour of their group in the puzzle image above (teal Governments & Institutions, navy Companies & Investors, lavender Researchers & Experts, yellow Civil Society & NGOs), title in bold centred, square on the left and rounded on the right (her mockup), one third of the width at most. White text, except navy on yellow where white is unreadable (1.7:1). data-cat-bar makes the bar full width on tablets and phones (rule in the style block). Governments: teal.",
+      "find": "<h3 style=\"margin:32px 0 0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#829bcb\">Governments</h3>",
+      "replace": "<h3 data-cat-bar=\"\" style=\"box-sizing:border-box;width:33.333%;margin:32px 0 0;padding:14px 20px;background:#009e9e;color:#fff;text-align:center;font:700 20px/1.3 'Open Sans',sans-serif;border-radius:0 14px 14px 0\">Governments</h3>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant heading bars (see the Governments entry): the bar takes the colour (color) and text colour (ink) set on each group of orgs.",
+      "find": "<h3 style=\"margin:44px 0 0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#829bcb\">\\{\\{ g\\.title \\}\\}</h3>",
+      "replace": "<h3 data-cat-bar=\"\" style=\"box-sizing:border-box;width:33.333%;margin:44px 0 0;padding:14px 20px;background:{{ g.color }};color:{{ g.ink }};text-align:center;font:700 20px/1.3 'Open Sans',sans-serif;border-radius:0 14px 14px 0\">{{ g.title }}</h3>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant heading bars: one third of the width on desktop; below 1024 px a third is too narrow for 'Global Organizations supporting the work of the coalition' (about 115 px on a phone), so the bars take the full width.",
+      "find": "(@media \\(max-width:860px\\)\\{\\[data-g2\\]\\{grid-template-columns:1fr!important\\}\\})</style>",
+      "replace": "\\1@media (max-width:1024px){[data-cat-bar]{width:100%!important}}</style>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Companies, navy (Companies & Investors).",
+      "find": "\\{ title: 'Companies', ",
+      "replace": "{ title: 'Companies', color: '#152a52', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Labs / University, lavender (Researchers & Experts).",
+      "find": "\\{ title: 'Labs / University', ",
+      "replace": "{ title: 'Labs / University', color: '#829bcb', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: NGOs, yellow (Civil Society & NGOs).",
+      "find": "\\{ title: 'NGOs', ",
+      "replace": "{ title: 'NGOs', color: '#ffbf00', ink: '#152a52', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Youth Voices NGO, yellow (Civil Society & NGOs).",
+      "find": "\\{ title: 'Youth Voices NGO', ",
+      "replace": "{ title: 'Youth Voices NGO', color: '#ffbf00', ink: '#152a52', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Global Organizations (UNESCO, UNICRI), teal like Governments & Institutions.",
+      "find": "\\{ title: 'Global Organizations supporting the work of the coalition', ",
+      "replace": "{ title: 'Global Organizations supporting the work of the coalition', color: '#009e9e', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): the 3 pillars diagram sat in a Design image slot, which draws a grey box with a dashed outline around the picture. A plain image drops the box; the diagram's own background is the section's grey, so it blends in. Same displayed size as before (the picture was contained in a 16:7 slot, about 760 px wide).",
+      "find": "<div style=\"margin-top:24px;aspect-ratio:16/7;position:relative\"><image-slot id=\"coalition-pillars\"[^>]*></image-slot></div>",
+      "replace": "<img src=\"assets/site/2026-06-Anthropomorphic-cues-8.webp\" alt=\"The 3 pillars of iRAISE: Knowledge Production, Policy &amp; Societal Impact, Ecosystem &amp; Community\" width=\"1000\" height=\"600\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:760px;height:auto;margin:24px auto 0\">"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): same for the governments map: a plain image instead of the Design image slot, without the grey box and dashed outline, full width at its own proportions.",
+      "find": "<div style=\"margin-top:16px;aspect-ratio:16/8;position:relative\"><image-slot id=\"coalition-map\"[^>]*></image-slot></div>",
+      "replace": "<img src=\"assets/site/2025-08-coalition-map-upadted.webp\" alt=\"World map of the coalition's member governments: Iceland, Norway, Denmark, Luxembourg, France, Bulgaria, Mexico, Costa Rica, Senegal, Togo, Chile and Uruguay\" width=\"1600\" height=\"705\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;height:auto;margin-top:16px\">"
     }
   ]
 }
