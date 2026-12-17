@@ -612,7 +612,8 @@
   "AïA Safety Builder": [
    "index",
    "aia-safety-builder",
-   "aia-safety-builder/method"
+   "aia-safety-builder/method",
+   "aia-safety-builder/service"
   ],
   "The Future of Child Development in the AI Era": [
    "index",
@@ -2632,13 +2633,13 @@
   "AïA technical method and the CALIBER framework: how everyone.AI measures the developmental risks of AI for children. Scientific lead: Mathilde Cerioli.": [
    "aia-safety-builder/method"
   ],
-  "AïA Safety Builder Service beta": [
-   "aia-safety-builder/service"
-  ],
-  "Built for developers who care about the impact of AI on children": [
+  "AïA Safety Builder Service\nBeta": [
    "aia-safety-builder/service"
   ],
   "Apply for beta access": [
+   "aia-safety-builder/service"
+  ],
+  "Built for developers who care about the impact of AI on children": [
    "aia-safety-builder/service"
   ],
   "Available AI safety tools miss how children actually form trust and attachment with conversational AI. AïA Safety Builder will help AI systems stakeholders not only check for harmful content but also identify behavioral risks.": [
