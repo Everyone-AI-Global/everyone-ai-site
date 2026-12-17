@@ -119,9 +119,9 @@
     },
     {
       "file": "AIA Method.dc.html",
-      "why": "Document styles.",
+      "why": "Document styles. Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Large titles (h2: Executive Summary, Introduction, Part I…) bold orange #FF8F3D; subtitles (h3: What AïA does, 1., 2., 3.…) a grey pill, square on the left and rounded on the right, text #152a52 (her capture); sub-subtitles (h4: 2.1, 4.3…) #829BCB; sub-sub-subtitles (h5: 4.3.1…) bold italic #152a52; bold words #152a52; bullet points #829BCB; the Working Definition box (data-eai-box); table colours from her captures: table 5 cells at or above 0.60 (data-hi) light blue, first row of tables 12 and 14 #829BCB, first row of table 13 #152a52 with its step numbers #829BCB, table 14 zones green / yellow / red. The attributes are set in extra-pages/fragments/method-document.html.",
       "find": "</helmet>",
-      "replace": "<style>[data-eai-doc] h2{margin:56px 0 0;font:600 30px/1.25 'Open Sans',sans-serif;color:#000;scroll-margin-top:110px}[data-eai-doc] h3{margin:36px 0 0;font:700 21px/1.35 'Open Sans',sans-serif;color:#829bcb;scroll-margin-top:110px}[data-eai-doc] h4{margin:28px 0 0;font:700 18px/1.35 'Open Sans',sans-serif;color:#35425b;scroll-margin-top:110px}[data-eai-doc] h5{margin:22px 0 0;font:700 16px/1.35 'Open Sans',sans-serif;color:#35425b;scroll-margin-top:110px}[data-eai-doc] p,[data-eai-doc] li{font:300 17px/1.8 'Open Sans',sans-serif}[data-eai-doc] p{margin:14px 0 0}[data-eai-doc] ul,[data-eai-doc] ol{margin:14px 0 0;padding-left:22px}[data-eai-doc] strong{font-weight:700}[data-eai-doc] img{display:block;max-width:100%;height:auto;margin:24px auto 0;border-radius:6px}[data-eai-doc] [data-eai-table]{margin:20px 0 0;overflow-x:auto}[data-eai-doc] table{border-collapse:collapse;width:100%;background:#fff;font:400 14px/1.5 'Open Sans',sans-serif}[data-eai-doc] th,[data-eai-doc] td{border:1px solid #dfe4ee;padding:8px 10px;text-align:left;vertical-align:top}[data-eai-doc] th{background:#35425b;color:#fff;font-weight:600}</style>\n</helmet>",
+      "replace": "<style>[data-eai-doc] h2{margin:56px 0 0;font:700 32px/1.25 'Open Sans',sans-serif;color:#ff8f3d;scroll-margin-top:110px}[data-eai-doc] h3{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:40px 0 0;padding:10px 26px 10px 20px;background:#f0f2f6;border-radius:0 24px 24px 0;font:700 22px/1.35 'Open Sans',sans-serif;color:#152a52;scroll-margin-top:110px}[data-eai-doc] h4{margin:28px 0 0;font:700 19px/1.35 'Open Sans',sans-serif;color:#829bcb;scroll-margin-top:110px}[data-eai-doc] h5{margin:22px 0 0;font:italic 700 17px/1.35 'Open Sans',sans-serif;color:#152a52;scroll-margin-top:110px}[data-eai-doc] p,[data-eai-doc] li{font:300 17px/1.8 'Open Sans',sans-serif}[data-eai-doc] p{margin:14px 0 0}[data-eai-doc] ul,[data-eai-doc] ol{margin:14px 0 0;padding-left:22px}[data-eai-doc] li::marker{color:#829bcb}[data-eai-doc] strong{font-weight:700;color:#152a52}[data-eai-doc] [data-eai-box]{margin:20px 0 0;padding:18px 24px;background:#f0f2f6;border-left:4px solid #829bcb;border-radius:0 8px 8px 0}[data-eai-doc] [data-eai-box] p:first-child{margin:0}[data-eai-doc] img{display:block;max-width:100%;height:auto;margin:24px auto 0;border-radius:6px}[data-eai-doc] [data-eai-table]{margin:20px 0 0;overflow-x:auto}[data-eai-doc] table{border-collapse:collapse;width:100%;background:#fff;font:400 14px/1.5 'Open Sans',sans-serif}[data-eai-doc] th,[data-eai-doc] td{border:1px solid #dfe4ee;padding:8px 10px;text-align:left;vertical-align:top}[data-eai-doc] th{background:#35425b;color:#fff;font-weight:600}[data-eai-doc] td[data-hi]{background:#cdd5e7}[data-eai-doc] [data-eai-t12] tr:first-child td,[data-eai-doc] [data-eai-t14] tr:first-child td{background:#829bcb;color:#fff;font-weight:600}[data-eai-doc] [data-eai-t13] tr:first-child td{background:#152a52;color:#fff;font-weight:600}[data-eai-doc] [data-eai-t13] tr+tr td:first-child{background:#829bcb;color:#fff;font-weight:600;text-align:center}[data-eai-doc] td[data-zone=good]{background:#dce8d5}[data-eai-doc] td[data-zone=ok]{background:#fbe6a2}[data-eai-doc] td[data-zone=bad]{background:#e0a19f}</style>\n</helmet>",
       "method": true
     },
     {
@@ -686,6 +686,54 @@
       "why": "Gaëlle (16 Dec, AïA Service layout, second pass): every section title is left-aligned (How It Works, Built on peer-reviewed science…, See it in action, Our Offers). Must stay after the 'Built on peer-reviewed' entry, which creates that title centred.",
       "find": "<h2 style=\"margin:80px 0 0;text-align:center;",
       "replace": "<h2 style=\"margin:80px 0 0;"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Open Sans bold italic is loaded for the h5 sub-sub-subtitles.",
+      "find": "0,700;1,300&family=Poppins",
+      "replace": "0,700;1,300;1,700&family=Poppins"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. No alternating backgrounds on this page, only white: page background white; the table of contents and the Contributors box take the page grey so they still read as boxes.",
+      "find": "(<style>body\\{margin:0;background:)#f0f2f6",
+      "replace": "\\1#fff"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. White page background (see the body entry).",
+      "find": "(<div data-screen-label=\"AïA Method\" style=\"[^\"]*background:)#f0f2f6",
+      "replace": "\\1#fff"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Table of contents box in the page grey on the white page.",
+      "find": "(<aside data-toc=\"\" style=\"[^\"]*?background:)#fff",
+      "replace": "\\1#f0f2f6"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Contributors box in the page grey on the white page; its title #829BCB like the page titles.",
+      "find": "<section style=\"background:#fff;border-radius:8px;padding:26px\">\\n<h2 style=\"margin:0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#000\">Contributors</h2>",
+      "replace": "<section style=\"background:#f0f2f6;border-radius:8px;padding:26px\">\n<h2 style=\"margin:0;font:600 24px/1.3 'Open Sans',sans-serif;color:#829bcb\">Contributors</h2>"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Contributors: the labels Scientific lead, Research team and Technical team are underlined.",
+      "find": "(<p style=\"margin:(?:12|4)px 0 0;font:300 16px/1\\.7 'Open Sans',sans-serif\">)(Scientific lead|Research team|Technical team):",
+      "replace": "\\1<span style=\"text-decoration:underline\">\\2</span>:"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. The banner shows only 'AïA Safety Builder / Methodology' (banners.json); the page title moves to the top of the page (next entry), so nothing is left in the centred band under the banner.",
+      "find": "<p style=\"margin:0;font:400 17px/1\\.4 'Open Sans',sans-serif;color:#cfd8ea\">AïA Technical Method including CALIBER</p>\\n(<h1 [^>]*>)Framework Implementation - ßeta version</h1>",
+      "replace": "\\1AïA Safety Builder</h1>"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Page title as on the AïA Service page: 'AïA Technical Method including CALIBER' bold #829BCB, with 'Framework Implementation - ßeta version' as an orange #FF8F3D subtitle. ß is written &#223; so text-fixes.json (ßeta -> beta) leaves it; border-bottom:0 keeps the build's title rule off it.",
+      "find": "(<main style=\"[^\"]*\">\\n)(<div data-doc=\"\")",
+      "replace": "\\1<div style=\"margin:0 0 48px\">\n<h2 style=\"margin:0;border-bottom:0;font:700 clamp(28px,3.2vw,40px)/1.2 'Open Sans',sans-serif;color:#829bcb\">AïA Technical Method including CALIBER</h2>\n<p style=\"margin:10px 0 0;font:600 clamp(18px,2vw,24px)/1.35 'Open Sans',sans-serif;color:#ff8f3d\">Framework Implementation - &#223;eta version</p>\n</div>\n\\2"
     }
   ]
 }
