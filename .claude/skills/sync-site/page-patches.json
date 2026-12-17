@@ -743,9 +743,9 @@
     },
     {
       "file": "Open Letter.dc.html",
-      "why": "Gaëlle (17 Dec, Open Letter): styles for the floating Key Elements box: no float on phones (it comes above the letter), and 16 px between the letter paragraphs (they used the gap of a flex column before).",
+      "why": "Gaëlle (17 Dec, Open Letter): styles for the floating Key Elements box: no float on phones (it comes above the letter), and 16 px between the letter paragraphs (they used the gap of a flex column before). Bold passages of the letter in light blue #829BCB (her capture), including the closing paragraph after Key Elements; the Key Elements labels keep their dark bold.",
       "find": "(@media \\(max-width:860px\\)\\{\\[data-g2\\]\\{grid-template-columns:1fr!important\\})\\}</style>",
-      "replace": "\\1[data-ol-key]{float:none!important;width:auto!important;margin:0 0 24px!important}}[data-ol-letter] p+p{margin-top:16px!important}</style>"
+      "replace": "\\1[data-ol-key]{float:none!important;width:auto!important;margin:0 0 24px!important}}[data-ol-letter] p+p{margin-top:16px!important}[data-ol-letter]>p strong,[data-ol-letter]+p strong{color:#829bcb}</style>"
     },
     {
       "file": "Open Letter.dc.html",
