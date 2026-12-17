@@ -635,8 +635,7 @@
    "research/human-centredailiteracy"
   ],
   "LinkedIn": [
-   "index",
-   "open-letter"
+   "index"
   ],
   "Email": [
    "index",
@@ -3376,8 +3375,7 @@
    "newsroom"
   ],
   "iRAISE, International Research-driven Alliance for AI Serving Every child, an initiative by the Paris Peace Forum and everyone.AI": [
-   "international-coalition",
-   "youth-voices"
+   "international-coalition"
   ],
   "The four groups of the coalition: Governments & Institutions, Companies & Investors, Researchers & Experts, Civil Society & NGOs": [
    "international-coalition"
@@ -3610,10 +3608,13 @@
   "Young people are stakeholders, not mere users.": [
    "youth-voices"
   ],
-  "How we work with youth": [
+  "More Than a Voice on Stage": [
    "youth-voices"
   ],
-  "Watch the Youth Manifesto": [
+  "“Dear World Leaders and AI Builders, the youth of the world have a message for you.”": [
+   "youth-voices"
+  ],
+  "Young people from across the world joined their voices in a collective video calling for AI that supports their learning, development, well-being and future opportunities.": [
    "youth-voices"
   ],
   "Building AI’s future with young people": [
@@ -3748,15 +3749,6 @@
   "Shared message": [
    "youth-voices"
   ],
-  "More Than a Voice on Stage": [
-   "youth-voices"
-  ],
-  "“Dear World Leaders and AI Builders, the youth of the world have a message for you.”": [
-   "youth-voices"
-  ],
-  "Young people from across the world joined their voices in a collective video calling for AI that supports their learning, development, well-being and future opportunities.": [
-   "youth-voices"
-  ],
   "Created With Young People, for Their Future": [
    "youth-voices"
   ],
@@ -3847,6 +3839,12 @@
   "“Childhood is too important to treat as a live experiment.”": [
    "youth-voices"
   ],
+  "Youth Voices: young figures in modelling clay standing on a globe": [
+   "youth-voices"
+  ],
+  "The iRAISE Youth Manifesto video": [
+   "youth-voices"
+  ],
   "Young people and researchers around a table during an everyone.AI workshop": [
    "youth-voices"
   ],
@@ -3893,9 +3891,6 @@
    "youth-voices"
   ],
   "iRAISE Youth Manifesto": [
-   "youth-voices"
-  ],
-  "The iRAISE Youth Manifesto video": [
    "youth-voices"
   ],
   "Youth Voices | everyone.AI": [
@@ -4051,14 +4046,6 @@
   "Share our call to action to your favorite platform": [
    "open-letter"
   ],
-  "Share On Facebook": [
-   "open-letter",
-   "donate"
-  ],
-  "Share On X": [
-   "open-letter",
-   "donate"
-  ],
   "How to contribute?": [
    "open-letter",
    "donate"
@@ -4115,6 +4102,18 @@
    "open-letter"
   ],
   "aiforeducation.io": [
+   "open-letter"
+  ],
+  "Share on LinkedIn": [
+   "open-letter"
+  ],
+  "Share by email": [
+   "open-letter"
+  ],
+  "Share on Facebook": [
+   "open-letter"
+  ],
+  "Share on X": [
    "open-letter"
   ],
   "Open Letter | everyone.AI": [
@@ -5114,6 +5113,12 @@
    "donate"
   ],
   "Share Via Email": [
+   "donate"
+  ],
+  "Share On Facebook": [
+   "donate"
+  ],
+  "Share On X": [
    "donate"
   ],
   "Let's Keep Friendship Real in the Age of AI": [
