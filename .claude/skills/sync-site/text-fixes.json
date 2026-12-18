@@ -1,5 +1,5 @@
 {
- "_comment": "Typos and spelling decisions corrected at build time until they are fixed in Claude Design (confirmed by Grégory Renard, 2026-10-10). Plain substring replacement on page sources; an entry is a no-op once Design is fixed. 'ßeta' used the German sharp s as a look-alike for the Greek beta: under text-transform:uppercase browsers render it 'SSETA'.",
+ "_comment": "Typos and spelling decisions corrected at build time until they are fixed in Claude Design (confirmed by Grégory Renard, 2026-10-10). Plain substring replacement on page sources; an entry is a no-op once Design is fixed. 'ßeta' used the German sharp s as a look-alike for the Greek beta: under text-transform:uppercase browsers render it 'SSETA'. English corrections from the French review of Dec 2026 (Laurent's go, 18 Dec): dashes after dates are en dashes, PhD is written PhD.",
  "fixes": {
   "Researcher at CRNS": "Researcher at CNRS",
   "Marc Ballavoine": "Marc Baillavoine",
@@ -13,7 +13,7 @@
   "βeta": "beta",
   "have any question, Contact us!": "have any questions, contact us!",
   "decision makers": "decision-makers",
-  "Feb 2025 TV5 Monde:": "Feb 2025 - TV5 Monde",
+  "Feb 2025 TV5 Monde:": "Feb 2025 – TV5 Monde",
   "everyone.AI anticipates and educates about the": "everyone.AI anticipates, educates on and evaluates the",
   "Make a Tax-Deductible donation": "Make a Tax-Deductible Donation",
   "tax payers": "taxpayers",
@@ -66,6 +66,25 @@
   "[['Laura Berton', 'jplevieux', 'jplevieux@holisteam.com'],": "[['Laura Berton', ''],",
   "I want to sign the Pledge asking for Responsible AI for Children.": "Sign the Open Letter",
   "Everyone.AI": "everyone.AI",
-  "r: 'Head of ML'": "r: 'Fellow AI Architect - Applied Gen AI - Board President - Cofounder'"
+  "r: 'Head of ML'": "r: 'Fellow AI Architect - Applied Gen AI - Board President - Cofounder'",
+  "in your social communication": "in your social media posts",
+  "May 2026 - The Observer": "May 2026 – The Observer",
+  "April 2026 - New York Times": "April 2026 – New York Times",
+  "September 2026 — Magnifica Humanitas and AI Summit, Vatican": "September 2026 – Summit on Magnifica Humanitas and AI, Vatican",
+  "February 2025 — ": "February 2025 – ",
+  "October 2025 — ": "October 2025 – ",
+  "January 2026 — ": "January 2026 – ",
+  "February 2026 — ": "February 2026 – ",
+  "April 2026 — ": "April 2026 – ",
+  "September 2026 — ": "September 2026 – ",
+  "November 2026 — ": "November 2026 – ",
+  "Sign our Open Letter": "Sign the Open Letter",
+  "Ph.D.": "PhD",
+  "Ph.D": "PhD",
+  ", PhD.": ", PhD",
+  "One of the expected output is for all the engaged leading parties": "One of the expected outputs is for all the leading stakeholders involved",
+  "same model pront response pairs": "same model prompt-response pairs",
+  "L'approche proactive de l'iRAISE": "L'approche proactive d'iRAISE",
+  "June 15, 2026 — ": "June 15, 2026 – "
  }
 }

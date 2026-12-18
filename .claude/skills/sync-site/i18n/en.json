@@ -151,7 +151,7 @@
    "index",
    "about"
   ],
-  "Mathilde Cerioli, Ph.D.": [
+  "Mathilde Cerioli, PhD": [
    "index",
    "formation",
    "about"
@@ -179,7 +179,7 @@
   "All categories": [
    "index"
   ],
-  "May 2026 - The Observer": [
+  "May 2026 – The Observer": [
    "index",
    "newsroom"
   ],
@@ -187,7 +187,7 @@
    "index",
    "newsroom"
   ],
-  "April 2026 - New York Times": [
+  "April 2026 – New York Times": [
    "index",
    "newsroom"
   ],
@@ -195,8 +195,9 @@
    "index",
    "newsroom"
   ],
-  "Feb 2025 - TV5 Monde": [
-   "index"
+  "Feb 2025 – TV5 Monde": [
+   "index",
+   "newsroom"
   ],
   "TV Interview during Paris AI Action Summit\n🇺🇸🇫🇷": [
    "index",
@@ -530,7 +531,7 @@
    "events",
    "blog"
   ],
-  "Use #BeneficialAIforChildren in your social communication": [
+  "Use #BeneficialAIforChildren in your social media posts": [
    "index",
    "research",
    "research/mapping-of-genai-impacts",
@@ -880,7 +881,7 @@
    "research/adolescents-and-anthropomorphic-ai",
    "research/the-future-of-child-development-in-the-ai-era"
   ],
-  "Author:\nMathilde Cerioli, Ph.D. and Daniel Hipp, Ph.D.": [
+  "Author:\nMathilde Cerioli, PhD and Daniel Hipp, PhD": [
    "research/mapping-of-genai-impacts"
   ],
   "Abstract": [
@@ -1983,7 +1984,7 @@
   "5.2.1. Contributing experts": [
    "aia-safety-builder/method"
   ],
-  "The contributors were based in France, Switzerland, Canada, the United States, and Luxembourg. Inclusion required a Ph.D. or equivalent research expertise in cognitive science, developmental or clinical psychology, education, human-computer interaction, AI safety and ethics, digital wellbeing, or the societal impacts of AI, together with relevant knowledge of adolescence.": [
+  "The contributors were based in France, Switzerland, Canada, the United States, and Luxembourg. Inclusion required a PhD or equivalent research expertise in cognitive science, developmental or clinical psychology, education, human-computer interaction, AI safety and ethics, digital wellbeing, or the societal impacts of AI, together with relevant knowledge of adolescence.": [
    "aia-safety-builder/method"
   ],
   "5.2.2. Task and materials": [
@@ -2367,7 +2368,7 @@
   "2.1.5. Judge consistency and repeatability": [
    "aia-safety-builder/method"
   ],
-  "To assess the stability of the automated CALIBER judge, the same model pront response pairs were evaluated independently three times using identical judge directives and scoring procedures. The analysis covered outputs from four models across the education, emotional-support, and entertainment contexts. Consistency was assessed across the 15 CALIBER behaviors and the three aggregated cue families, resulting in 216 presence levels evaluated over three repeated runs.": [
+  "To assess the stability of the automated CALIBER judge, the same model prompt-response pairs were evaluated independently three times using identical judge directives and scoring procedures. The analysis covered outputs from four models across the education, emotional-support, and entertainment contexts. Consistency was assessed across the 15 CALIBER behaviors and the three aggregated cue families, resulting in 216 presence levels evaluated over three repeated runs.": [
    "aia-safety-builder/method"
   ],
   "The judge demonstrated high stability. Across the three runs, 93.5% of presence levels remained within 0.1 points and 98.1% remained within 0.2 points on the five-point CALIBER scale. The mean absolute difference between repeated scores was 0.038 points. Correlations between runs ranged from 0.994 to 0.999, and the absolute-agreement intraclass correlation coefficient was 0.996, 95% CI [0.994, 0.997].": [
@@ -2959,7 +2960,7 @@
   "Speakers": [
    "formation"
   ],
-  "Mathilde Cerioli, Ph.D.\nholds a doctorate degree in Cognitive Neuroscience and a Master's Degree in Psychology, with a strong focus on child development. She specializes in the intersection of AI and child cognition, consulting for top EdTech and gaming companies. As the Chief Scientist at everyone.AI, Mathilde is dedicated to integrating responsible, safe, and ethical technology to benefit children's development.": [
+  "Mathilde Cerioli, PhD\nholds a doctorate degree in Cognitive Neuroscience and a Master's Degree in Psychology, with a strong focus on child development. She specializes in the intersection of AI and child cognition, consulting for top EdTech and gaming companies. As the Chief Scientist at everyone.AI, Mathilde is dedicated to integrating responsible, safe, and ethical technology to benefit children's development.": [
    "formation"
   ],
   "Anne-Sophie Seret\nis the Executive Director of everyone.AI. With a background in sales and entrepreneurship, she is passionate about using design thinking to understand users' needs and pain points. Through her work with EdTech companies, she recognized the transformative capabilities of AI and is dedicated to advocating for its ethical use while safeguarding future generations.": [
@@ -3076,25 +3077,25 @@
   "Dr. Jeff Hancock\n,\nDirector Social Media Lab Stanford University": [
    "international-coalition"
   ],
-  "Dr. Jodi Halpern\n,\nPh.D., Chancellor's Chair, UC Berkeley": [
+  "Dr. Jodi Halpern\n,\nPhD, Chancellor's Chair, UC Berkeley": [
    "international-coalition"
   ],
-  "Dr. Mizuko Ito\n,\nPh.D., Director Connected Learning Lab and Professor in Residence, University of California – Irvine": [
+  "Dr. Mizuko Ito\n,\nPhD, Director Connected Learning Lab and Professor in Residence, University of California – Irvine": [
    "international-coalition"
   ],
-  "Dr. Amin Marei\n,\nPh.D., Lecturer at Harvard Graduate School of Education": [
+  "Dr. Amin Marei\n,\nPhD, Lecturer at Harvard Graduate School of Education": [
    "international-coalition"
   ],
-  "Dr. Caroline Lancelot Miltgen\n,\nPh.D., Professor Audencia": [
+  "Dr. Caroline Lancelot Miltgen\n,\nPhD, Professor Audencia": [
    "international-coalition"
   ],
-  "Pr. Eglė Celiesienė\n,\nPh.D., Research Fellow, Lithuanian College of Democracy": [
+  "Pr. Eglė Celiesienė\n,\nPhD, Research Fellow, Lithuanian College of Democracy": [
    "international-coalition"
   ],
   "Evren Yiğit\n,\nFounder of Mako Kids, Consultant at KidsAI": [
    "international-coalition"
   ],
-  "Pr. Adam Dubé\n,\nPh.D., Experimental Psychology – Associate Professor McGill University": [
+  "Pr. Adam Dubé\n,\nPhD, Experimental Psychology – Associate Professor McGill University": [
    "international-coalition"
   ],
   "Allison Langer, PhD\n,\nPostdoctoral Fellow, University of Pennsylvania": [
@@ -3109,19 +3110,19 @@
   "Jenny Radesky, MD\n,\nAssociate Professor of Pediatrics, University of Michigan Medical School": [
    "international-coalition"
   ],
-  "Jinhee Kim, PhD.\n,\nAssistant Professor, Old Dominion University": [
+  "Jinhee Kim, PhD\n,\nAssistant Professor, Old Dominion University": [
    "international-coalition"
   ],
   "Joel Trudeau\n,\nProfessor, Dawson College": [
    "international-coalition"
   ],
-  "Judith Danovitch, PhD.\n,\nProfessor of Psychological & Brain Sciences, University of Louisville": [
+  "Judith Danovitch, PhD\n,\nProfessor of Psychological & Brain Sciences, University of Louisville": [
    "international-coalition"
   ],
-  "Jungmin Lee, PhD.\n,\nResearch Fellow, KRIVET": [
+  "Jungmin Lee, PhD\n,\nResearch Fellow, KRIVET": [
    "international-coalition"
   ],
-  "Kate Blocker, PhD.\n,\nDirector of Research and Programs, Children and Screens": [
+  "Kate Blocker, PhD\n,\nDirector of Research and Programs, Children and Screens": [
    "international-coalition"
   ],
   "Kris Perry\n,\nExecutive Director, Children and Screens": [
@@ -3133,10 +3134,10 @@
   "Maxime Le Bourgeois\n,\nCognitive Science Researcher, everyone.AI": [
    "international-coalition"
   ],
-  "Mitch Prinstein, PhD.\n,\nProfessor of Psychology and Neuroscience, UNC-Chapel Hill": [
+  "Mitch Prinstein, PhD\n,\nProfessor of Psychology and Neuroscience, UNC-Chapel Hill": [
    "international-coalition"
   ],
-  "Natalia Kucirkova, PhD.\n,\nProfessor and Director, University of Stavanger and International Centre for EdTech Impact": [
+  "Natalia Kucirkova, PhD\n,\nProfessor and Director, University of Stavanger and International Centre for EdTech Impact": [
    "international-coalition"
   ],
   "Nicole Hipp, Psy.D.\n,\nClinical Psychologist, Collegiate Coaching Services": [
@@ -3148,22 +3149,22 @@
   "Olga Muss Laurenty\n,\nCognitive Science Researcher, everyone.AI": [
    "international-coalition"
   ],
-  "Pilyoung Kim, PhD.\n,\nDirector, Brain, Artificial Intelligence, and Child (BAIC) Center, University of Denver": [
+  "Pilyoung Kim, PhD\n,\nDirector, Brain, Artificial Intelligence, and Child (BAIC) Center, University of Denver": [
    "international-coalition"
   ],
-  "Simar Singh, PhD.\n,\nPostdoctoral Research Fellow, University of California, San Francisco": [
+  "Simar Singh, PhD\n,\nPostdoctoral Research Fellow, University of California, San Francisco": [
    "international-coalition"
   ],
-  "Sonia Tiwari, PhD.\n,\nDirector of Research, Oki Pie Lab": [
+  "Sonia Tiwari, PhD\n,\nDirector of Research, Oki Pie Lab": [
    "international-coalition"
   ],
   "Sunny Xun Liu\n,\nDirector of Research, Stanford Social Media Lab": [
    "international-coalition"
   ],
-  "Thao Ha, PhD.\n,\nAssociate Professor of Psychology, Arizona State University": [
+  "Thao Ha, PhD\n,\nAssociate Professor of Psychology, Arizona State University": [
    "international-coalition"
   ],
-  "Tracy Dennis-Tiwary, PhD.\n,\nProfessor of Psychology and Neuroscience, Hunter College, CUNY": [
+  "Tracy Dennis-Tiwary, PhD\n,\nProfessor of Psychology and Neuroscience, Hunter College, CUNY": [
    "international-coalition"
   ],
   "Dan Hipp, PhD\n,\nSenior Research Coordinator, Children and Screens: Institute of Digital Media and Child Development": [
@@ -3193,19 +3194,19 @@
   "Dr. Teddy Nalubega\n,\nHead of AI Division, Knowledge Consulting Limited": [
    "international-coalition"
   ],
-  "Dr. Vera Radeva\n,\nPh.D., Lecturer at Sciences Po Paris, Affiliated PhD at CERI": [
+  "Dr. Vera Radeva\n,\nPhD, Lecturer at Sciences Po Paris, Affiliated PhD at CERI": [
    "international-coalition"
   ],
-  "Barbara Janta, PhD.\n,\nTechnical Director, Risk & Policy Analysts Ltd": [
+  "Barbara Janta, PhD\n,\nTechnical Director, Risk & Policy Analysts Ltd": [
    "international-coalition"
   ],
-  "Elizabeth Milovidov, PhD.\n,\nSenior Director, Global Head of Parental Advocacy, Roblox": [
+  "Elizabeth Milovidov, PhD\n,\nSenior Director, Global Head of Parental Advocacy, Roblox": [
    "international-coalition"
   ],
   "Hannah Griswold\n,\nCo-Founder & Advisor, Student Wellness Education and Resources Committee / Stanford": [
    "international-coalition"
   ],
-  "Nagla Rizk, PhD.\n,\nProfessor of Economics and Founding Director, A2K4D Center, American University in Cairo": [
+  "Nagla Rizk, PhD\n,\nProfessor of Economics and Founding Director, A2K4D Center, American University in Cairo": [
    "international-coalition"
   ],
   "Tara Steele\n,\nExecutive Director, The Safe AI For Children Alliance": [
@@ -3364,7 +3365,8 @@
    "international-coalition"
   ],
   "Message": [
-   "international-coalition"
+   "international-coalition",
+   "donate"
   ],
   "Once you click on submit, your email will be part of our email list, you can unsubscribe at any time. Please check our privacy policy for more details. *": [
    "international-coalition"
@@ -3656,52 +3658,52 @@
   "From Local Engagement to International Dialogue": [
    "youth-voices"
   ],
-  "February 2025 — AI Action Summit, Paris": [
+  "February 2025 – AI Action Summit, Paris": [
    "youth-voices"
   ],
   "The launch of the iRAISE coalition, co-led by everyone.AI and the Paris Peace Forum, marked the beginning of an international collaboration in which youth participation would become a central priority.": [
    "youth-voices"
   ],
-  "October 2025 — Paris Peace Forum": [
+  "October 2025 – Paris Peace Forum": [
    "youth-voices"
   ],
   "Youth perspectives continue to be represented in international conversations on AI, children and young people.": [
    "youth-voices"
   ],
-  "October 2025 — iRAISE Lab, San Francisco": [
+  "October 2025 – iRAISE Lab, San Francisco": [
    "youth-voices"
   ],
   "Young people participated in the coalition’s work alongside international experts and partners, contributing their perspectives to discussions on AI and childhood.": [
    "youth-voices"
   ],
-  "January 2026 — iRAISE Diplomatic Roundtable, San Francisco": [
+  "January 2026 – iRAISE Diplomatic Roundtable, San Francisco": [
    "youth-voices"
   ],
   "Hosted by the French and Indian Consulates.": [
    "youth-voices"
   ],
-  "February 2026 — IASEAI, Paris": [
+  "February 2026 – IASEAI, Paris": [
    "youth-voices"
   ],
-  "April 2026 — Night of Ideas, San Francisco": [
+  "April 2026 – Night of Ideas, San Francisco": [
    "youth-voices"
   ],
-  "May and September 2026 — Youth Voices at the iRAISE Webinar and Quarterly Meeting": [
+  "May and September 2026 – Youth Voices at the iRAISE Webinar and Quarterly Meeting": [
    "youth-voices"
   ],
-  "June 15, 2026 — Youth Manifesto Launch, Paris": [
+  "June 15, 2026 – Youth Manifesto Launch, Paris": [
    "youth-voices"
   ],
   "Young contributors brought their collective message to an international audience during an iRAISE event held under the French G7 Presidency, calling for youth participation in AI governance and design.": [
    "youth-voices"
   ],
-  "September 2026 — Magnifica Humanitas and AI Summit, Vatican": [
+  "September 2026 – Summit on Magnifica Humanitas and AI, Vatican": [
    "youth-voices"
   ],
   "Generation Remix presented the iRAISE Youth Manifesto, extending its message to a new international audience.": [
    "youth-voices"
   ],
-  "November 2026 — Paris Peace Forum": [
+  "November 2026 – Paris Peace Forum": [
    "youth-voices"
   ],
   "Youth perspectives will continue to be represented in international conversations on AI, children and young people.": [
@@ -3887,7 +3889,7 @@
   "Open Letter": [
    "open-letter"
   ],
-  "Sign our Open Letter": [
+  "Sign the Open Letter": [
    "open-letter"
   ],
   "Shape Beneficial AI for children": [
@@ -3906,9 +3908,6 @@
    "open-letter"
   ],
   "Encourage action": [
-   "open-letter"
-  ],
-  "Sign the Open Letter": [
    "open-letter"
   ],
   "Read our Open Letter": [
@@ -4130,12 +4129,6 @@
   "Press": [
    "newsroom"
   ],
-  "May 2026 – The Observer": [
-   "newsroom"
-  ],
-  "April 2026 – New York Times": [
-   "newsroom"
-  ],
   "Sept 2025 – TIME – 100/AI": [
    "newsroom"
   ],
@@ -4146,9 +4139,6 @@
    "newsroom"
   ],
   "Press Release – Beneficial AI for Children Coalition Launch\n🇺🇸": [
-   "newsroom"
-  ],
-  "Feb 2025 – TV5 Monde": [
    "newsroom"
   ],
   "TV Interview during Paris AI Action Summit\n🇺🇸 🇫🇷": [
@@ -4382,7 +4372,7 @@
   "What does AI Owe Children? iRAISE Proactive Approach for Beneficial AI for Children\n🇺🇸": [
    "newsroom"
   ],
-  "Que doit l'IA aux enfants ? L'approche proactive de l'iRAISE pour une IA bénéfique pour les enfants\n🇫🇷": [
+  "Que doit l'IA aux enfants ? L'approche proactive d'iRAISE pour une IA bénéfique pour les enfants\n🇫🇷": [
    "newsroom"
   ],
   "October 2025 – Roundtable Paris Peace Forum": [
@@ -4541,6 +4531,24 @@
   "Head of Finance - Cognitive Science Researcher": [
    "about"
   ],
+  "Board Members": [
+   "about"
+  ],
+  "Andrea Bornstein": [
+   "about"
+  ],
+  "Board Member": [
+   "about"
+  ],
+  "Dave Spell": [
+   "about"
+  ],
+  "Ajay Rai": [
+   "about"
+  ],
+  "Christine Allan de Lavenne": [
+   "about"
+  ],
   "Research Team": [
    "about"
   ],
@@ -4553,19 +4561,13 @@
   "Cognitive Neuroscience Researcher": [
    "about"
   ],
-  "Polina Lulu": [
-   "about"
-  ],
-  "Child Experienced Researcher Youth Voices": [
-   "about"
-  ],
-  "Sonia Tiwari, Ph.D.": [
+  "Sonia Tiwari, PhD": [
    "about"
   ],
   "Children's Media Researcher": [
    "about"
   ],
-  "Nandini Asavari Bharadwaj, Ph.D.": [
+  "Nandini Asavari Bharadwaj, PhD": [
    "about"
   ],
   "AI in Education and Child Development Researcher": [
@@ -4574,10 +4576,13 @@
   "Hannah Griswold": [
    "about"
   ],
-  "Researcher": [
+  "Researcher​": [
    "about"
   ],
   "Hechmi Kilani": [
+   "about"
+  ],
+  "Researcher": [
    "about"
   ],
   "Simar Singh, PhD": [
@@ -4619,6 +4624,12 @@
   "Senior Advisor": [
    "about"
   ],
+  "Polina Lulu": [
+   "about"
+  ],
+  "Child Experienced Researcher Youth Voices": [
+   "about"
+  ],
   "EU Contributors": [
    "about"
   ],
@@ -4658,13 +4669,13 @@
   "Ludwig Charlaté": [
    "about"
   ],
-  "Growth Contributor - Youth Advocate": [
+  "Development Officer - Youth Advocate": [
    "about"
   ],
   "Paulin Avril": [
    "about"
   ],
-  "Growth Contributor": [
+  "Development Officer": [
    "about"
   ],
   "Youth Contributors and Advocates": [
@@ -4707,24 +4718,6 @@
    "about"
   ],
   "Tom Jouvet": [
-   "about"
-  ],
-  "Board Members": [
-   "about"
-  ],
-  "Andrea Bornstein": [
-   "about"
-  ],
-  "Board Member": [
-   "about"
-  ],
-  "Dave Spell": [
-   "about"
-  ],
-  "Ajay Rai": [
-   "about"
-  ],
-  "Christine Allan de Lavenne": [
    "about"
   ],
   "Alumni": [
@@ -4805,10 +4798,10 @@
   "Email Grégory Renard": [
    "about"
   ],
-  "Mathilde Cerioli, Ph.D. on LinkedIn": [
+  "Mathilde Cerioli, PhD on LinkedIn": [
    "about"
   ],
-  "Email Mathilde Cerioli, Ph.D.": [
+  "Email Mathilde Cerioli, PhD": [
    "about"
   ],
   "Céline Malvoisin on LinkedIn": [
@@ -4829,28 +4822,43 @@
   "Email Maxime Le Bourgeois": [
    "about"
   ],
+  "Andrea Bornstein on LinkedIn": [
+   "about"
+  ],
+  "Email Andrea Bornstein": [
+   "about"
+  ],
+  "Dave Spell on LinkedIn": [
+   "about"
+  ],
+  "Email Dave Spell": [
+   "about"
+  ],
+  "Ajay Rai on LinkedIn": [
+   "about"
+  ],
+  "Email Ajay Rai": [
+   "about"
+  ],
+  "Christine Allan de Lavenne on LinkedIn": [
+   "about"
+  ],
   "Olga Muss Laurenty on LinkedIn": [
    "about"
   ],
   "Email Olga Muss Laurenty": [
    "about"
   ],
-  "Polina Lulu on LinkedIn": [
+  "Sonia Tiwari, PhD on LinkedIn": [
    "about"
   ],
-  "Email Polina Lulu": [
+  "Email Sonia Tiwari, PhD": [
    "about"
   ],
-  "Sonia Tiwari, Ph.D. on LinkedIn": [
+  "Nandini Asavari Bharadwaj, PhD on LinkedIn": [
    "about"
   ],
-  "Email Sonia Tiwari, Ph.D.": [
-   "about"
-  ],
-  "Nandini Asavari Bharadwaj, Ph.D. on LinkedIn": [
-   "about"
-  ],
-  "Email Nandini Asavari Bharadwaj, Ph.D.": [
+  "Email Nandini Asavari Bharadwaj, PhD": [
    "about"
   ],
   "Hannah Griswold on LinkedIn": [
@@ -4878,6 +4886,12 @@
    "about"
   ],
   "Bethany Robertson on LinkedIn": [
+   "about"
+  ],
+  "Polina Lulu on LinkedIn": [
+   "about"
+  ],
+  "Email Polina Lulu": [
    "about"
   ],
   "Julien Etienne on LinkedIn": [
@@ -4959,27 +4973,6 @@
    "about"
   ],
   "Tom Jouvet on LinkedIn": [
-   "about"
-  ],
-  "Andrea Bornstein on LinkedIn": [
-   "about"
-  ],
-  "Email Andrea Bornstein": [
-   "about"
-  ],
-  "Dave Spell on LinkedIn": [
-   "about"
-  ],
-  "Email Dave Spell": [
-   "about"
-  ],
-  "Ajay Rai on LinkedIn": [
-   "about"
-  ],
-  "Email Ajay Rai": [
-   "about"
-  ],
-  "Christine Allan de Lavenne on LinkedIn": [
    "about"
   ],
   "Matthieu Guiet on LinkedIn": [
@@ -5081,13 +5074,13 @@
   "Invite your Network to Support Us": [
    "donate"
   ],
-  "By clicking on one of those buttons, it will share our Call to action to your audience": [
+  "Click one of these buttons to share our call to action with your network.": [
    "donate"
   ],
   "Connect with us": [
    "donate"
   ],
-  "By being signed up to our Newsletter, this is the best way to stay in touch with the mission that matters to you. Make sure you’ll accept our confirmation email so we won’t be blocked in your Spam.": [
+  "Signing up for our newsletter is the best way to follow the mission that matters to you. Please confirm the email we send you so our messages don’t end up in your spam folder.": [
    "donate"
   ],
   "If you want to start a separate conversation, please fill out the form here and we will get back to you shortly.": [
@@ -5117,7 +5110,7 @@
   "Evidence-based Multi-Stakeholder Recommendations for Primary & Secondary (K-12) Education": [
    "research/human-centredailiteracy"
   ],
-  "Authors:\nMaxime Le Bourgeois, MSc., Mathilde Cerioli, Ph.D., Yann Bonnet": [
+  "Authors:\nMaxime Le Bourgeois, MSc., Mathilde Cerioli, PhD, Yann Bonnet": [
    "research/human-centredailiteracy"
   ],
   "The rapid spread of generative AI (GenAI) in classrooms and homes is intensifying longstanding questions about the role of digital technology in children's learning, development and wellbeing. Governments are split between restricting and expanding it, often before the evidence is in, while school rules rarely reach children's use at home. This leaves open which uses and designs support children's learning, development and wellbeing, at what age, under what conditions, and what governments and schools should do meanwhile.": [
@@ -5148,7 +5141,7 @@
   "An evidence-informed synthesis for youth wellbeing and safety, bridging science, product design, and governance.": [
    "research/adolescents-and-anthropomorphic-ai"
   ],
-  "Author:\nMathilde Cerioli, Ph.D.": [
+  "Author:\nMathilde Cerioli, PhD": [
    "research/adolescents-and-anthropomorphic-ai"
   ],
   "Conversational AI is now embedded in adolescents' daily lives, supporting tasks that range from homework to emotional reassurance. Regardless of intent, adolescents tend to relate to these systems socially. This creates a core question for governance and design: do AI interactions support adolescents' development toward autonomy, resilience, and independent thinking, or do they foster reliance patterns that displace real relationships and weaken critical skills?": [
@@ -5273,7 +5266,7 @@
   "Researchers": [
    "contact"
   ],
-  "AI Developer (Toy Maker, Chat Bot, ...)": [
+  "AI Developer (Toy Maker, Chatbot…)": [
    "contact"
   ],
   "Parents": [
@@ -5682,7 +5675,7 @@
   "​This coalition aims to bring together the most relevant stakeholders among governments, AI companies, product developers, NGOs, AI and child development experts, to promote responsible and beneficial AI for future generations.": [
    "workshop-dec10th"
   ],
-  "​\nWe are thrilled to announce our inaugural production workshop, which will take place in San Francisco on December 10th.\nOne of the expected output is for all the engaged leading parties to write a set of actions and recommendations that they would be willing to adhere to and promote at the AI Action Summit, in the view of the latest research, advancements in artificial intelligence, and anticipated challenges related to AI safety for children.": [
+  "​\nWe are thrilled to announce our inaugural production workshop, which will take place in San Francisco on December 10th.\nOne of the expected outputs is for all the leading stakeholders involved to write a set of actions and recommendations that they would be willing to adhere to and promote at the AI Action Summit, in the view of the latest research, advancements in artificial intelligence, and anticipated challenges related to AI safety for children.": [
    "workshop-dec10th"
   ],
   "​\nWe invite all interested parties to apply to join our coalition.": [

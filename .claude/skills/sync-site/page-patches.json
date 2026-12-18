@@ -530,6 +530,42 @@
       "why": "Gaëlle (4 Dec): the founders' LinkedIn and email icons sat at different heights because the roles run one to three lines. The cards of a row share a height (grid stretch), so the icon row is pushed to the bottom of each card (margin-top:auto) and lines up across the row.",
       "find": "(\\{\\{ m\\.role \\}\\}</p>\\s*<div style=\\\"display:flex;gap:14px;)margin-top:12px\\\">",
       "replace": "\\1margin-top:auto;padding-top:12px\">"
+    },
+    {
+      "file": "About.dc.html",
+      "why": "French review (Dec 2026), Laurent's go on 18 Dec: Polina Lulu moves from the Research Team to US Contributors. Her title stays as it is.",
+      "find": ", (\\[\\['Polina Lulu', [^\\]]*\\], '[^']*'\\])",
+      "replace": ""
+    },
+    {
+      "file": "About.dc.html",
+      "why": "Second half of the move above: Polina Lulu added at the end of US Contributors.",
+      "find": "(\\[\\['Bethany Robertson', 'bethanylrobertson'\\], 'Senior Advisor'\\])\\]\\]",
+      "replace": "\\1, [['Polina Lulu', 'polina-lulu-ba774292', 'polinabsky@gmail.com'], 'Child Experienced Researcher Youth Voices']]]"
+    },
+    {
+      "file": "About.dc.html",
+      "why": "French review (Dec 2026), Laurent's go on 18 Dec: 'Growth Contributor' becomes 'Development Officer' (French 'Chargé de développement') for Ludwig Charlaté and Paulin Avril.",
+      "find": "'Growth Contributor",
+      "replace": "'Development Officer"
+    },
+    {
+      "file": "About.dc.html",
+      "why": "French review (Dec 2026), Laurent's go on 18 Dec: the Board Members row comes right after the Founding & Leadership Team.",
+      "find": "(  \\['Founding & Leadership Team'[^\\n]*\\n)((?:[^\\n]*\\n)*?)(  \\['Board Members'[^\\n]*\\n)",
+      "replace": "\\1\\3\\2"
+    },
+    {
+      "file": "Home.dc.html",
+      "why": "French review (Dec 2026), Laurent's go on 18 Dec: 'Chat Bot, ...' written 'Chatbot…' in the home form's profile list. The home form goes to the Google Sheet only, so the stored text may change; the Contact page keeps its HubSpot value and changes the label only.",
+      "find": "'AI Developer \\(Toy Maker, Chat Bot, \\.\\.\\.\\)'",
+      "replace": "'AI Developer (Toy Maker, Chatbot…)'"
+    },
+    {
+      "file": "About.dc.html",
+      "why": "Laurent, 18 Dec 2026: researchers get the gendered title in each language (Chercheur / Chercheuse). Hannah Griswold, Hechmi Kilani and Simar Singh all read 'Researcher' in English, and the overlay translates by exact text, so Hannah's title carries a zero-width space (\\u200b, invisible) to get its own feminine translation in i18n/<lang>.json.",
+      "find": "('hannah-griswold'\\], 'Researcher)'",
+      "replace": "\\1\\\\u200b'"
     }
   ]
 }

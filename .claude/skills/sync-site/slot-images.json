@@ -370,5 +370,13 @@
  "news-event-10": {
   "file": "assets/slots/news-202506-Sans-titre-1599-x-971-px-13.webp",
   "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-13.png"
+ },
+ "about-nandini-asavari-bharadwaj-phd": {
+  "file": "assets/slots/team-202605-NAB-Headshot2026.webp",
+  "from": "wp-content/uploads/2026/05/NAB_Headshot2026.webp"
+ },
+ "about-sonia-tiwari-phd": {
+  "file": "assets/slots/team-202501-Sonia-Tiwari.webp",
+  "from": "wp-content/uploads/2025/01/Sonia-Tiwari.png"
  }
 }
