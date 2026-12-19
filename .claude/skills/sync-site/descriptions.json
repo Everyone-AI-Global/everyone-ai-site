@@ -1,6 +1,9 @@
 {
   "_comment": "Meta descriptions that replace the ones Claude Design sets (Julien's kanban, card S2: 150 to 155 characters, one per page, with the query the page answers). build.py applies them to the meta description and to og:description / twitter:description. A new text needs its translations in i18n/<lang>.json, since the overlay looks them up by the English text.",
   "about": "Meet everyone.AI, an international nonprofit team of experts in neuroscience, AI, education and public policy working for Beneficial AI for all children.",
+  "project/conference-ai-cafe": "Conference “AI Café” held on November 22, 2024 at Autodesk in San Francisco, with Clara Chappaz, on the impact of AI on the development of young brains.",
+  "project/conference12fevrier": "Conference of February 12, 2025 near Paris with Jean-Marie Cavada and Stuart Russell, and launch of the International Coalition Beneficial AI for Children.",
+  "pledge": "The Responsible AI for Children Pledge: six commitments on child safety, rights, fairness, age-appropriate design and data privacy for AI used by children.",
   "accessibility-statement": "everyone.AI accessibility statement: our commitment to a website that everyone can fully use, including people with disabilities, following WCAG 2.1 AA.",
   "aia-safety-builder": "AïA Evaluation Framework by everyone.AI: open source tools that measure how AI systems really behave with children and young people, to help make AI safer.",
   "aia-safety-builder/info": "How to read the AïA Safety Builder beta report: what AïA measures, how behaviors are scored on a 1 to 5 scale and why thresholds depend on the context.",

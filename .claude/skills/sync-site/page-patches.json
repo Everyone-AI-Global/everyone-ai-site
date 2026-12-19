@@ -566,6 +566,24 @@
       "why": "Laurent, 18 Dec 2026: researchers get the gendered title in each language (Chercheur / Chercheuse). Hannah Griswold, Hechmi Kilani and Simar Singh all read 'Researcher' in English, and the overlay translates by exact text, so Hannah's title carries a zero-width space (\\u200b, invisible) to get its own feminine translation in i18n/<lang>.json.",
       "find": "('hannah-griswold'\\], 'Researcher)'",
       "replace": "\\1\\\\u200b'"
+    },
+    {
+      "file": "Open Letter.dc.html",
+      "why": "Link the signature form to the Responsible AI for Children Pledge page (/pledge/), ported from the WordPress site in Dec 2026.",
+      "find": "(I want to sign the Pledge asking for Responsible AI for Children\\.</h3>)",
+      "replace": "\\1<p style=\"margin:10px 0 0;font:300 16px/1.6 'Open Sans',sans-serif\">Before you sign, read the six commitments of the <a href=\"Pledge.dc.html\" style=\"font-weight:600\">Responsible AI for Children Pledge</a>.</p>"
+    },
+    {
+      "file": "Newsroom.dc.html",
+      "why": "Past events: the February 12, 2025 conference page (/project/conference12fevrier/), ported from the WordPress site in Dec 2026. Its card image is slot news-event-8; slot-images.json shifts the later event images by one.",
+      "find": "(\\n    \\['Feb 2025 – Launched during the AI Action Summit',)",
+      "replace": "\\n    ['Feb 2025 – everyone.AI Conference (Issy-les-Moulineaux)', 'Beneficial AI for Children, with Jean-Marie Cavada and Stuart Russell', 'Conference Feb 12.dc.html', FR],\\1"
+    },
+    {
+      "file": "Newsroom.dc.html",
+      "why": "Past events: the AI Café conference page (/project/conference-ai-cafe/), ported from the WordPress site in Dec 2026. Its card image is slot news-event-12.",
+      "find": "(\\['Nov 2024 – Conference with French Minister of AI \\(San Francisco\\)', [^\\n]*?\\])\\n",
+      "replace": "\\1,\\n    ['Nov 2024 – Conference “AI Café” (San Francisco)', 'Responsible AI for Children: Discussing the Next Generation’s Future', 'Conference AI Cafe.dc.html', ''],\\n"
     }
   ]
 }

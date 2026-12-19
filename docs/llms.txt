@@ -36,6 +36,9 @@ Why now: the rapid evolution of AI technologies is outpacing the development of 
 - [Education](https://everyone.ai/formation/): workshops, interactive talks, keynotes and speakers (English and French).
 - [International Coalition (iRAISE)](https://everyone.ai/international-coalition/): participants, experts, guiding principles, objectives, join form.
 - [Open Letter](https://everyone.ai/open-letter/): full letter, signatories, pledge form.
+- [Responsible AI for Children Pledge](https://everyone.ai/pledge/): six commitments for responsible AI for children, FAQ
+- [Conference “AI Café”](https://everyone.ai/project/conference-ai-cafe/): Responsible AI for Children, San Francisco, November 22, 2024
+- [Conference: Beneficial AI for Children](https://everyone.ai/project/conference12fevrier/): Issy-les-Moulineaux, February 12, 2025, launch of the International Coalition
 - [Newsroom](https://everyone.ai/newsroom/): press, podcasts, events, webinars, awards, media inquiries.
 - [About](https://everyone.ai/about/): values and full team.
 - [Donate](https://everyone.ai/donate/): tax-deductible donations in EUR and USD.

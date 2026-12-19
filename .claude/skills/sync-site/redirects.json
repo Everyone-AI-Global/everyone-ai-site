@@ -35,21 +35,6 @@
       "to": "newsroom/",
       "status": "ready",
       "why": "Events are listed in the Newsroom."
-    },
-    "pledge": {
-      "to": "open-letter/",
-      "status": "pending",
-      "why": "Responsible AI for Children Pledge (2024). Closest page is the Open Letter; Laurent to confirm or ask for the page to be ported."
-    },
-    "project/conference-ai-cafe": {
-      "to": "newsroom/",
-      "status": "pending",
-      "why": "AI Café conference, San Francisco, 22 Nov 2024 (French content). Laurent to confirm a redirect is enough."
-    },
-    "project/conference12fevrier": {
-      "to": "newsroom/",
-      "status": "pending",
-      "why": "Beneficial AI for Children conference, Issy-les-Moulineaux, 12 Feb 2025 (French content). Laurent to confirm a redirect is enough."
     }
   }
 }

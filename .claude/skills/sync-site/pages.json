@@ -135,6 +135,21 @@
       "role": "content"
     },
     {
+      "design": "Pledge.dc.html",
+      "slug": "pledge",
+      "role": "content"
+    },
+    {
+      "design": "Conference AI Cafe.dc.html",
+      "slug": "project/conference-ai-cafe",
+      "role": "content"
+    },
+    {
+      "design": "Conference Feb 12.dc.html",
+      "slug": "project/conference12fevrier",
+      "role": "content"
+    },
+    {
       "design": "Thank You Open Letter.dc.html",
       "slug": "thank-you-open-letter-le-monde",
       "role": "content"

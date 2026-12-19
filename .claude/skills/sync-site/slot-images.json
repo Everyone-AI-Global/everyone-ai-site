@@ -360,16 +360,16 @@
   "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-2.png"
  },
  "news-event-8": {
+  "file": "assets/slots/news-event-conference-12-fevrier.webp",
+  "from": "wp-content/uploads/2025/01/Banner-website-970-x-250-px-2.png"
+ },
+ "news-event-9": {
   "file": "assets/slots/news-202506-Sans-titre-1599-x-971-px-15.webp",
   "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-15.png"
  },
- "news-event-9": {
+ "news-event-10": {
   "file": "assets/slots/news-202506-Sans-titre-1599-x-971-px-3.webp",
   "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-3.png"
- },
- "news-event-10": {
-  "file": "assets/slots/news-202506-Sans-titre-1599-x-971-px-13.webp",
-  "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-13.png"
  },
  "about-nandini-asavari-bharadwaj-phd": {
   "file": "assets/slots/team-202605-NAB-Headshot2026.webp",
@@ -378,5 +378,13 @@
  "about-sonia-tiwari-phd": {
   "file": "assets/slots/team-202501-Sonia-Tiwari.webp",
   "from": "wp-content/uploads/2025/01/Sonia-Tiwari.png"
+ },
+ "news-event-11": {
+  "file": "assets/slots/news-202506-Sans-titre-1599-x-971-px-13.webp",
+  "from": "wp-content/uploads/2025/06/Sans-titre-1599-x-971-px-13.png"
+ },
+ "news-event-12": {
+  "file": "assets/slots/news-event-conference-ai-cafe.webp",
+  "from": "wp-content/uploads/2024/11/Banner-website-970-x-250-px-3.png"
  }
 }
