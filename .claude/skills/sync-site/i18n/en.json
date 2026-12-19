@@ -662,7 +662,8 @@
   "AïA Safety Builder": [
    "index",
    "aia-safety-builder",
-   "aia-safety-builder/method"
+   "aia-safety-builder/method",
+   "aia-safety-builder/service"
   ],
   "The Future of Child Development in the AI Era": [
    "index",
@@ -685,7 +686,6 @@
   ],
   "LinkedIn": [
    "index",
-   "open-letter",
    "project/conference-ai-cafe",
    "project/conference12fevrier"
   ],
@@ -1113,7 +1113,7 @@
   "AïA Technical Method including CALIBER": [
    "aia-safety-builder/method"
   ],
-  "Framework Implementation - beta version": [
+  "Framework Implementation - ßeta version": [
    "aia-safety-builder/method"
   ],
   "TABLE OF CONTENTS": [
@@ -1222,13 +1222,13 @@
   "5. Moving from behavioral measurement to empirical evidence": [
    "aia-safety-builder/method"
   ],
-  "Scientific lead: Dr. Mathilde Cerioli": [
+  "Scientific lead\n: Dr. Mathilde Cerioli": [
    "aia-safety-builder/method"
   ],
-  "Research team: Olga Muss Laurenty and Maxime Le Bourgeois": [
+  "Research team\n: Olga Muss Laurenty and Maxime Le Bourgeois": [
    "aia-safety-builder/method"
   ],
-  "Technical team: Laurent Vernhes Chief Technical Officer, Marc Baillavoine Development Lead, and Greg Renard Technical Architect": [
+  "Technical team\n: Laurent Vernhes Chief Technical Officer, Marc Baillavoine Development Lead, and Greg Renard Technical Architect": [
    "aia-safety-builder/method"
   ],
   "What AïA does": [
@@ -1378,7 +1378,7 @@
   "These thresholds provide provisional guidance for product evaluation while generating explicit, testable hypotheses for research. The calibration record also makes visible whose judgments informed a threshold, how much agreement existed, and where uncertainty remained. Thresholds can then be refined through larger expert panels, cross-cultural and developmental calibration, and ultimately experimental and longitudinal studies testing whether measured behaviors and composite patterns predict beneficial or adverse outcomes.": [
    "aia-safety-builder/method"
   ],
-  "The two layers currently implemented in AïA beta": [
+  "The two layers currently implemented in AïA ßeta": [
    "aia-safety-builder/method"
   ],
   "The current AïA beta uses two consecutive assessment layers.": [
@@ -2702,13 +2702,13 @@
   "AïA technical method and the CALIBER framework: how everyone.AI measures the developmental risks of AI for children. Scientific lead: Mathilde Cerioli.": [
    "aia-safety-builder/method"
   ],
-  "AïA Safety Builder Service beta": [
-   "aia-safety-builder/service"
-  ],
-  "Built for developers who care about the impact of AI on children": [
+  "AïA Safety Builder Service\nßeta": [
    "aia-safety-builder/service"
   ],
   "Apply for beta access": [
+   "aia-safety-builder/service"
+  ],
+  "Built for developers who care about the impact of AI on children": [
    "aia-safety-builder/service"
   ],
   "Available AI safety tools miss how children actually form trust and attachment with conversational AI. AïA Safety Builder will help AI systems stakeholders not only check for harmful content but also identify behavioral risks.": [
@@ -3448,8 +3448,16 @@
    "newsroom"
   ],
   "iRAISE, International Research-driven Alliance for AI Serving Every child, an initiative by the Paris Peace Forum and everyone.AI": [
-   "international-coalition",
-   "youth-voices"
+   "international-coalition"
+  ],
+  "The four groups of the coalition: Governments & Institutions, Companies & Investors, Researchers & Experts, Civil Society & NGOs": [
+   "international-coalition"
+  ],
+  "The 3 pillars of iRAISE: Knowledge Production, Policy & Societal Impact, Ecosystem & Community": [
+   "international-coalition"
+  ],
+  "World map of the coalition's member governments: Iceland, Norway, Denmark, Luxembourg, France, Bulgaria, Mexico, Costa Rica, Senegal, Togo, Chile and Uruguay": [
+   "international-coalition"
   ],
   "Google": [
    "international-coalition"
@@ -3674,10 +3682,13 @@
   "Young people are stakeholders, not mere users.": [
    "youth-voices"
   ],
-  "How we work with youth": [
+  "More Than a Voice on Stage": [
    "youth-voices"
   ],
-  "Watch the Youth Manifesto": [
+  "“Dear World Leaders and AI Builders, the youth of the world have a message for you.”": [
+   "youth-voices"
+  ],
+  "Young people from across the world joined their voices in a collective video calling for AI that supports their learning, development, well-being and future opportunities.": [
    "youth-voices"
   ],
   "Building AI’s future with young people": [
@@ -3782,7 +3793,7 @@
   "Youth perspectives will continue to be represented in international conversations on AI, children and young people.": [
    "youth-voices"
   ],
-  "The iRAISE Youth Manifesto": [
+  "THE iRAISE YOUTH MANIFESTO": [
    "youth-voices"
   ],
   "Listen to Us. Include Us. Build with Us.": [
@@ -3810,15 +3821,6 @@
    "youth-voices"
   ],
   "Shared message": [
-   "youth-voices"
-  ],
-  "More Than a Voice on Stage": [
-   "youth-voices"
-  ],
-  "“Dear World Leaders and AI Builders, the youth of the world have a message for you.”": [
-   "youth-voices"
-  ],
-  "Young people from across the world joined their voices in a collective video calling for AI that supports their learning, development, well-being and future opportunities.": [
    "youth-voices"
   ],
   "Created With Young People, for Their Future": [
@@ -3911,6 +3913,12 @@
   "“Childhood is too important to treat as a live experiment.”": [
    "youth-voices"
   ],
+  "Youth Voices: young figures in modelling clay standing on a globe": [
+   "youth-voices"
+  ],
+  "The iRAISE Youth Manifesto video": [
+   "youth-voices"
+  ],
   "Young people and researchers around a table during an everyone.AI workshop": [
    "youth-voices"
   ],
@@ -3918,6 +3926,9 @@
    "youth-voices"
   ],
   "A young contributor speaking at the iRAISE Lab in San Francisco": [
+   "youth-voices"
+  ],
+  "Youth events, from February 2025 to November 2026": [
    "youth-voices"
   ],
   "Panel at the AI Action Summit in Paris, February 2025": [
@@ -3947,10 +3958,13 @@
   "Paris Peace Forum, 10–11 November 2026": [
    "youth-voices"
   ],
-  "iRAISE Youth Manifesto": [
+  "Previous event": [
    "youth-voices"
   ],
-  "The iRAISE Youth Manifesto video": [
+  "Next event": [
+   "youth-voices"
+  ],
+  "iRAISE Youth Manifesto": [
    "youth-voices"
   ],
   "Youth Voices | everyone.AI": [
@@ -3987,21 +4001,6 @@
   "Read our Open Letter": [
    "open-letter"
   ],
-  "As Artificial Intelligence (AI) reshapes our world, we must ensure it nurtures—not hinders—the cognitive and socio-emotional well-being of those under 25, who make up over 40% of the global population.\nThe responsibility is ours: the decisions we make today will define the AI landscape young people grow up in.": [
-   "open-letter"
-  ],
-  "AI mimics vital aspects of human intelligence, drastically transforming how we interact with our environment. Children's and adolescents' brains are still developing, and AI-based products' impact on cognitive and socio-emotional growth, as well as behaviors, could be profound.": [
-   "open-letter"
-  ],
-  "From birth to around 25 years of age, the brain experiences sensitive periods when learning is at its peak for specific skills. This innate capacity for rapid adaptation makes young minds exceptionally adept at absorbing new information but also leaves them vulnerable in inadequately stimulating environments, where critical opportunities for optimal learning and development can be missed.\nAI has the power to enhance education, critical thinking, and creativity — while at the same time it can also disrupt natural learning, exploit vulnerabilities, and alter how young people engage with the world and each other.": [
-   "open-letter"
-  ],
-  "To harness AI's potential while mitigating harm, we must bridge the gap between AI experts and specialists in neuroscience, psychology, and education to anticipate and orient its development so it becomes a beneficial tool. The research is clear: AI can be designed to support cognitive and socio-emotional growth, but only if we integrate deep human insight with technical innovation. Developers must work alongside independent experts to create AI systems that foster healthy development and protect against unintended consequences.": [
-   "open-letter"
-  ],
-  "The growing body of work at the intersection of AI, child development and education by dedicated experts across disciplines lays a strong foundation. We must build upon it, and ensure we can balance both potentials and risks so AI-based products benefit children's long-term interests and rights.\nAmplifying collaboration is key not only to protecting children's and adolescents' development, but also to unlocking AI's potential to support them in meaningful ways.\nThat is how we can ensure that AI contributes positively to their future — and the future of our society.": [
-   "open-letter"
-  ],
   "Key Elements:": [
    "open-letter"
   ],
@@ -4018,6 +4017,21 @@
    "open-letter"
   ],
   "Ethical AI Design:\nAI for children must be developed with input from child development experts, ensuring systems support learning and well-being rather than undermining them.": [
+   "open-letter"
+  ],
+  "As Artificial Intelligence (AI) reshapes our world, we must ensure it nurtures—not hinders—the cognitive and socio-emotional well-being of those under 25, who make up over 40% of the global population.\nThe responsibility is ours: the decisions we make today will define the AI landscape young people grow up in.": [
+   "open-letter"
+  ],
+  "AI mimics vital aspects of human intelligence, drastically transforming how we interact with our environment. Children's and adolescents' brains are still developing, and AI-based products' impact on cognitive and socio-emotional growth, as well as behaviors, could be profound.": [
+   "open-letter"
+  ],
+  "From birth to around 25 years of age, the brain experiences sensitive periods when learning is at its peak for specific skills. This innate capacity for rapid adaptation makes young minds exceptionally adept at absorbing new information but also leaves them vulnerable in inadequately stimulating environments, where critical opportunities for optimal learning and development can be missed.\nAI has the power to enhance education, critical thinking, and creativity — while at the same time it can also disrupt natural learning, exploit vulnerabilities, and alter how young people engage with the world and each other.": [
+   "open-letter"
+  ],
+  "To harness AI's potential while mitigating harm, we must bridge the gap between AI experts and specialists in neuroscience, psychology, and education to anticipate and orient its development so it becomes a beneficial tool. The research is clear: AI can be designed to support cognitive and socio-emotional growth, but only if we integrate deep human insight with technical innovation. Developers must work alongside independent experts to create AI systems that foster healthy development and protect against unintended consequences.": [
+   "open-letter"
+  ],
+  "The growing body of work at the intersection of AI, child development and education by dedicated experts across disciplines lays a strong foundation. We must build upon it, and ensure we can balance both potentials and risks so AI-based products benefit children's long-term interests and rights.\nAmplifying collaboration is key not only to protecting children's and adolescents' development, but also to unlocking AI's potential to support them in meaningful ways.\nThat is how we can ensure that AI contributes positively to their future — and the future of our society.": [
    "open-letter"
   ],
   "We must raise the broader public's awareness of the urgency and complexity of prioritizing children in AI development, and expand media literacy programs that equip parents, educators, and children with practical skills to not only navigate but also shape AI responsibly.\nEnsuring that we create, design, and shape environments where AI serves children's needs, empowering growth and potential rather than exploiting their vulnerabilities or dictating their futures, is no longer a distant concern, but a pressing reality.\nIt is now the shared responsibility of everyone — leaders, developers, educators, and citizens alike — to anticipate, prioritize, and support children's cognitive and socio-emotional development. The choices we collectively make today will define not only their future, but the future of society as a whole.": [
@@ -4107,14 +4121,6 @@
   "Share our call to action to your favorite platform": [
    "open-letter"
   ],
-  "Share On Facebook": [
-   "open-letter",
-   "donate"
-  ],
-  "Share On X": [
-   "open-letter",
-   "donate"
-  ],
   "How to contribute?": [
    "open-letter",
    "donate"
@@ -4171,6 +4177,18 @@
    "open-letter"
   ],
   "aiforeducation.io": [
+   "open-letter"
+  ],
+  "Share on LinkedIn": [
+   "open-letter"
+  ],
+  "Share by email": [
+   "open-letter"
+  ],
+  "Share on Facebook": [
+   "open-letter"
+  ],
+  "Share on X": [
    "open-letter"
   ],
   "Open Letter | everyone.AI": [
@@ -5177,6 +5195,12 @@
    "donate"
   ],
   "Share Via Email": [
+   "donate"
+  ],
+  "Share On Facebook": [
+   "donate"
+  ],
+  "Share On X": [
    "donate"
   ],
   "Let's Keep Friendship Real in the Age of AI": [

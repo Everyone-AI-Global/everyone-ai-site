@@ -119,9 +119,9 @@
     },
     {
       "file": "AIA Method.dc.html",
-      "why": "Document styles.",
+      "why": "Document styles. Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Large titles (h2: Executive Summary, Introduction, Part I…) bold orange #FF8F3D; subtitles (h3: What AïA does, 1., 2., 3.…) a grey pill, square on the left and rounded on the right, text #152a52 (her capture); sub-subtitles (h4: 2.1, 4.3…) #829BCB; sub-sub-subtitles (h5: 4.3.1…) bold italic #152a52; bold words #152a52; bullet points #829BCB; the Working Definition box (data-eai-box); table colours from her captures: table 5 cells at or above 0.60 (data-hi) light blue, first row of tables 12 and 14 #829BCB, first row of table 13 #152a52 with its step numbers #829BCB, table 14 zones green / yellow / red. The attributes are set in extra-pages/fragments/method-document.html.",
       "find": "</helmet>",
-      "replace": "<style>[data-eai-doc] h2{margin:56px 0 0;font:600 30px/1.25 'Open Sans',sans-serif;color:#000;scroll-margin-top:110px}[data-eai-doc] h3{margin:36px 0 0;font:700 21px/1.35 'Open Sans',sans-serif;color:#829bcb;scroll-margin-top:110px}[data-eai-doc] h4{margin:28px 0 0;font:700 18px/1.35 'Open Sans',sans-serif;color:#35425b;scroll-margin-top:110px}[data-eai-doc] h5{margin:22px 0 0;font:700 16px/1.35 'Open Sans',sans-serif;color:#35425b;scroll-margin-top:110px}[data-eai-doc] p,[data-eai-doc] li{font:300 17px/1.8 'Open Sans',sans-serif}[data-eai-doc] p{margin:14px 0 0}[data-eai-doc] ul,[data-eai-doc] ol{margin:14px 0 0;padding-left:22px}[data-eai-doc] strong{font-weight:700}[data-eai-doc] img{display:block;max-width:100%;height:auto;margin:24px auto 0;border-radius:6px}[data-eai-doc] [data-eai-table]{margin:20px 0 0;overflow-x:auto}[data-eai-doc] table{border-collapse:collapse;width:100%;background:#fff;font:400 14px/1.5 'Open Sans',sans-serif}[data-eai-doc] th,[data-eai-doc] td{border:1px solid #dfe4ee;padding:8px 10px;text-align:left;vertical-align:top}[data-eai-doc] th{background:#35425b;color:#fff;font-weight:600}</style>\n</helmet>",
+      "replace": "<style>[data-eai-doc] h2{margin:56px 0 0;font:700 32px/1.25 'Open Sans',sans-serif;color:#ff8f3d;scroll-margin-top:110px}[data-eai-doc] h3{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:40px 0 0;padding:10px 26px 10px 20px;background:#f0f2f6;border-radius:0 24px 24px 0;font:700 22px/1.35 'Open Sans',sans-serif;color:#152a52;scroll-margin-top:110px}[data-eai-doc] h4{margin:28px 0 0;font:700 19px/1.35 'Open Sans',sans-serif;color:#829bcb;scroll-margin-top:110px}[data-eai-doc] h5{margin:22px 0 0;font:italic 700 17px/1.35 'Open Sans',sans-serif;color:#152a52;scroll-margin-top:110px}[data-eai-doc] p,[data-eai-doc] li{font:300 17px/1.8 'Open Sans',sans-serif}[data-eai-doc] p{margin:14px 0 0}[data-eai-doc] ul,[data-eai-doc] ol{margin:14px 0 0;padding-left:22px}[data-eai-doc] li::marker{color:#829bcb}[data-eai-doc] strong{font-weight:700;color:#152a52}[data-eai-doc] [data-eai-box]{margin:20px 0 0;padding:18px 24px;background:#f0f2f6;border-left:4px solid #829bcb;border-radius:0 8px 8px 0}[data-eai-doc] [data-eai-box] p:first-child{margin:0}[data-eai-doc] img{display:block;max-width:100%;height:auto;margin:24px auto 0;border-radius:6px}[data-eai-doc] [data-eai-table]{margin:20px 0 0;overflow-x:auto}[data-eai-doc] table{border-collapse:collapse;width:100%;background:#fff;font:400 14px/1.5 'Open Sans',sans-serif}[data-eai-doc] th,[data-eai-doc] td{border:1px solid #dfe4ee;padding:8px 10px;text-align:left;vertical-align:top}[data-eai-doc] th{background:#35425b;color:#fff;font-weight:600}[data-eai-doc] td[data-hi]{background:#cdd5e7}[data-eai-doc] [data-eai-t12] tr:first-child td,[data-eai-doc] [data-eai-t14] tr:first-child td{background:#829bcb;color:#fff;font-weight:600}[data-eai-doc] [data-eai-t13] tr:first-child td{background:#152a52;color:#fff;font-weight:600}[data-eai-doc] [data-eai-t13] tr+tr td:first-child{background:#829bcb;color:#fff;font-weight:600;text-align:center}[data-eai-doc] td[data-zone=good]{background:#dce8d5}[data-eai-doc] td[data-zone=ok]{background:#fbe6a2}[data-eai-doc] td[data-zone=bad]{background:#e0a19f}</style>\n</helmet>",
       "method": true
     },
     {
@@ -530,6 +530,234 @@
       "why": "Gaëlle (4 Dec): the founders' LinkedIn and email icons sat at different heights because the roles run one to three lines. The cards of a row share a height (grid stretch), so the icon row is pushed to the bottom of each card (margin-top:auto) and lines up across the row.",
       "find": "(\\{\\{ m\\.role \\}\\}</p>\\s*<div style=\\\"display:flex;gap:14px;)margin-top:12px\\\">",
       "replace": "\\1margin-top:auto;padding-top:12px\">"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): show the four groups of the coalition (the puzzle image of the original everyone.ai page) right below the mission paragraph. Centred, at most 760 px wide and shrinking with the screen; width and height attributes reserve its space so the page does not shift while it loads.",
+      "find": "(children, not at their expense\\.</p>\\s*</div>)",
+      "replace": "\\1\n<img src=\"assets/coalition-stakeholders.webp\" alt=\"The four groups of the coalition: Governments &amp; Institutions, Companies &amp; Investors, Researchers &amp; Experts, Civil Society &amp; NGOs\" width=\"1000\" height=\"442\" decoding=\"async\" style=\"display:block;width:100%;max-width:760px;height:auto;margin:40px auto 0\">"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): the participant headings are bars filled with the colour of their group in the puzzle image above (teal Governments & Institutions, navy Companies & Investors, lavender Researchers & Experts, yellow Civil Society & NGOs), title in bold centred, square on the left and rounded on the right (her mockup), one third of the width at most. White text, except navy on yellow where white is unreadable (1.7:1). data-cat-bar makes the bar full width on tablets and phones (rule in the style block). Governments: teal.",
+      "find": "<h3 style=\"margin:32px 0 0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#829bcb\">Governments</h3>",
+      "replace": "<h3 data-cat-bar=\"\" style=\"box-sizing:border-box;width:33.333%;margin:32px 0 0;padding:14px 20px;background:#009e9e;color:#fff;text-align:center;font:700 20px/1.3 'Open Sans',sans-serif;border-radius:0 14px 14px 0\">Governments</h3>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant heading bars (see the Governments entry): the bar takes the colour (color) and text colour (ink) set on each group of orgs.",
+      "find": "<h3 style=\"margin:44px 0 0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#829bcb\">\\{\\{ g\\.title \\}\\}</h3>",
+      "replace": "<h3 data-cat-bar=\"\" style=\"box-sizing:border-box;width:33.333%;margin:44px 0 0;padding:14px 20px;background:{{ g.color }};color:{{ g.ink }};text-align:center;font:700 20px/1.3 'Open Sans',sans-serif;border-radius:0 14px 14px 0\">{{ g.title }}</h3>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant heading bars: one third of the width on desktop; below 1024 px a third is too narrow for 'Global Organizations supporting the work of the coalition' (about 115 px on a phone), so the bars take the full width.",
+      "find": "(@media \\(max-width:860px\\)\\{\\[data-g2\\]\\{grid-template-columns:1fr!important\\}\\})</style>",
+      "replace": "\\1@media (max-width:1024px){[data-cat-bar]{width:100%!important}}</style>"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Companies, navy (Companies & Investors).",
+      "find": "\\{ title: 'Companies', ",
+      "replace": "{ title: 'Companies', color: '#152a52', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Labs / University, lavender (Researchers & Experts).",
+      "find": "\\{ title: 'Labs / University', ",
+      "replace": "{ title: 'Labs / University', color: '#829bcb', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: NGOs, yellow (Civil Society & NGOs).",
+      "find": "\\{ title: 'NGOs', ",
+      "replace": "{ title: 'NGOs', color: '#ffbf00', ink: '#152a52', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Youth Voices NGO, yellow (Civil Society & NGOs).",
+      "find": "\\{ title: 'Youth Voices NGO', ",
+      "replace": "{ title: 'Youth Voices NGO', color: '#ffbf00', ink: '#152a52', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Participant headings coloured per group: Global Organizations (UNESCO, UNICRI), teal like Governments & Institutions.",
+      "find": "\\{ title: 'Global Organizations supporting the work of the coalition', ",
+      "replace": "{ title: 'Global Organizations supporting the work of the coalition', color: '#009e9e', ink: '#fff', "
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): the 3 pillars diagram sat in a Design image slot, which draws a grey box with a dashed outline around the picture. A plain image drops the box; the diagram's own background is the section's grey, so it blends in. Same displayed size as before (the picture was contained in a 16:7 slot, about 760 px wide).",
+      "find": "<div style=\"margin-top:24px;aspect-ratio:16/7;position:relative\"><image-slot id=\"coalition-pillars\"[^>]*></image-slot></div>",
+      "replace": "<img src=\"assets/site/2026-06-Anthropomorphic-cues-8.webp\" alt=\"The 3 pillars of iRAISE: Knowledge Production, Policy &amp; Societal Impact, Ecosystem &amp; Community\" width=\"1000\" height=\"600\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;max-width:760px;height:auto;margin:24px auto 0\">"
+    },
+    {
+      "file": "Coalition.dc.html",
+      "why": "Gaëlle (16 Dec): same for the governments map: a plain image instead of the Design image slot, without the grey box and dashed outline, full width at its own proportions.",
+      "find": "<div style=\"margin-top:16px;aspect-ratio:16/8;position:relative\"><image-slot id=\"coalition-map\"[^>]*></image-slot></div>",
+      "replace": "<img src=\"assets/site/2025-08-coalition-map-upadted.webp\" alt=\"World map of the coalition's member governments: Iceland, Norway, Denmark, Luxembourg, France, Bulgaria, Mexico, Costa Rica, Senegal, Togo, Chile and Uruguay\" width=\"1600\" height=\"705\" loading=\"lazy\" decoding=\"async\" style=\"display:block;width:100%;height:auto;margin-top:16px\">"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). Open Sans bold italic is loaded for the 'Recognized' line.",
+      "find": "0,700;1,300&family=Poppins",
+      "replace": "0,700;1,300;1,700&family=Poppins"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). The banner shows only 'AïA Safety Builder'; the page title, tagline, award line, logo and button move into the first section of the page (next entry), so nothing is left in the centred band under the banner.",
+      "find": "(<h1 style=\"[^\"]*\">)AïA Safety Builder Service ßeta</h1>\\n<p [^\\n]*Built for developers who care about the impact of AI on children</p>\\n<p [^\\n]*Recognized #Tech for change startup by VivaTech, Paris 2026</p>\\n<a href=\"https://challenges-awards\\.vivatech\\.com/awards/tech-for-change-award\"[^\\n]*</a>\\n<a href=\"https://production\\.srl4c\\.everyone\\.ai/\"[^\\n]*>Apply for ßeta access</a>",
+      "replace": "\\1AïA Safety Builder</h1>"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). First section: title 'AïA Safety Builder Service ßeta' in bold #829BCB with 'ßeta' orange (written &#223; so text-fixes.json, ßeta -> beta, leaves it; Gaëlle, same as the Method page), the 'Apply for beta access' button on the same line, right-aligned (it wraps under the title on phones); tagline in orange, award line in bold italic, both left-aligned, the Tech for Change logo small after it; a divider, then the intro text left-aligned. The title is nested in a div, so build.py does not start a new band there, and border-bottom:0 keeps the band rule off it: the background changes at 'AïA Safety Builder helps AI companies by:'.",
+      "find": "(<main style=\"[^\"]*\">\\n)<p style=\"margin:0 auto;max-width:820px;text-align:center;font:300 19px/1\\.7 'Open Sans',sans-serif\">(Available AI safety tools)",
+      "replace": "\\1<div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px\">\n<h2 style=\"margin:0;border-bottom:0;flex:1 1 420px;font:700 clamp(26px,3vw,34px)/1.25 'Open Sans',sans-serif;color:#829bcb\">AïA Safety Builder Service <span style=\"color:#ff8f3d\">&#223;eta</span></h2>\n<a href=\"https://production.srl4c.everyone.ai/\" style=\"flex:none;display:inline-block;background:#f8903e;color:#fff;font:500 16px/1 Poppins,sans-serif;padding:15px 30px;border-radius:999px;text-decoration:none\" style-hover=\"background:#e97f2d;color:#fff\">Apply for ßeta access</a>\n</div>\n<p style=\"margin:14px 0 0;font:600 19px/1.5 'Open Sans',sans-serif;color:#ff8f3d\">Built for developers who care about the impact of AI on children</p>\n<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px\">\n<p style=\"margin:0;font:italic 700 16px/1.5 'Open Sans',sans-serif;color:#35425b\">🏆 Recognized #Tech for change startup by VivaTech, Paris 2026</p>\n<a href=\"https://challenges-awards.vivatech.com/awards/tech-for-change-award\" target=\"_blank\" rel=\"noopener\" style=\"display:block;flex:none\"><img src=\"assets/tech-for-change.webp\" alt=\"VivaTech Tech for Change\" width=\"1600\" height=\"634\" style=\"height:44px;width:auto;display:block\"></a>\n</div>\n<hr style=\"margin:28px 0;border:0;border-top:1px solid #cdd5e7\">\n<p style=\"margin:0;font:300 19px/1.7 'Open Sans',sans-serif\">\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). 'Go beyond content moderation' is a lead line, not a title: larger than the body, orange, no divider and no new band.",
+      "find": "<h2 style=\"margin:72px 0 0;font:600 32px/1\\.2 'Open Sans',sans-serif;color:#000\">Go beyond content moderation</h2>\\n<p style=\"margin:14px 0 0;",
+      "replace": "<p style=\"margin:36px 0 0;font:600 22px/1.4 'Open Sans',sans-serif;color:#ff8f3d\">Go beyond content moderation</p>\n<p style=\"margin:8px 0 0;"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). Section titles in #829BCB (an explicit colour, so build.py's site-wide navy does not apply).",
+      "find": "(<h2 style=\"[^\"]*;color:)#000(\">)",
+      "replace": "\\1#829bcb\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). 'Built on peer-reviewed science…' is a section title: an h2, so it starts its own band.",
+      "find": "<p style=\"margin:64px 0 0;text-align:center;font:600 20px/1\\.5 'Open Sans',sans-serif;color:#35425b\">(Built on peer-reviewed science powered by the latest generative AI technology)</p>",
+      "replace": "<h2 style=\"margin:80px 0 0;text-align:center;font:600 32px/1.2 'Open Sans',sans-serif;color:#829bcb\">\\1</h2>"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). How It Works: the step number circles are orange.",
+      "find": "(border-radius:50%;background:)#829bcb(;color:#fff;display:flex)",
+      "replace": "\\1#ff8f3d\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): AïA Service laid out like the original page https://everyone.ai/aia-safety-builder/service/, in the AïA colours (titles #829BCB, accents orange #FF8F3D). Our Offers: 'Contact us for larger deployments' in orange.",
+      "find": "(<a href=\"mailto:partners@everyone\\.ai\" style=\"font:600 15px/1\\.5 'Open Sans',sans-serif)\">Contact us for larger deployments</a>",
+      "replace": "\\1;color:#ff8f3d\">Contact us for larger deployments</a>"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec): with 'Built on peer-reviewed science…' now a section of its own, How It Works falls on a white band; its white cards (the 1-2-3 steps, What It Provides, Built For) take the page grey so they still read as cards, as on the grey band before.",
+      "find": "(<div style=\"(?:text-align:center;)?background:)#fff(;border-radius:8px;padding:30px\">(?:<div style=\"width:52px|<h3 style=\"margin:0 0 12px;))",
+      "replace": "\\1#f0f2f6\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): the Scoring Sample image moves next to the two 'helps AI companies' cards (next entry), so its old centred place under the three cues goes.",
+      "find": "\\n<div style=\"display:flex;justify-content:center;margin-top:36px\"><img src=\"assets/aia-scoring-sample\\.webp\"[^\\n]*</div>",
+      "replace": ""
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): 'Ensuring AI systems enhance child development' sits under 'Checking for harmful and explicit content', both on the left, with the Scoring Sample image on the right, aligned right and top (as on the original page). On phones the grid is one column (data-g3) and the image comes under the cards, centred.",
+      "find": "<div data-g3=\"\" style=\"display:grid;grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\);gap:28px;margin-top:24px\">\\n(<div style=\"background:#fff;border-radius:8px;padding:30px\"><h3 [^\\n]*?Checking for harmful and explicit content.*?</div>)\\n(<div style=\"background:#fff;border-radius:8px;padding:30px\"><h3 [^\\n]*?Ensuring AI systems enhance child development.*?</div>)\\n</div>",
+      "replace": "<div data-g3=\"\" style=\"display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px 40px;margin-top:24px;align-items:start\">\n<div style=\"display:flex;flex-direction:column;gap:28px\">\n\\1\n\\2\n</div>\n<img data-aia-sample=\"\" src=\"assets/aia-scoring-sample.webp\" alt=\"Scoring sample — anthropomorphic, interactional and relational cues\" width=\"500\" height=\"700\" loading=\"lazy\" style=\"justify-self:end;width:100%;max-width:340px;height:auto;display:block\">\n</div>"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): on phones the Scoring Sample image is centred under the cards.",
+      "find": "(@media \\(max-width:860px\\)\\{\\[data-g3\\]\\{grid-template-columns:1fr!important\\})\\}",
+      "replace": "\\1[data-aia-sample]{justify-self:center!important}}"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): the titles of the two 'helps AI companies' cards are dark blue #152a52.",
+      "find": "(<h3 style=\"margin:0;font:700 19px/1\\.4 'Open Sans',sans-serif;color:)#829bcb(\">(?:Checking for harmful and explicit content|Ensuring AI systems enhance child development)</h3>)",
+      "replace": "\\1#152a52\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): How It Works: the step titles (Upload, Analyze, Report) are orange like their number circles.",
+      "find": "(<h3 style=\"margin:16px 0 0;font:700 20px/1\\.3 'Open Sans',sans-serif;color:)#000(\">\\{\\{ s\\.t \\}\\}</h3>)",
+      "replace": "\\1#ff8f3d\\2"
+    },
+    {
+      "file": "AIA Service.dc.html",
+      "why": "Gaëlle (16 Dec, AïA Service layout, second pass): every section title is left-aligned (How It Works, Built on peer-reviewed science…, See it in action, Our Offers). Must stay after the 'Built on peer-reviewed' entry, which creates that title centred.",
+      "find": "<h2 style=\"margin:80px 0 0;text-align:center;",
+      "replace": "<h2 style=\"margin:80px 0 0;"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Open Sans bold italic is loaded for the h5 sub-sub-subtitles.",
+      "find": "0,700;1,300&family=Poppins",
+      "replace": "0,700;1,300;1,700&family=Poppins"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. No alternating backgrounds on this page, only white: page background white; the table of contents and the Contributors box take the page grey so they still read as boxes.",
+      "find": "(<style>body\\{margin:0;background:)#f0f2f6",
+      "replace": "\\1#fff"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. White page background (see the body entry).",
+      "find": "(<div data-screen-label=\"AïA Method\" style=\"[^\"]*background:)#f0f2f6",
+      "replace": "\\1#fff"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Table of contents box in the page grey on the white page.",
+      "find": "(<aside data-toc=\"\" style=\"[^\"]*?background:)#fff",
+      "replace": "\\1#f0f2f6"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Contributors box in the page grey on the white page; its title #829BCB like the page titles.",
+      "find": "<section style=\"background:#fff;border-radius:8px;padding:26px\">\\n<h2 style=\"margin:0;font:600 24px/1\\.3 'Open Sans',sans-serif;color:#000\">Contributors</h2>",
+      "replace": "<section style=\"background:#f0f2f6;border-radius:8px;padding:26px\">\n<h2 style=\"margin:0;font:600 24px/1.3 'Open Sans',sans-serif;color:#829bcb\">Contributors</h2>"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Contributors: the labels Scientific lead, Research team and Technical team are underlined.",
+      "find": "(<p style=\"margin:(?:12|4)px 0 0;font:300 16px/1\\.7 'Open Sans',sans-serif\">)(Scientific lead|Research team|Technical team):",
+      "replace": "\\1<span style=\"text-decoration:underline\">\\2</span>:"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. The banner shows only 'AïA Safety Builder / Methodology' (banners.json); the page title moves to the top of the page (next entry), so nothing is left in the centred band under the banner.",
+      "find": "<p style=\"margin:0;font:400 17px/1\\.4 'Open Sans',sans-serif;color:#cfd8ea\">AïA Technical Method including CALIBER</p>\\n(<h1 [^>]*>)Framework Implementation - ßeta version</h1>",
+      "replace": "\\1AïA Safety Builder</h1>"
+    },
+    {
+      "file": "AIA Method.dc.html",
+      "why": "Gaëlle (16 Dec): the AïA Method (CALIBER) page in the AïA colours. Page title as on the AïA Service page: 'AïA Technical Method including CALIBER' bold #829BCB, with 'Framework Implementation - ßeta version' as an orange #FF8F3D subtitle. ß is written &#223; so text-fixes.json (ßeta -> beta) leaves it; border-bottom:0 keeps the build's title rule off it.",
+      "find": "(<main style=\"[^\"]*\">\\n)(<div data-doc=\"\")",
+      "replace": "\\1<div style=\"margin:0 0 48px\">\n<h2 style=\"margin:0;border-bottom:0;font:700 clamp(28px,3.2vw,40px)/1.2 'Open Sans',sans-serif;color:#829bcb\">AïA Technical Method including CALIBER</h2>\n<p style=\"margin:10px 0 0;font:600 clamp(18px,2vw,24px)/1.35 'Open Sans',sans-serif;color:#ff8f3d\">Framework Implementation - &#223;eta version</p>\n</div>\n\\2"
+    },
+    {
+      "file": "Open Letter.dc.html",
+      "why": "Gaëlle (17 Dec, Open Letter): the Key Elements box (her capture: rounded, title light blue #829BCB, smaller list) floats on the right of the letter, level with its first line; the letter text wraps around it and takes the full width again below it. White because this section falls on a grey band. The box is moved before the letter paragraphs so it can float; on phones it does not float (rule in the style block) and comes above the text.",
+      "find": "<div style=\"margin-top:20px;display:flex;flex-direction:column;gap:16px;font:300 17px/1\\.8 'Open Sans',sans-serif\">\\n(.*?)</div>\\n<h3 style=\"margin:40px 0 0;font:700 22px/1\\.35 'Open Sans',sans-serif;color:#000\">Key Elements:</h3>\\n<ul style=\"margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font:300 17px/1\\.7 'Open Sans',sans-serif\">(.*?)</ul>",
+      "replace": "<div data-ol-letter=\"\" style=\"margin-top:20px;display:flow-root;font:300 17px/1.8 'Open Sans',sans-serif\">\n<aside data-ol-key=\"\" style=\"float:right;width:340px;box-sizing:border-box;margin:4px 0 20px 40px;background:#fff;border-radius:10px;padding:24px 22px 26px\"><h3 style=\"margin:0;font:700 26px/1.3 'Open Sans',sans-serif;color:#829bcb\">Key Elements:</h3><ul style=\"margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font:300 15px/1.75 'Open Sans',sans-serif\">\\2</ul></aside>\n\\1</div>"
+    },
+    {
+      "file": "Open Letter.dc.html",
+      "why": "Gaëlle (17 Dec, Open Letter): styles for the floating Key Elements box: no float on phones (it comes above the letter), and 16 px between the letter paragraphs (they used the gap of a flex column before). Bold passages of the letter in light blue #829BCB (her capture), including the closing paragraph after Key Elements; the Key Elements labels keep their dark bold.",
+      "find": "(@media \\(max-width:860px\\)\\{\\[data-g2\\]\\{grid-template-columns:1fr!important\\})\\}</style>",
+      "replace": "\\1[data-ol-key]{float:none!important;width:auto!important;margin:0 0 24px!important}}[data-ol-letter] p+p{margin-top:16px!important}[data-ol-letter]>p strong,[data-ol-letter]+p strong{color:#829bcb}</style>"
+    },
+    {
+      "file": "Open Letter.dc.html",
+      "why": "Gaëlle (17 Dec, Open Letter): signatory categories (AI Experts, Human Sciences & Education Experts, Policy Experts, Others Experts) in orange.",
+      "find": "(<h3 style=\"margin:28px 0 0;font:700 20px/1\\.35 'Open Sans',sans-serif;color:)#829bcb(\">\\{\\{ g\\.t \\}\\}</h3>)",
+      "replace": "\\1#ff8f3d\\2"
+    },
+    {
+      "file": "Open Letter.dc.html",
+      "why": "Gaëlle (17 Dec, Open Letter): the 'Do you think more people would like to support the cause?' share block moves after the supporter logos, with network icons instead of buttons; the new block is in extra-pages/fragments/open-letter-logos.html, so it goes from here.",
+      "find": "<section style=\"margin-top:72px;text-align:center\">\\n<h3 [^>]*>Do you think more people would like to support the cause\\?</h3>.*?</section>\\n",
+      "replace": ""
     },
     {
       "file": "About.dc.html",

@@ -504,12 +504,19 @@ def apply_banner(html, design):
     # paragraph text turns dark; buttons keep their own colours.
     rest = re.sub(r'(<p [^>]*?color:)(?:#fff|#cfd8ea)\b', lambda t: t.group(1) + "#35425b", rest)
     if conf.get("full"):
-        banner = ('<section data-eai-banner="" style="position:relative;background:#324973">'
+        # Wider than 1455 px the picture stops growing and is centred. The bands left and right of it
+        # repeat the colour of the picture's own edge, top to bottom (banners.json "edges", Gaelle,
+        # 17 Dec): a single flat blue showed as two odd-coloured strips on large screens.
+        edges = conf.get("edges")
+        bg = ("linear-gradient(%s,%s) left/50%% 100%% no-repeat,linear-gradient(%s,%s) right/50%% 100%% no-repeat"
+              % tuple(edges["left"] + edges["right"])) if edges else "#324973"
+        alt = conf.get("alt", "iRAISE, International Research-driven Alliance for AI Serving Every child, "
+                              "an initiative by the Paris Peace Forum and everyone.AI")
+        banner = ('<section data-eai-banner="" style="position:relative;background:%s">'
                   '<h1 style="%s">%s</h1>'
-                  '<img src="%s" alt="iRAISE, International Research-driven Alliance for AI Serving Every child, '
-                  'an initiative by the Paris Peace Forum and everyone.AI" fetchpriority="high" '
+                  '<img src="%s" alt="%s" fetchpriority="high" '
                   'style="display:block;width:100%%;max-width:1455px;height:auto;margin:0 auto"></section>'
-                  % (SR_ONLY, old or "International Coalition", conf["img"]))
+                  % (bg, SR_ONLY, old or "International Coalition", conf["img"], alt))
     else:
         caps = "text-transform:uppercase;" if conf.get("caps") else ""
         sub = ('<p style="margin:6px 0 0;font:500 clamp(14px,1.5vw,22px)/1.3 Poppins,sans-serif;color:#fff">%s</p>'
