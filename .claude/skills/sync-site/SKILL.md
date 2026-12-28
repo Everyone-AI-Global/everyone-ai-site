@@ -49,7 +49,17 @@ bash check.sh
 
 It rebuilds, runs the verify gates (SEO head, sitemap, links, images, forms, translations) and the browser audit (`.claude/skills/site-release-check/audit.mjs`) of every page at 1280 px (desktop), 390 px and 360 px (phones). It must end with "all checks passed". Read and report every `WARN`. Then look at the changed page yourself on desktop and in a phone-sized window. For a release, the DNS switch or a Google Ad Grants request, also run the `site-release-check` skill.
 
-## 5. Publish
+## 5. Show the change on staging (anything visible or structural)
+
+Work on a branch, commit, then:
+
+```bash
+bash staging.sh
+```
+
+It builds the last commit with `--preview` in a temporary folder and publishes it to https://everyone-ai-global.github.io/everyone-ai-site-staging/ (repository `Everyone-AI-Global/everyone-ai-site-staging`, every page `noindex`). Production and your working tree are not changed; uncommitted changes are not published. Staging is shared: each run replaces the previous build. Give the address to the person who asked and wait for their go. Do not submit forms on staging: they are the real ones.
+
+## 6. Publish to production
 
 Commit in English with a body that says what was wrong, why it was fixed this way and what was checked; push to `main` only when the person you work with has agreed. GitHub Pages publishes in one to two minutes: open https://everyone.ai/ (Cmd+Shift+R) and check the page.
 

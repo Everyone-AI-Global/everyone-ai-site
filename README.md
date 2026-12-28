@@ -4,6 +4,7 @@ The new everyone.AI website: a static site built from Claude Design pages, publi
 
 - Repository: https://github.com/Everyone-AI-Global/everyone-ai-site
 - Live site: https://everyone.ai/ (GitHub Pages with a custom domain since 28 Dec 2026; the old github.io address redirects to it)
+- Staging site: https://everyone-ai-global.github.io/everyone-ai-site-staging/ (marked `noindex`; published with `bash staging.sh` from any branch, see "Production and staging" in `CLAUDE.md`)
 - Launch plan and owners: Priya's "Website launch plan: move to everyone.ai and DNS switch" Google Sheet, https://docs.google.com/spreadsheets/d/1Szdpxj1AnWOmRJvowADpMgclZe_4dcqeM8W-Rfu59zk/edit (tabs Plan, People, FR Review; each owner fills the Target date and Status of their rows)
 - Form submissions: HubSpot (account 245570410, one form per site form, setup in `.claude/skills/sync-site/hubspot-setup.md`), and in parallel until HubSpot is proven the "Website" Google Sheet, https://docs.google.com/spreadsheets/d/12oYjhGv2smQTa8_1Fy1-M18GRI_0-IFbsZbo78k8E38/edit (owned by Céline; one tab per form plus a Summary tab; do not rename the tabs, the site writes to them by name)
 
@@ -77,6 +78,7 @@ git pull                                               # start from the latest v
 bash .claude/skills/sync-site/deploy.sh                # quick build while you work, about 2 minutes
 python3 .claude/skills/sync-site/extract-i18n.py       # only if English text changed (then add translations, rebuild)
 python3 -m http.server -d docs 8000                    # optional: look at http://localhost:8000
+bash staging.sh                                        # optional: publish the last commit to the staging site for review
 bash check.sh                                          # MANDATORY before every push: full check, 10-15 minutes
 git status                                             # see what changed
 git add -A && git commit                               # explain what and why in the message

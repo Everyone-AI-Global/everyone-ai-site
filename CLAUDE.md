@@ -13,3 +13,31 @@ Rules for this repository:
 - Never commit videos. Keep images in WebP under 150 KB.
 - The site has been live on https://everyone.ai since 28 Dec 2026 (GitHub Pages, custom domain in `docs/CNAME`). Never push a build made with `--preview` (it marks every page `noindex`) and never remove `docs/CNAME`: either takes the live site out of Google or offline.
 - Commit messages in English, with a body that says what was wrong, why it was fixed this way, and what was checked. Ask before pushing unless the person you work with has said otherwise.
+
+## Production and staging
+
+There are two sites. Know which one a request is about before you publish anything.
+
+| | Production | Staging |
+|---|---|---|
+| Address | https://everyone.ai | https://everyone-ai-global.github.io/everyone-ai-site-staging/ |
+| Repository | `Everyone-AI-Global/everyone-ai-site`, branch `main`, folder `docs/` | `Everyone-AI-Global/everyone-ai-site-staging` (build output only, never edited by hand) |
+| How it is published | `git push origin main`, after `bash check.sh` passes | `bash staging.sh`, from any branch |
+| Google | Indexed | Every page `noindex` |
+| Who sees it | Everyone | Anyone with the link; use it to show a change to the team before it goes live |
+
+How to work:
+
+1. `git pull`, then create a branch for the change: `git checkout -b <short-name>`. Do not work on `main` for anything that needs a review.
+2. Make the change in the sources, build with `bash .claude/skills/sync-site/deploy.sh`, look at it locally (`python3 -m http.server -d docs 8000`).
+3. Commit on the branch, then run `bash staging.sh`. It builds the last commit in a temporary folder with `--preview`, removes `docs/CNAME` and force-pushes the result to the staging repository. It does not change your working tree, your branch or production. Uncommitted changes are not published.
+4. Give the staging address to the person who asked, and wait for their go.
+5. To go live: merge the branch into `main` (`git checkout main && git pull && git merge <short-name>`), run `bash check.sh`, and push `main` only with the go of the person you work with. Check https://everyone.ai afterwards (Cmd+Shift+R).
+
+Rules:
+
+- Staging shows the last thing anyone published there: it is shared by the whole team and each `staging.sh` run replaces the previous one. Say what you published and from which branch.
+- Never push to the staging repository by hand, never add a `CNAME` to it, and never copy a staging build (`--preview`) into `main`.
+- Forms, the newsletter box and the donation widget on staging are the real ones: do not submit them there either.
+- A small, low-risk fix (a typo, a link) may go straight to `main` after `check.sh` if the person you work with asks for it; anything visible or structural goes through staging first.
+- If production is broken after a push, revert the commit on `main` (`git revert <sha>`, then `check.sh`, then push). Do not touch the DNS: it is managed in EuroDNS by Greg.
