@@ -22,11 +22,11 @@ Report each section as PASS, FAIL or NOT CHECKED, with the measured number. Neve
 From the `website/` folder:
 
 ```bash
-bash .claude/skills/sync-site/deploy.sh --preview
+bash .claude/skills/sync-site/deploy.sh
 python3 .claude/skills/sync-site/extract-i18n.py
 ```
 
-If page text changed, run the build, then `extract-i18n.py`, then the build again: the build filters published translations against the catalog, so a catalog refreshed after the build leaves renamed strings out until the next build. Drop `--preview` only when the site is served from its final domain. `verify.py` must end with no BAD, apart from the accepted items below. Read every WARN.
+If page text changed, run the build, then `extract-i18n.py`, then the build again: the build filters published translations against the catalog, so a catalog refreshed after the build leaves renamed strings out until the next build. Never push a `--preview` build: the site is served from https://everyone.ai since 28 Dec 2026 and `--preview` marks every page `noindex`. `verify.py` must end with no BAD, apart from the accepted items below. Read every WARN.
 
 The sharing image is `assets/og-cover.jpg`, made by `sync-site/make-og-cover.py` from the Home hero because `DesignSync` truncates Design's `og-cover.png` at 256 KiB; `build.py` points every page at it (`ogImage` in `site-config.json`) and adds the og: and twitter: tags a page lacks. Delete the file to rebuild it after a hero change. No BAD is accepted any more.
 

@@ -24,12 +24,12 @@ The full explanation is in `README.md` at the repository root; read it once. Thi
 | Image | `docs/assets/` (WebP, ≤ 1600 px, < 150 KB; team portraits 600 × 600 greyscale). |
 | Forms, newsletter, donation, address | `site-config.json` (forms → HubSpot, one form per site form, `hubspot-setup.md`; in parallel → Apps Script `forms-apps-script.gs` → Google Sheet "Website"; newsletter → HubSpot once its form ID is set, MailerLite until then). |
 | Translation | `i18n/<lang>.json` for fr, es, de, nl, it, pt. |
-| Old WordPress address | `redirects.json` — inactive until the DNS switch, never `make-redirects.py --apply` without an explicit go. |
+| Old WordPress address | `redirects.json` — `deploy.sh` writes the redirect pages after every build (`make-redirects.py --apply`). |
 
 ## 2. Build
 
 ```bash
-bash .claude/skills/sync-site/deploy.sh --preview
+bash .claude/skills/sync-site/deploy.sh
 ```
 
 Read the output: `patch inert (<page>)` means a `find` no longer matches — fix it. `verify.py` (last step) must end with no `BAD`.
@@ -49,12 +49,22 @@ bash check.sh
 
 It rebuilds, runs the verify gates (SEO head, sitemap, links, images, forms, translations) and the browser audit (`.claude/skills/site-release-check/audit.mjs`) of every page at 1280 px (desktop), 390 px and 360 px (phones). It must end with "all checks passed". Read and report every `WARN`. Then look at the changed page yourself on desktop and in a phone-sized window. For a release, the DNS switch or a Google Ad Grants request, also run the `site-release-check` skill.
 
-## 5. Publish
+## 5. Show the change on staging (anything visible or structural)
 
-Commit in English with a body that says what was wrong, why it was fixed this way and what was checked; push to `main` only when the person you work with has agreed. GitHub Pages publishes in one to two minutes: open https://everyone-ai-global.github.io/everyone-ai-site/ (Cmd+Shift+R) and check the page.
+Work on a branch, commit, then:
+
+```bash
+bash staging.sh
+```
+
+It builds the last commit with `--preview` in a temporary folder and publishes it to https://everyone-ai-global.github.io/everyone-ai-site-staging/ (repository `Everyone-AI-Global/everyone-ai-site-staging`, every page `noindex`). Production and your working tree are not changed; uncommitted changes are not published. Staging is shared: each run replaces the previous build. Give the address to the person who asked and wait for their go. Do not submit forms on staging: they are the real ones.
+
+## 6. Publish to production
+
+Commit in English with a body that says what was wrong, why it was fixed this way and what was checked; push to `main` only when the person you work with has agreed. GitHub Pages publishes in one to two minutes: open https://everyone.ai/ (Cmd+Shift+R) and check the page.
 
 ## Never
 
 - Submit the site's forms or subscribe a real address to MailerLite or HubSpot while testing (they write to the team's real Sheet, list and CRM). To probe MailerLite, post an invalid email. Test HubSpot only against the "Website - Test" form, in a build that is never pushed.
 - Commit videos (link to YouTube instead).
-- Add `docs/CNAME`, drop `--preview`, or apply the redirects without an explicit go: those switch the live everyone.ai.
+- Push a build made with `--preview`, or remove `docs/CNAME`: the site is live on https://everyone.ai since 28 Dec 2026, and `--preview` marks every page `noindex`.

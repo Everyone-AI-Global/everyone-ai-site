@@ -21,6 +21,20 @@ var EAI_BASE = (function () {
 (function () {
   var MAP = {};            // e.g. 'old-wordpress-slug': 'new-slug/' once a page is renamed
   var PAGES = ["research", "research/mapping-of-genai-impacts", "aia-safety-builder", "aia-safety-builder/method", "aia-safety-builder/service", "formation", "international-coalition", "open-letter", "newsroom", "about", "donate", "research/adolescents-and-anthropomorphic-ai", "research/the-future-of-child-development-in-the-ai-era", "research/relational-positioning-dependency-exclusivity-policy-rpd"];          // real page slugs — keep in sync with pages.json
+  /* Old WordPress file addresses (/wp-content/uploads/...): the files kept on the new site
+     live under assets/wp-content/uploads/. Only the files listed here are redirected, so an
+     unknown file still shows the 404 page instead of looping. */
+  var WP_FILES = ["2024/05/EveryoneAI.ResearchPaper.pdf", "2024/08/EVAI_Executive-Summary_RR_ENG.pdf", "2024/08/EveryoneAI_Executive-Summary_RR_FR.pdf", "2024/10/everyone.ai-Sponsorships.pdf", "2025/06/Lintelligence-artificielle-revolutionnera-la-facon-dont-les-enfants-apprennent-et-se-connec.pdf", "2026/02/Executive-Summary.pdf", "2026/03/Adolescents-Anthropomorphic-AI-Rethinking-Design-for-Wellbeing.pdf", "2026/03/everyoneAI-relational-dependency-and-exclusivity-policy.pdf", "2026/09/Mapping-of-GenAI-impacts-on-child-development-Emerging-scientific-consensus-on-anticipated-benefits-and-risks-2.pdf", "2026/11/The-iRAISE-Youth-Manifesto-The-Future-We-Want-Youth-Perspectives-on-Generative-AI-1.pdf", "2026/11/V2-AI-Literacy-Executive-Summary.pdf", "2026/11/iRAISE-AI-Literacy-Final-Version-3.pdf"];
+  var wp = location.pathname.match(/\/wp-content\/uploads\/(.+)$/i);
+  if (wp && location.pathname.indexOf('/assets/wp-content/') === -1) {
+    var wanted = decodeURIComponent(wp[1]).toLowerCase();
+    for (var w = 0; w < WP_FILES.length; w++) {
+      if (WP_FILES[w].toLowerCase() === wanted) {
+        location.replace(EAI_BASE + 'assets/wp-content/uploads/' + WP_FILES[w]);
+        return;
+      }
+    }
+  }
   var raw = location.pathname;
   if (raw.indexOf(EAI_BASE) === 0) raw = raw.slice(EAI_BASE.length);
   raw = raw.replace(/^\/+/, '').replace(/\/+$/, '').replace(/\.html$/i, '').replace(/\/index$/i, '');
