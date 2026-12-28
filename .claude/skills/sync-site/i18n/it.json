@@ -147,9 +147,9 @@
  "Axelle Desaint\n,\nDirector of Internet Sans Crainte at Tralalère": "Axelle Desaint\n,\nDirettrice di Internet Sans Crainte presso tralalère",
  "Azerbaijan": "Azerbaigian",
  "AïA": "AïA",
- "AïA\nEvaluation Framework": "AïA\nQuadro di valutazione",
+ "AïA\nEvaluation Framework": "Quadro di valutazione\nAïA",
  "AïA - Benchmark Tool Method | everyone.AI": "AïA - Metodo dello strumento di benchmark | everyone.AI",
- "AïA - Evaluation Framework | everyone.AI": "AïA - Quadro di valutazione | everyone.AI",
+ "AïA - Evaluation Framework | everyone.AI": "Quadro di valutazione AïA | everyone.AI",
  "AïA - Safety Builder Beta Service | everyone.AI": "AïA - Servizio Safety Builder Beta | everyone.AI",
  "AïA Evaluation Framework": "Quadro di valutazione AïA",
  "AïA Evaluation Framework: when young people talk to AI, how do we know whether it's helping them or could be causing harm? We answer that question by measuring what AI systems do.": "Quadro di valutazione AïA: quando i giovani parlano con l’IA, come facciamo a sapere se li sta aiutando o se potrebbe arrecare loro danno? Rispondiamo a questa domanda misurando ciò che i sistemi di IA fanno.",
@@ -1314,7 +1314,7 @@
  "Grégory Renard\n,\nFellow AI Architect - Applied Gen AI - Board President - Cofounder": "Grégory Renard\n,\nFellow AI Architect - IA generativa applicata - Presidente del consiglio - Cofondatore",
  "Meet everyone.AI, an international nonprofit team of experts in neuroscience, AI, education and public policy working for Beneficial AI for all children.": "Scopri everyone.AI, un team internazionale senza scopo di lucro di esperti di neuroscienze, IA, educazione e politiche pubbliche che lavora per un'IA benefica per tutti i bambini.",
  "everyone.AI accessibility statement: our commitment to a website that everyone can fully use, including people with disabilities, following WCAG 2.1 AA.": "Dichiarazione di accessibilità di everyone.AI: il nostro impegno per un sito che tutti possano usare pienamente, comprese le persone con disabilità, secondo le WCAG 2.1 AA.",
- "AïA Evaluation Framework by everyone.AI: open source tools that measure how AI systems really behave with children and young people, to help make AI safer.": "AïA Evaluation Framework di everyone.AI: strumenti open source che misurano come si comportano davvero i sistemi di IA con bambini e ragazzi, per rendere l'IA più sicura.",
+ "AïA Evaluation Framework by everyone.AI: open source tools that measure how AI systems really behave with children and young people, to help make AI safer.": "Il Quadro di valutazione AïA di everyone.AI: strumenti open source che misurano come si comportano davvero i sistemi di IA con bambini e ragazzi, per rendere l'IA più sicura.",
  "How to read the AïA Safety Builder beta report: what AïA measures, how behaviors are scored on a 1 to 5 scale and why thresholds depend on the context.": "Come leggere il report beta di AïA Safety Builder: cosa misura AïA, come i comportamenti sono valutati su una scala da 1 a 5 e perché le soglie dipendono dal contesto.",
  "AïA technical method and the CALIBER framework: how everyone.AI measures the developmental risks of AI for children. Scientific lead: Mathilde Cerioli.": "Metodo tecnico di AïA e framework CALIBER: come everyone.AI misura i rischi dell'IA per lo sviluppo dei bambini. Direzione scientifica: Mathilde Cerioli.",
  "AïA Safety Builder beta: test how your AI system behaves with children, beyond content moderation, with behavioral risk signals from child development.": "AïA Safety Builder beta: verifica come si comporta il tuo sistema di IA con i bambini, oltre la moderazione dei contenuti, con segnali di rischio basati sullo sviluppo infantile.",
@@ -2238,5 +2238,9 @@
  "As artificial intelligence (AI) becomes ever more present in our daily lives, it brings both unique opportunities and significant challenges. This influence matters all the more for children and young adults (0–25 years old), whose brains are still in a crucial phase of development.": "Man mano che l'intelligenza artificiale (IA) entra sempre più nella nostra vita quotidiana, porta con sé opportunità uniche e sfide importanti. Questa influenza è ancora più significativa per i bambini e i giovani adulti (0–25 anni), il cui cervello si trova ancora in una fase cruciale di sviluppo.",
  "Jinhee Kim, PhD\n,\nAssistant Professor, Old Dominion University": "Jinhee Kim, PhD\n,\nAssistant Professor, Old Dominion University",
  "June 15, 2026 – Youth Manifesto Launch, Paris": "15 giugno 2026 – Lancio del Manifesto dei giovani, Parigi",
- "April 2026 – Night of Ideas, San Francisco": "Aprile 2026 – Notte delle Idee, San Francisco"
+ "April 2026 – Night of Ideas, San Francisco": "Aprile 2026 – Notte delle Idee, San Francisco",
+ "Shaping Beneficial AI": "Plasmare un’IA al servizio",
+ "for children today,": "dei bambini oggi,",
+ "for everyone tomorrow.": "di tutti domani.",
+ "Evaluation Framework": "Quadro di valutazione"
 }
