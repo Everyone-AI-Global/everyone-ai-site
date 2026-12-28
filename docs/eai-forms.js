@@ -295,10 +295,93 @@
     (window._hsp = window._hsp || []).push(['showBanner']);
   });
 
+  // ---- HubSpot cookie banner in the language the visitor reads the site in. HubSpot picks a
+  // banner by country only (there is no language rule, and the site has one path for every
+  // language), so a visitor in France reading the site in English got the French banner.
+  // banner.js hands all the banners to the _hsp queue (setBannerSettings) before its code runs
+  // and copies them: on the way, each banner gets the texts of the banner written in the page's
+  // language. The country still picks the banner and so its consent rules; the texts stay in
+  // HubSpot (hubspot-setup.md). A banner is found by the end of its label, "... - French";
+  // English, and a language without a banner of its own, take the default banner (the one for
+  // all URLs and locations). A language switched while the banner is open is updated in place.
+  var BANNER_NAMES = { fr: 'French', es: 'Spanish', de: 'German', nl: 'Dutch', it: 'Italian', pt: 'Portuguese' };
+  var bannerTexts = null;
+  // The language the page shows, found the way i18n-site.js finds it: this may run before the
+  // page has set <html lang>.
+  function siteLang() {
+    var ok = function (l) { return l === 'en' || Object.prototype.hasOwnProperty.call(BANNER_NAMES, l); };
+    var l = null;
+    try { l = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2); } catch (e) {}
+    if (!ok(l)) { try { l = localStorage.getItem('eai_lang'); } catch (e) {} }
+    if (!ok(l)) {
+      try {
+        l = (navigator.languages || [navigator.language]).map(function (x) {
+          return (x || '').slice(0, 2).toLowerCase();
+        }).filter(ok)[0];
+      } catch (e) {}
+    }
+    return ok(l) ? l : 'en';
+  }
+  function textsFor(l) {
+    if (!bannerTexts) return null;
+    var name = BANNER_NAMES[l];
+    return (name && bannerTexts[name]) || bannerTexts[''] || null;
+  }
+  function localizeBannerSettings(settings) {
+    var all = [];
+    Object.keys(settings).forEach(function (d) { all = all.concat(settings[d] || []); });
+    bannerTexts = {};
+    all.forEach(function (b) {
+      if (!b || !b.policy || !b.policy.text) return;
+      var m = / - ([A-Za-z]+)$/.exec(b.label || '');
+      var key = m ? m[1] : (b.configuration && b.configuration.allUrlsAndLocations ? '' : null);
+      if (key !== null && !bannerTexts[key]) bannerTexts[key] = JSON.parse(JSON.stringify(b.policy.text));
+    });
+    var t = textsFor(siteLang());
+    if (!t) return;
+    all.forEach(function (b) {
+      if (b && b.policy && b.policy.text) b.policy.text = JSON.parse(JSON.stringify(t));
+    });
+  }
+  function watchBannerSettings() {
+    var q = window._hsp = window._hsp || [];
+    var push = q.push;
+    q.push = function () {
+      for (var i = 0; i < arguments.length; i++) {
+        var a = arguments[i];
+        if (a && a[0] === 'setBannerSettings' && a[1]) {
+          try { localizeBannerSettings(a[1]); } catch (e) {}
+        }
+      }
+      return push.apply(q, arguments);
+    };
+  }
+  // After a switch in the language menu: the banner on screen, if any, takes the new texts.
+  // HubSpot keeps its own copy of the settings, so only what is on screen can change; the next
+  // page opens it in the new language.
+  function relabelOpenBanner() {
+    var box = document.getElementById('hs-eu-cookie-confirmation');
+    var t = textsFor((document.documentElement.lang || 'en').toLowerCase().slice(0, 2));
+    if (!box || !t) return;
+    var set = function (id, value, html) {
+      var el = document.getElementById(id);
+      if (!el || typeof value !== 'string' || !value) return;
+      if (html) el.innerHTML = value; else el.textContent = value;
+    };
+    set('hs-eu-policy-wording', t.notification, true);
+    set('hs-eu-confirmation-button', t.acceptLabel);
+    set('hs-eu-decline-button', t.declineLabel);
+    set('hs-eu-cookie-disclaimer', t.disclaimer);
+    set('hs-eu-cookie-settings-button', t.modalText && t.modalText.cookieSettingsLabel);
+  }
+
   function start() {
     // The build saves what headless Chrome renders as each page's static copy: keep the trap
     // field and the HubSpot marker out of it.
     if (headless) return;
+    watchBannerSettings();
+    new MutationObserver(relabelOpenBanner)
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     loadTracking();
     prepAll();
     // Pages render their forms after load: add the trap to forms as they appear.
