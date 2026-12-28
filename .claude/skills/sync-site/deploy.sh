@@ -17,7 +17,8 @@
 #
 # Usage:  bash .claude/skills/sync-site/deploy.sh [--media] [--preview]   (run from anywhere)
 #   --media    also download hotlinked videos (large; default: leave external + WARN)
-#   --preview  mark every page noindex (use while served from a github.io project path)
+#   --preview  mark every page noindex. Never push a --preview build: the site has been
+#              live on https://everyone.ai since 2026-12-28 and would drop out of Google.
 set -euo pipefail
 # Read and write files as UTF-8 everywhere (Windows Python otherwise defaults to cp1252).
 export PYTHONUTF8=1
@@ -47,6 +48,9 @@ python3 "$SKILL_DIR/optimize-images.py"
 
 echo "==> 2/5  build docs/ from src/ (clean URLs, static SEO head, <base>, hash shim)"
 python3 "$SKILL_DIR/build.py" $PREVIEW_FLAG
+# build.py removes every docs/<dir>/ that holds an index.html, including the redirect pages
+# for old WordPress addresses, so they are written again after each build.
+python3 "$SKILL_DIR/make-redirects.py" --apply
 
 echo "==> 3/5  bump sitemap <lastmod> to today"
 TODAY="$(date +%F)"

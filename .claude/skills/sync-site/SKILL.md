@@ -24,12 +24,12 @@ The full explanation is in `README.md` at the repository root; read it once. Thi
 | Image | `docs/assets/` (WebP, ≤ 1600 px, < 150 KB; team portraits 600 × 600 greyscale). |
 | Forms, newsletter, donation, address | `site-config.json` (forms → HubSpot, one form per site form, `hubspot-setup.md`; in parallel → Apps Script `forms-apps-script.gs` → Google Sheet "Website"; newsletter → HubSpot once its form ID is set, MailerLite until then). |
 | Translation | `i18n/<lang>.json` for fr, es, de, nl, it, pt. |
-| Old WordPress address | `redirects.json` — inactive until the DNS switch, never `make-redirects.py --apply` without an explicit go. |
+| Old WordPress address | `redirects.json` — `deploy.sh` writes the redirect pages after every build (`make-redirects.py --apply`). |
 
 ## 2. Build
 
 ```bash
-bash .claude/skills/sync-site/deploy.sh --preview
+bash .claude/skills/sync-site/deploy.sh
 ```
 
 Read the output: `patch inert (<page>)` means a `find` no longer matches — fix it. `verify.py` (last step) must end with no `BAD`.
@@ -51,10 +51,10 @@ It rebuilds, runs the verify gates (SEO head, sitemap, links, images, forms, tra
 
 ## 5. Publish
 
-Commit in English with a body that says what was wrong, why it was fixed this way and what was checked; push to `main` only when the person you work with has agreed. GitHub Pages publishes in one to two minutes: open https://everyone-ai-global.github.io/everyone-ai-site/ (Cmd+Shift+R) and check the page.
+Commit in English with a body that says what was wrong, why it was fixed this way and what was checked; push to `main` only when the person you work with has agreed. GitHub Pages publishes in one to two minutes: open https://everyone.ai/ (Cmd+Shift+R) and check the page.
 
 ## Never
 
 - Submit the site's forms or subscribe a real address to MailerLite or HubSpot while testing (they write to the team's real Sheet, list and CRM). To probe MailerLite, post an invalid email. Test HubSpot only against the "Website - Test" form, in a build that is never pushed.
 - Commit videos (link to YouTube instead).
-- Add `docs/CNAME`, drop `--preview`, or apply the redirects without an explicit go: those switch the live everyone.ai.
+- Push a build made with `--preview`, or remove `docs/CNAME`: the site is live on https://everyone.ai since 28 Dec 2026, and `--preview` marks every page `noindex`.

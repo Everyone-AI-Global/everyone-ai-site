@@ -5,7 +5,8 @@
 #   bash check.sh --pages about,index  # same, browser audit limited to some pages
 #   bash check.sh --skip-build         # audit the current docs/ without rebuilding
 #
-# 1. deploy.sh --preview: rebuilds docs/ and runs verify.py (links, images, SEO head:
+# 1. deploy.sh: rebuilds docs/ as served on https://everyone.ai (no --preview: that flag
+#    marks every page noindex and must not be pushed) and runs verify.py (links, images, SEO head:
 #    title, description, canonical, hreflang, og/twitter tags, JSON-LD, sitemap, llms.txt,
 #    forms, translations). Must end with 0 BAD.
 # 2. audit.mjs: opens every page in headless Chrome on desktop (1280 px, English) and on two
@@ -30,7 +31,7 @@ done
 
 if [ "$BUILD" = 1 ]; then
   echo "==> build and verify gates"
-  bash .claude/skills/sync-site/deploy.sh --preview | tee /tmp/eai-deploy.log
+  bash .claude/skills/sync-site/deploy.sh | tee /tmp/eai-deploy.log
   if grep -q '  BAD:' /tmp/eai-deploy.log; then echo "FAILED: verify.py reported BAD items (see above)"; exit 1; fi
 fi
 
